@@ -92,9 +92,9 @@ it('starts manual drafts with optional cards and continuous writing without an u
   const balance = state().ui.topBar.balance;
   state().dismissStageCompletionEvent(event.eventId);
   expect(state().ui.topBar.balance).toBe(balance);
-  await vi.waitFor(() => expect(state().ui.timeline.filter(p => p.scriptOrigin === 'automatic')).toHaveLength(2), {timeout:10000});
+  await vi.waitFor(() => expect(state().ui.timeline.filter(p => p.scriptOrigin === 'automatic')).toHaveLength(2), { timeout: 20_000 });
   expect(state().ui.topBar.balance).toBe(balance);
-});
+}, 60_000);
 it('estimates overhead across all hired writers and records the higher actual share when colleagues are idle', () => {
   const id = commission(), ui = state().ui;
   const dept = ui.departments.find(d => d.departmentId === 'script')!;

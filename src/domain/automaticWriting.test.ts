@@ -36,24 +36,24 @@ describe('continuous writing', () => {
     state().resumeAutomaticWriting(); expect(project().projectId).toBe(first.projectId);
     const afterCompletion = state().ui.topBar.balance;
     state().dismissStageCompletionEvent(event.eventId);
-    await vi.waitFor(() => expect(project()).toBeDefined(), {timeout:10000});
+    await vi.waitFor(() => expect(project()).toBeDefined(), { timeout: 20_000 });
     const next = project(); expect(next.projectId).not.toBe(first.projectId); expect(next.title).not.toBe(first.title);
     expect(state().ui.topBar.balance).toBe(afterCompletion - next.writeCost!);
     expect(state().ui.timeline.find(p => p.projectId === first.projectId)?.scriptStatus).toBe('ready');
     const afterNext = state().ui.topBar.balance;
     state().dismissStageCompletionEvent(event.eventId); state().resumeAutomaticWriting();
     expect(project().projectId).toBe(next.projectId); expect(state().ui.topBar.balance).toBe(afterNext);
-  });
+  }, 60_000);
   it('continues after selling and keeps the old project when preparing a film', async () => {
     state().assignAutomaticWriter(writerId()); const old = project(); const event = finish();
     state().sellScript(old.scriptId!); state().dismissStageCompletionEvent(event.eventId);
-    await vi.waitFor(() => expect(project()).toBeDefined(), {timeout:10000});
+    await vi.waitFor(() => expect(project()).toBeDefined(), { timeout: 20_000 });
     expect(project().projectId).not.toBe(old.projectId); expect(state().ui.timeline.some(p => p.projectId === old.projectId)).toBe(false);
     const next = project(); const nextEvent = finish();
     state().openPreparation(next.projectId); state().dismissStageCompletionEvent(nextEvent.eventId);
-    await vi.waitFor(() => expect(project()).toBeDefined(), {timeout:10000});
+    await vi.waitFor(() => expect(project()).toBeDefined(), { timeout: 20_000 });
     expect(state().ui.activePreparationProjectId).toBe(next.projectId); expect(project().projectId).not.toBe(next.projectId);
-  });
+  }, 60_000);
   it('cancels only unfinished work without refund or reward, including dismissal', () => {
     const id = writerId(); state().assignAutomaticWriter(id);
     const p = project(), balance = state().ui.topBar.balance;

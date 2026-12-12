@@ -46,7 +46,10 @@ jobs:
           docker build --tag "$image" .
           docker run -d --name studio -p 127.0.0.1:4173:4173 -e HOSTY_APP_DATA_DIR=/app/data "$image"
           trap 'docker logs studio && docker rm -f studio' EXIT
-          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/health | grep -q '"status":"ok"'
+          # Docker can reset connections while Node is still starting.
+          curl --retry 12 --retry-all-errors --retry-delay 1 --max-time 3 -fsS \
+            -o "$RUNNER_TEMP/health.json" http://127.0.0.1:4173/health
+          grep -q '"status":"ok"' "$RUNNER_TEMP/health.json"
           curl -fsS http://127.0.0.1:4173/desk | grep -q 'hosty-managed'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/api/workspace)" = 401
       - name: Publish the verified image from main

@@ -1,0 +1,570 @@
+:root{--ink:#e8ece1;--muted:#b1c1b9;--nav:#18363e;--table:#305851;--paper:#e9e5d3;--line:#658379;--gold:#dab96f;--common:#84969d;--rare:#65a7cd;--epic:#ba8ad0;--legendary:#dfb854;font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif;color:var(--ink);background:var(--nav);font-size:15px}*{box-sizing:border-box}body{margin:0}button,a,input,select{font:inherit}button,a,select,input{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold)}button{cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:9px 14px;min-height:40px}button:hover{background:#ffffff10;border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}a{color:inherit;text-decoration:none}select,input{color:var(--ink);background:#244740;border:1px solid var(--line);padding:9px;border-radius:4px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400}h1{font-size:32px}h2{font-size:26px}h3{font-size:22px}.muted,small{color:var(--muted)}small{font-size:12px}.primary{background:var(--gold);color:#19383d;border-color:var(--gold);font-weight:600}.primary:hover{background:#eac77f}.shell{height:100dvh;display:grid;grid-template-rows:70px minmax(0,1fr) 36px;overflow:hidden}.hud{display:flex;align-items:center;gap:14px;padding:0 26px;border-bottom:1px solid var(--line);background:var(--nav);z-index:2}.wordmark{font:23px Georgia,serif;margin-right:auto;white-space:nowrap}.wordmark small{display:block;font:11px 'Avenir Next',sans-serif;color:var(--gold);margin-top:3px}.hud button{border-color:transparent;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:16px}.hud button small{display:block;text-align:left}.hud .date{font-family:Georgia,serif;font-size:21px}.hud .icon{font-size:21px;color:var(--gold)}.study-footer{display:flex;align-items:center;gap:18px;padding:0 24px;font-size:12px;background:#142e35;border-top:1px solid #527269}.study-footer span{margin-right:auto;color:var(--muted)}.study-footer a:hover{text-decoration:underline}.study-footer button{min-height:26px;padding:2px 8px;font-size:12px}.studio-layout{display:grid;grid-template-columns:188px minmax(0,1fr);min-height:0}.departments{padding:16px 12px;display:flex;flex-direction:column;gap:8px;overflow:auto;border-right:1px solid var(--line)}.dept-tab{position:relative;flex:1;min-height:70px;max-height:112px;border:1px solid #6d857b;padding:12px;text-align:left;overflow:hidden;isolation:isolate;background:#18373c}.dept-tab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}.dept-tab:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#132c35d9,#132c3530);z-index:-1}.dept-tab strong{display:block;font:18px Georgia,serif;line-height:1.2}.dept-tab small{display:block;margin-top:8px;color:#d4ddc8}.dept-tab[aria-current=true]{border:2px solid var(--gold);box-shadow:inset 4px 0 var(--gold)}.workspace{min-height:0;overflow:auto;background:var(--table);padding:25px 30px;scrollbar-color:var(--line) transparent}.workspace-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}.workspace-heading p{color:var(--muted);margin-top:7px;max-width:660px;line-height:1.5}.workspace-heading .actions{display:flex;gap:8px;flex:none}.staff-line{display:flex;align-items:center;gap:16px;padding-bottom:23px;border-bottom:1px solid var(--line);margin-bottom:22px}.staff-line .manager{margin-right:22px}.compact{width:112px;height:164px;padding:0;overflow:hidden;position:relative;border:3px solid var(--grade);flex:none;box-shadow:0 5px 14px #0c252544}.compact img{width:100%;height:100%;object-fit:cover}.compact .mini-copy{position:absolute;bottom:0;inset-inline:0;text-align:left;background:transparent;z-index:1;padding:23px 7px 7px}.mini-copy strong{font-size:14px;display:block;line-height:1.1}.mini-copy small{font-size:10px}.staff-note{margin-left:auto;max-width:260px;line-height:1.65;color:#c4d5c9}.staff-note strong{color:var(--ink);display:block}.section-label{display:flex;align-items:center;justify-content:space-between;margin:12px 0 18px}.film-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.film{background:var(--paper);color:#213c42;border-radius:3px;overflow:hidden;box-shadow:4px 5px #b6c4b15c;padding:23px;min-height:260px;display:flex;flex-direction:column;gap:15px}.film .film-kicker{font-size:12px;color:#536e69}.film h3{font-size:28px}.film .film-tags{font-size:12px;color:#526963}.film progress{width:100%;height:7px;accent-color:#426f6a}.film .film-status{display:flex;justify-content:space-between;font-size:13px}.film .film-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:15px;border-top:1px solid #a6b4a5}.film button{color:#234442;border-color:#799389}.film button:hover{background:#d4d9c6}.film .muted{color:#536d66}.capabilities{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}.capabilities button{font-size:13px;min-height:35px;padding:7px 11px}.collection{display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:24px 30px 0;background:var(--table);min-height:0}.collection-title{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-bottom:18px}.collection-title p{margin-top:7px;color:var(--muted)}.switcher{display:flex;gap:8px}.switcher [aria-pressed=true]{background:var(--paper);color:#213c42}.collection-controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-bottom:17px;border-bottom:1px solid var(--line)}.collection-controls label{display:flex;gap:8px;align-items:center;font-size:13px}.collection-controls input[type=range]{width:150px;padding:0;accent-color:var(--gold)}.collection-controls output{font-weight:700;min-width:28px}.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:23px;align-content:start;overflow:auto;min-height:0;padding:23px 4px 30px}.person-card{height:415px;max-width:300px;width:100%;justify-self:center;position:relative;perspective:1000px}.card-face,.card-back{border:3px solid var(--grade);border-radius:7px;position:absolute;inset:0;overflow:hidden;background:#163943;box-shadow:0 7px 15px #102e344d}.card-face{padding:0;display:flex;flex-direction:column;text-align:left;width:100%;height:100%}.portrait{height:42%;width:100%;object-fit:cover;object-position:center 25%;flex:none}.card-copy{width:100%;padding:12px 14px;background:linear-gradient(#1e4448,#17323d);flex:1}.card-name{font-size:20px;line-height:1.15;font-weight:700;display:block}.card-role{font-size:12px;color:#c1d2cc;margin:4px 0 10px;display:flex;justify-content:space-between}.grade-label{color:var(--grade)}.card-metrics{display:flex;justify-content:space-between;border-block:1px solid #78968e50;padding:8px 0;font-size:12px}.card-metrics b{font-size:16px}.attributes{display:grid;gap:7px;padding:11px 0}.attribute{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px;align-items:center}.attribute b{font-size:14px}.attribute em{font-style:normal;font-size:11px;color:#b9dcaa;margin-left:4px}.trait-chip{font-size:11px;border:1px solid #7f9b8555;padding:4px 7px;border-radius:3px;color:#d1dfbd;display:inline-block}.card-back{padding:20px;display:flex;flex-direction:column;gap:16px;animation:turn .18s ease-out}.card-back h3{color:var(--grade)}.card-back p{font-size:13px;line-height:1.65}.card-back button{width:100%}.card-back .back-actions{margin-top:auto;display:grid;gap:8px}.xp-track{height:6px;background:#668579}.xp-track span{display:block;background:var(--gold);width:30%;height:100%}.trait-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;overflow:auto;padding:24px 0;align-content:start}.trait-card{padding:23px;min-height:280px;border:2px solid #89a194;position:relative;background:#e5e4cf;color:#223f45;display:flex;flex-direction:column;gap:12px;text-align:left;border-radius:8px;box-shadow:5px 6px #163c3959}.trait-art{font:64px Georgia,serif;color:#466d66;line-height:1.1;text-align:center;border-bottom:1px solid #a7b6a5;padding-bottom:12px}.trait-card h3{font-size:25px}.trait-card p{font-size:13px;line-height:1.6}.trait-card small{color:#546b61}.trait-card.negative{background:#ded3c9;border-color:#bb907a}.trait-card.mixed{background:#e3dcc5;border-color:#b7a272}.trait-polarity{font-size:12px}.dialog-header{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:23px}.dialog-header button{font-size:22px;padding:0 10px;min-height:36px}.dialog-header p{margin-top:7px;color:var(--muted);line-height:1.6}dialog{background:#244b48;color:var(--ink);border:1px solid #99ae9a;border-radius:9px;padding:27px;max-height:90dvh;width:min(940px,94vw);box-shadow:0 20px 80px #081e27aa;overflow:auto}dialog::backdrop{background:#081a24ca;backdrop-filter:blur(5px)}.inspection-dialog .person-card{height:620px;max-width:410px;margin:auto}.inspection-dialog{background:transparent;border:0;box-shadow:none;width:min(500px,95vw);padding:0 30px}.inspection-dialog .dialog-header{position:absolute;right:0;top:0;z-index:2}.inspection-dialog .dialog-header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.inspection-dialog .portrait{height:50%}.inspection-dialog .card-name{font-size:28px}.inspection-dialog .card-role,.inspection-dialog .attribute{font-size:15px}.inspection-dialog .card-copy{padding:18px 24px}.inspection-dialog .attribute b{font-size:19px}.inspection-dialog .attributes{gap:12px;padding:18px 0}.inspection-dialog .card-back{padding:26px;gap:18px;overflow:auto}.inspection-dialog .card-back p{font-size:15px}.inspection-dialog .card-back small{font-size:13px}.inspection-dialog .back-actions{margin-top:auto}.inspect-hint{text-align:center;margin-top:10px;font-size:12px;color:#c7d1c7}.building-list{display:grid;gap:12px}.building{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:18px;padding:15px;border:1px solid #729086;border-radius:5px}.building img{width:84px;height:90px;object-fit:cover;border-radius:3px}.building p{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px}.building button{white-space:nowrap}.building.owned{border-color:#a8ba93}.panel-note{padding:15px;background:#163b3d;border-left:3px solid var(--gold);margin:15px 0;font-size:14px;line-height:1.65}.budget-lines{display:grid;gap:0}.budget-line{display:flex;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line);gap:20px}.calendar{display:grid;grid-template-columns:130px repeat(4,1fr);gap:6px;font-size:13px}.calendar>div{padding:12px 8px;background:#183c3e;min-height:55px}.calendar .bar{background:#71896d;color:white;border-radius:4px}.calendar .marketing{background:#8e7050}.research-row{padding:18px;border:1px solid var(--line);margin-top:13px;border-radius:5px}.research-row h3{margin-bottom:12px}.research-row p{color:var(--muted);line-height:1.55;margin:10px 0}.research-row .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.research-row progress{accent-color:var(--gold);width:100%}#notice{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);background:var(--paper);color:#213b3f;border-radius:5px;padding:12px 22px;box-shadow:0 8px 30px #0004;pointer-events:none;z-index:10}#notice:empty{display:none}.empty{padding:40px;color:var(--muted)}@keyframes turn{from{transform:rotateY(-15deg);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}@media(min-width:1700px){:root{font-size:18px}.shell{grid-template-rows:84px minmax(0,1fr) 40px}.studio-layout{grid-template-columns:230px 1fr}.dept-tab{max-height:140px}.dept-tab strong{font-size:22px}.workspace{padding:32px 42px}.compact{width:140px;height:205px}.mini-copy strong{font-size:17px}.mini-copy small{font-size:12px}.film{min-height:330px}.film h3{font-size:34px}.card-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.person-card{height:460px}.card-name{font-size:24px}.card-role,.attribute{font-size:14px}.card-metrics{font-size:14px}.trait-chip{font-size:13px}}@media(max-width:1000px){.wordmark{display:none}.hud{padding:0 15px;gap:5px;justify-content:space-between}.hud button{padding:7px;font-size:13px}.hud .date{font-size:17px}.studio-layout{grid-template-columns:150px 1fr}.workspace{padding:20px}.staff-note{display:none}.film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-heading{align-items:start}.workspace-heading .actions{flex-direction:column}.collection{padding:18px 18px 0}.collection-controls{gap:10px}.collection-title p{font-size:13px}.building{grid-template-columns:60px 1fr}.building img{width:60px;height:75px}.building button{grid-column:2}.study-footer{gap:10px;padding-inline:12px;font-size:11px}.study-footer span{display:none}}@media(max-width:620px){.shell{grid-template-rows:auto minmax(0,1fr) 36px}.hud{flex-wrap:wrap;padding-block:6px}.hud button small{display:none}.studio-layout{grid-template-columns:108px 1fr}.departments{padding:8px 6px}.dept-tab{padding:8px}.dept-tab strong{font-size:14px}.dept-tab small{font-size:10px}.film-grid{grid-template-columns:1fr}.staff-line{overflow:auto}.workspace-heading{flex-direction:column}.workspace-heading .actions{flex-direction:row}.collection-title{align-items:start;flex-direction:column;gap:12px}h1{font-size:25px}.card-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.calendar{grid-template-columns:90px repeat(4,1fr);font-size:10px}.calendar>div{padding:8px 4px}.inspection-dialog .person-card{height: min(620px,82dvh)}.inspection-dialog .portrait{height:40%}}
+/* Keep the entire caption inside the collectible frame. */
+.card-face .portrait{height:38%}.card-face .attributes{gap:5px;padding:9px 0}.card-face .card-metrics{padding:6px 0}.card-face .trait-chip{margin-top:2px}
+.inspection-dialog .card-face .portrait{height:48%}.inspection-dialog .card-face .attributes{gap:12px;padding:18px 0}
+@media(max-height:800px) and (min-width:1001px){.workspace{padding:17px 28px}.workspace-heading{margin-bottom:14px}.workspace-heading h1{font-size:28px}.workspace-heading p{font-size:13px;margin-top:4px}.compact{height:125px;width:88px}.mini-copy strong{font-size:12px}.mini-copy small{font-size:9px}.staff-line{padding-bottom:12px;margin-bottom:12px}.section-label{margin:8px 0 12px}.section-label h2{font-size:23px}.film{padding:18px;gap:11px;min-height:230px}.film h3{font-size:25px}.film .film-foot{padding-top:10px}.staff-note{font-size:13px}.inspection-dialog .person-card{height:580px}.inspection-dialog .card-face .portrait{height:42%}}
+.card-back{gap:10px;padding:16px}.back-info{min-height:0;overflow:auto;display:grid;gap:10px;flex:1}.card-back .back-actions{flex:none;gap:6px}.card-back .back-actions button{min-height:35px;padding:6px 10px}.card-back p{line-height:1.5}.card-back h3{font-size:23px}
+.inspection-dialog .budget-line{padding:9px 0}.inspection-dialog .card-back{gap:12px}.inspection-dialog .card-back p{line-height:1.45}
+[hidden]{display:none!important}
+.trait-card{padding-bottom:28px}
+/* Full artwork with a translucent caption, matching the runtime personnel cards. */
+.person-card .card-face{display:block;isolation:isolate;background:#203943}
+.person-card .card-face .portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.person-card .card-face::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 20%,#102c3533 35%,#102c35c9 65%,#102c35ed)}
+.person-card .card-copy{position:absolute;inset-inline:0;bottom:0;background:transparent;pointer-events:none;text-shadow:0 1px 3px #102c3580}
+.card-turn-target{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent!important;z-index:0}
+.card-turn-target:focus-visible{outline-offset:-5px}.card-copy{z-index:1}.card-copy .attribute-help{pointer-events:auto}
+.attribute-help{border:0;padding:0;min-height:0;display:inline-flex;align-items:center;gap:5px;text-align:left;font:inherit;color:inherit;line-height:inherit;background:transparent!important;cursor:help}
+.attribute-help:hover{text-decoration:underline;text-underline-offset:3px}
+.attribute-tooltip{position:fixed;z-index:30;width:max-content;max-width:min(280px,calc(100vw - 20px));padding:12px 15px;background:#edead9;color:#203e44;border:1px solid #a0b39c;border-radius:5px;box-shadow:0 6px 22px #071d3266;font:14px/1.5 'Avenir Next',Avenir,sans-serif;pointer-events:auto}
+.card-back{cursor:pointer}.card-back .attribute-help{cursor:help}.card-back:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.inspection-dialog .budget-line .attribute-help{width:auto;min-width:0}
+.inspection-dialog .budget-line>span{white-space:nowrap;flex:none}
+
+/* Department navigation prioritizes work in progress over facility inventory. */
+.studio-layout{grid-template-columns:240px minmax(0,1fr)}
+.departments{background:#1b3439;gap:8px;padding:12px}
+.dept-tab{flex:1 0 96px;max-height:136px;min-height:96px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:12px;min-width:0}
+.dept-tab::after{background:linear-gradient(180deg,#122b3473,#122b34d9)}
+.dept-tab strong{font-size:19px;flex:none}
+.dept-projects{display:grid;gap:8px;width:100%;min-width:0}
+.dept-project{display:block;min-width:0}
+.dept-project-line{display:flex;gap:8px;align-items:baseline;font-size:12px;line-height:1.3}
+.dept-project-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.dept-project-value{flex:none;color:#cfdfd1;font-size:11px;font-variant-numeric:tabular-nums}
+.dept-project-track{display:block;height:2px;margin-top:4px;background:#bdcbbb33}
+.dept-project-track>span{display:block;height:100%;background:#b9cdb6}
+.dept-project-status,.dept-empty,.dept-more{font-size:11px;line-height:1.4;color:#bdcec6}
+.dept-project-status{display:block;margin-top:3px}
+.dept-more{margin-top:auto}
+@media(min-width:1700px){.studio-layout{grid-template-columns:270px minmax(0,1fr)}.dept-tab{max-height:150px}.dept-tab strong{font-size:22px}.dept-project-line{font-size:14px}.dept-project-value,.dept-empty,.dept-project-status,.dept-more{font-size:12px}}
+@media(max-height:800px){.departments{padding:8px;gap:6px}.dept-tab{padding:9px;gap:7px;flex-basis:88px;min-height:88px}.dept-projects{gap:6px}}
+@media(max-width:1000px){.studio-layout{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:620px){.studio-layout{grid-template-columns:155px minmax(0,1fr)}.dept-tab strong{font-size:16px}.dept-project-line{font-size:11px}}
+
+.dept-tab:has(.dept-project:nth-child(2)){min-height:118px}
+.dept-tab:has(.dept-projects):has(.dept-more){min-height:140px;max-height:150px}
+
+
+/* Illustrated traits share one compact row on the employee card face. */
+.trait-icons{display:flex;gap:7px;min-height:40px;align-items:center;margin-top:3px;flex:none}
+.trait-icons .trait-icon{pointer-events:auto;display:block;flex:0 0 40px;width:40px;height:40px;min-height:0;padding:0;border:1px solid #b6c8b35c;border-radius:6px;overflow:hidden;background:#18363e;cursor:pointer}
+.trait-icon img{display:block;width:100%;height:100%;object-fit:cover}
+.trait-icons .trait-icon:hover{border-color:var(--gold);transform:translateY(-2px)}
+.inspection-dialog .trait-icon{flex-basis:52px;width:52px;height:52px}
+.trait-art{display:block;padding:0;border:0;line-height:0}
+.trait-art img{width:120px;height:120px;border-radius:12px;object-fit:cover}
+.trait-detail-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(240px,1fr);gap:24px;align-items:start}
+.trait-detail-layout .trait-art img{width:160px;height:160px}
+@media(max-width:620px){.trait-detail-layout{grid-template-columns:1fr}}
+
+/* The team roster uses collection cards; enlarged dimensions belong only to inspection. */
+.team-dialog{width:min(1240px,94vw)}
+.team-gallery{max-height:65dvh}
+
+/* Attribute help is restricted to the displayed number, not the label or row. */
+.attribute-help{vertical-align:baseline;gap:0;white-space:nowrap}
+.card-back .attribute-help{width:auto}
+.attribute-help:hover b{text-decoration:underline;text-underline-offset:3px}
+
+
+/* Department identity lives in navigation; only working controls occupy the workspace. */
+.department-actions{display:flex;gap:8px;align-items:center;flex:none;margin-left:auto}
+.staff-line .department-actions{align-self:flex-start}
+.hud .wordmark{min-width:160px}
+.personnel-toolbar{display:flex;gap:18px;align-items:center}
+.room-tabs{display:flex;gap:10px;min-width:0;overflow-x:auto;padding:3px;flex:1}
+.room-tab{position:relative;isolation:isolate;flex:0 0 170px;height:64px;overflow:hidden;text-align:left;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;border:1px solid #789087;border-radius:4px;background:#17363e;color:#f0f1e6}
+.room-tab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.room-tab::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#122b342b,#122b34da)}
+.room-tab>span{font:17px Georgia,serif}.room-tab small{font-size:10px;color:#cfdbd3}
+.room-tab[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+
+.room-tab .facility-stopped{position:absolute;right:7px;top:6px;width:17px;height:17px;border-radius:50%;background:#914b35;color:#fff3d9;text-align:center;font:bold 12px/17px sans-serif}
+.studio-layout .workspace.post-workspace{--post-surface:var(--work-surface);padding:0;background:var(--post-surface)}
+.post-workspace .personnel-toolbar{padding:10px 18px;gap:18px;background:var(--nav)}
+.personnel-panel{background:#e4e9e3;color:#29484d;border:0;border-block:1px solid #b9c9c0;border-radius:0;padding:16px 30px;height:202px;overflow:auto}
+.facility-actions{gap:8px}.facility-actions button{display:grid;place-items:center;width:38px;height:38px;padding:0!important;min-height:0}
+.facility-actions button>span{font-size:29px;font-weight:300;line-height:1}.facility-actions svg{width:21px;height:21px}
+.manager-vacancy{display:grid;place-items:center;width:112px;height:164px;border:1px dashed #819990;font-size:12px}
+.room-team{display:flex;gap:32px;align-items:start}
+.room-team-group{flex:none}
+.room-crew{display:flex;gap:12px}.room-team .compact{width:112px;height:164px;color:#eff2e9}
+.post-film-table{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,420px));gap:28px 64px;align-items:start;margin:0;padding:22px 54px 12px}
+.post-project{min-height:0;gap:10px;padding:22px;overflow:visible}.post-project h3{font-size:29px}.post-project .film-tags{font-size:12px}
+.parallel-tasks{display:grid;gap:16px;margin:8px 0}
+.parallel-task{display:flex;align-items:center;gap:12px}.task-details{flex:1;min-width:0}.task-heading{display:flex;justify-content:space-between;gap:16px;font-size:14px}.parallel-task strong{font-weight:500}
+.parallel-task progress{display:block;width:100%;height:5px;margin:7px 0;accent-color:#456c61}
+.parallel-task small{font-size:11px;color:#4a6766}.post-project .film-foot{font-size:13px;gap:12px}
+@media(max-height:850px){.personnel-panel{height:162px;padding:12px 28px}.room-team .compact{width:90px;height:132px}.room-team-group{gap:5px}.room-team .mini-copy small{font-size:9px}.room-tab{height:58px;padding:8px 13px}.post-film-table{padding-top:16px}.post-project{padding:18px}.parallel-tasks{gap:11px}}
+@media(max-width:1150px){.personnel-toolbar{gap:8px}.room-tab{padding:9px 11px}.room-tab>span{font-size:16px}.department-actions button{padding:8px 10px}.hud .wordmark{display:none}}
+@media(max-width:800px){.personnel-toolbar{flex-wrap:wrap}.personnel-toolbar .department-actions{margin-left:auto}.room-tabs{flex:1;min-width:0}.post-film-table{grid-template-columns:minmax(0,1fr)}.room-team{gap:20px}.staff-line{flex-wrap:wrap}.staff-line .department-actions{margin-left:0}}
+
+/* Tiny portrait-only assignment cards supplement the compact and full personnel sizes. */
+.micro-person{display:block;width:42px;height:60px;flex:0 0 42px;padding:0;min-height:0;border:2px solid var(--grade,#83988f);border-radius:3px;overflow:hidden;background:#203c43;box-shadow:0 2px 4px #18313530}
+.micro-person img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.micro-service{cursor:help}.micro-service img{object-position:center}
+.post-eta{font-size:13px;color:#456260;padding:3px 0 5px}.post-eta b{color:#233f44}
+
+.task-caption{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.task-source{min-width:0;overflow-wrap:anywhere}.task-days{flex:none;text-align:right;white-space:nowrap}
+
+/* Full-art construction catalog: the whole available card is the build action. */
+.building-catalog-dialog{width:min(1040px,94vw);overflow:hidden;max-height:90dvh}
+.building-catalog-dialog[open]{display:flex;flex-direction:column}
+.building-catalog-dialog .dialog-header{flex:none;margin-bottom:18px}
+.building-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;overflow:auto;min-height:0;padding:6px;scrollbar-color:var(--line) transparent}
+.building-art-card{position:relative;isolation:isolate;display:flex;align-items:end;padding:0;height:430px;min-width:0;overflow:hidden;text-align:left;border:2px solid var(--line);border-radius:6px;background:var(--nav);box-shadow:0 5px 14px #0c252544;color:var(--ink)}
+.building-art-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.building-card-copy{display:flex;flex-direction:column;gap:12px;width:100%;padding:45px 18px 18px;background:linear-gradient(transparent,#102d38bd 22%,#102d38ed);text-shadow:0 1px 3px #0008}
+.building-card-copy>strong{font:26px/1.15 Georgia,serif}
+.building-card-description{font-size:13px;line-height:1.55;min-height:61px;color:#e0e8de}
+.building-card-status{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid #cad7c344;color:var(--gold);font-size:15px}
+.building-card-status b{font-weight:600}
+.building-art-card:enabled:hover{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 5px 14px #0c252544}
+.building-art-card:disabled{opacity:1;border-color:#8ba397}
+.building-art-card.owned .building-card-status{justify-content:start;color:#c5d8c7}
+@media(max-height:800px){.building-art-card{height:350px}.building-card-copy{padding-top:35px}}
+@media(max-width:760px){.building-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.building-card-copy>strong{font-size:23px}}
+@media(max-width:480px){.building-card-grid{grid-template-columns:1fr}}
+
+/* Context actions remain beside either face of the inspected employee. */
+.inspection-dialog{width:min(540px,96vw);padding:0 64px 0 16px;overflow:visible;max-height:94dvh}
+.inspection-dialog .dialog-header{right:8px;margin:0}
+.inspection-dialog .dialog-header button,.employee-actions button{width:42px;height:42px;min-height:42px;padding:9px;background:#193943;border:1px solid #849c96;border-radius:4px;display:grid;place-items:center}
+.employee-actions{position:absolute;right:8px;top:54px;display:flex;flex-direction:column;gap:10px}
+.employee-actions svg{width:23px;height:23px}
+.employee-actions button:hover,.employee-actions button:focus-visible{background:#315653;border-color:var(--gold)}
+.employee-actions .dismiss-action{color:#e7b3a1;margin-top:8px}
+.employee-actions .dismiss-action:hover{background:#603f3e;border-color:#e7b3a1}
+.staff-vacancy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px dashed #a8c7d4;box-shadow:none}
+.staff-vacancy>span{font-size:32px;font-weight:400;line-height:1}
+.unified-staff-strip .staff-vacancy>small{color:inherit;font-size:11px;line-height:1.4;text-align:center;max-width:100%;overflow-wrap:anywhere}
+@media(max-height:720px){.inspection-dialog .person-card{height:82dvh}.inspection-dialog .card-copy{padding:12px 18px}.inspection-dialog .card-face .attributes{gap:6px;padding:10px 0}}
+
+/* Assignment portraits clip onto the film sheet beside their own progress row. */
+.post-project .parallel-task{position:relative;min-height:88px;padding-inline:40px}
+.post-project .micro-person{position:absolute;width:76px;height:108px;left:-38px;top:50%;transform:translateY(-50%) rotate(-5deg);overflow:visible;box-shadow:3px 4px 7px #18313555;z-index:1}
+.post-project .parallel-task:nth-child(even) .micro-person{left:auto;right:calc(-16px - var(--film-inset));transform:translateY(-50%) rotate(4deg)}
+.post-project .parallel-task:nth-child(even) .micro-person:after{left:auto;right:-9px}
+.post-project .micro-person img{border-radius:1px}
+.post-project .micro-person:after{content:'';position:absolute;top:9px;left:-9px;width:22px;height:8px;border:2px solid #d7d3b4;border-radius:6px;box-shadow:1px 1px 2px #10283966;pointer-events:none}
+.post-project button.micro-person:hover{transform:translateY(-50%) rotate(0);border-color:var(--gold)}
+@media(max-height:850px){.post-project .micro-person{left:-34px}}
+
+/* A single quiet surface connects personnel and film work in this comparison. */
+.post-workspace .personnel-panel{background:var(--post-surface);border-block:0}
+.post-workspace .empty{color:#29484d}
+
+/* Post-production projects use a cut film strip rather than a stack of paper. */
+.film.post-project{--film-inset:34px;position:relative;padding:28px var(--film-inset);color:#eee9d9;background:linear-gradient(90deg,#161e1e 0 24px,#293130 24px calc(100% - 24px),#161e1e calc(100% - 24px));border:1px solid #414a43;border-radius:2px;box-shadow:0 7px 15px #263b382b}
+.post-project:before,.post-project:after{content:'';position:absolute;top:10px;bottom:10px;width:11px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='27' viewBox='0 0 11 27'%3E%3Crect x='.5' y='5' width='10' height='15' rx='2' fill='%23a6b2aa' stroke='%2365746b' stroke-width='1'/%3E%3C/svg%3E") repeat-y}
+.post-project:before{left:6px}.post-project:after{right:6px}
+.post-project .film-tags,.post-project .post-eta,.post-project .parallel-task small,.post-project .film-foot small{color:#b8c5bb}
+.post-project .post-eta b{color:#eee9d9}
+.post-project .film-foot{border-color:#63746a}
+.post-project .film-foot button{color:#eee9d9;border-color:#82968a}
+.post-project .film-foot button:hover{background:#ffffff12}
+.post-project progress{appearance:none;border:0;background:#60716666;accent-color:#cbb984}
+.post-project progress::-webkit-progress-bar{background:#60716666}
+.post-project progress::-webkit-progress-value{background:#cbb984}
+.post-project progress::-moz-progress-bar{background:#cbb984}
+.post-project .micro-person{left:calc(-16px - var(--film-inset));border:3px solid var(--grade,#84969d)}
+.post-project button.micro-person:hover{border-color:var(--grade,#84969d)}
+
+.post-project .micro-person.micro-vacancy{display:grid;place-items:center;font-size:30px;line-height:1;color:#c5dfeb;background:#18373e;border:2px dashed #a8c7d4;cursor:pointer}
+.post-project .micro-person.micro-vacancy:hover{background:#234650;border-color:var(--gold)}
+
+/* Shared department desk: people and projects sit on one continuous surface. */
+:root{--work-surface:#a6b2aa}
+.studio-layout .workspace.unified-workspace{display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--work-surface)}
+.unified-toolbar{min-height:70px;border-bottom:0}
+.unified-staff-strip{display:flex;gap:18px;flex:none;overflow-x:auto;padding:18px 30px 12px;scrollbar-color:var(--line) transparent}
+.unified-staff-strip>.compact{flex:none;color:var(--ink)}
+.unified-staff-strip>.compact:first-child{margin-right:14px}
+.unified-staff-strip .staff-vacancy{color:#c5dfeb;background:#18373e;border-color:#a8c7d4}
+.unified-staff-strip .staff-vacancy::after{content:none}
+.unified-staff-strip .staff-vacancy:hover{background:#234650;border-color:var(--gold)}
+.unified-project-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,420px));gap:34px 28px;padding:40px 34px;overflow:auto;min-height:0;align-content:start;scrollbar-color:var(--line) transparent}
+.film.paper-project{position:relative;isolation:isolate;overflow:visible;min-height:330px;padding:24px;gap:20px;box-shadow:4px 5px 0 #dedbc9,5px 6px 0 #7d8f8277,0 9px 18px #20372f26;color:#173b45}
+.paper-project-heading{padding-right:76px;min-height:118px;display:flex;flex-direction:column;gap:12px}
+.paper-project-heading h3{font-size:27px;line-height:1.15;margin:0}
+.paper-project-heading .film-kicker{font-size:11px;color:#486966}
+.paper-project .film-tags,.paper-project small{color:#486966}
+.paper-project-progress{margin-top:auto;display:grid;gap:9px}
+.paper-project-progress .film-status{margin:0;font-size:12px}
+.paper-project-progress>small{font-size:11px}
+.paper-project .film-foot{margin-top:0;padding-top:16px;align-items:center;font-size:13px}
+.paper-project .project-attachment{border:2px solid var(--grade,#a8c7d4)}
+.paper-project .project-attachment:hover{border-color:var(--grade,#a8c7d4)}
+.paper-project .rd-attached-vacancy{border-style:dashed;color:#c5dfeb}
+.paper-new-project{min-height:260px;align-self:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;border:1px dashed #70877b;color:#29484d;background:transparent}
+.paper-new-project>span{font-size:32px}.paper-new-project strong{font:23px Georgia,serif}
+@media(max-width:1150px){.unified-project-board{padding:36px 24px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px 24px}.unified-staff-strip{padding-inline:22px}}
+@media(max-height:800px){.unified-staff-strip{padding-block:12px 6px}.unified-staff-strip .compact{width:90px;height:132px}.unified-project-board{padding-top:32px}}
+.paper-new-project small{color:#48605a}
+
+/* Compact studio HUD above a calendar ribbon moving toward the fixed date. */
+.shell{grid-template-rows:44px 70px minmax(0,1fr) 36px}
+.hud{padding:0 24px;gap:14px}
+.hud .wordmark{font-size:21px;display:block;min-width:0}
+.hud button{min-height:30px;padding:4px 10px;font-size:14px;gap:7px}
+.hud .icon{font-size:20px}
+.studio-timeline{display:grid;grid-template-columns:240px minmax(0,1fr);background:#203e44;border-bottom:1px solid #658379;min-width:0;color:var(--ink)}
+.timeline-now{display:flex;align-items:center;gap:8px;padding:0 14px 0 24px;border-right:1px solid #658379;position:relative;z-index:1;background:#203e44}
+.timeline-now>button{display:grid;gap:3px;min-height:0;padding:0;border:0;text-align:left}
+.timeline-now time{font:19px Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.timeline-today-label{font-size:10px;color:#c6cebc}
+.timeline-preview-controls{display:flex;gap:2px;margin-left:auto}
+.timeline-preview-controls button{padding:0;min-height:27px;width:23px;font-size:18px;border:0;color:var(--gold)}
+.timeline-window{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#5b7778 transparent;padding:0 22px}
+.timeline-track{position:relative;height:65px;min-width:990px;margin-inline:16px}
+.timeline-event{position:absolute;left:calc(var(--day) / 30 * 100%);top:8px;transform:translateX(-50%);display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:6px;border:1px solid var(--event-color,#bcba98);border-radius:5px;background:#24454a;color:var(--event-color,#e6d9a9);box-shadow:0 2px 4px #10292c44}
+.timeline-event svg,.timeline-detail-icon svg{width:20px;height:20px}
+.event-writing{--event-color:#e2d4af}.event-preproduction{--event-color:#c0d2b2}.event-production{--event-color:#d2b68c}.event-postproduction{--event-color:#e3c778}.event-research{--event-color:#92c9e5}
+.timeline-event:hover,.timeline-event:focus-visible{z-index:3;background:#355d62;border-color:var(--gold)}
+.timeline-count{position:absolute;top:-6px;right:-7px;min-width:15px;padding:1px 3px;border-radius:7px;background:var(--gold);font:10px 'Avenir Next',sans-serif;color:#18363e}
+.timeline-event-details{display:grid;gap:14px}
+.timeline-event-details article{display:flex;align-items:center;gap:18px;border-top:1px solid var(--line);padding-top:18px}
+.timeline-event-details h3{margin-block:5px 8px}.timeline-event-details p{font-size:13px;color:var(--muted)}
+.timeline-event-details article>button{margin-left:auto;white-space:nowrap}
+.timeline-detail-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;color:var(--event-color);border:1px solid var(--event-color);border-radius:4px}
+@media(max-width:1000px){.studio-timeline{grid-template-columns:200px minmax(0,1fr)}.timeline-now{padding-left:15px}.hud{gap:4px}.hud .wordmark{font-size:17px}.hud button{padding-inline:5px}.timeline-now time{font-size:17px}}
+@media(max-width:620px){.hud .wordmark{display:none}.studio-timeline{grid-template-columns:170px minmax(0,1fr)}.timeline-now{padding-inline:10px}.timeline-now time{font-size:15px}}
+
+/* Six equal calendar-month spans always fit the ribbon; nearby markers use lanes. */
+.shell{grid-template-rows:44px auto minmax(0,1fr) 36px}
+.studio-timeline{height:var(--timeline-height,70px)}
+.timeline-window{overflow:hidden;padding-inline:12px}
+.timeline-track{min-width:0;width:auto;height:100%;margin-inline:12px}
+.timeline-event{left:calc(var(--position)*1%);top:calc(1px + var(--lane)*24px);width:22px;height:22px;min-height:22px;padding:2px;border-radius:3px}
+.timeline-event svg{width:16px;height:16px;pointer-events:none}
+
+/* Administration and distribution keep their task content on the common paper board. */
+.unified-project-board>.film:not(.paper-project){min-height:330px;padding:24px;gap:20px;box-shadow:4px 5px 0 #dedbc9,5px 6px 0 #7d8f8277,0 9px 18px #20372f26;color:#173b45}
+.unified-project-board>.film:not(.paper-project) h3{font-size:27px;line-height:1.15}
+.unified-project-board>.film:not(.paper-project) small{color:#486966}
+.unified-project-board>.film:not(.paper-project) p{font-size:14px;line-height:1.6}
+.unified-project-board>.film:not(.paper-project) .film-foot{font-size:13px;padding-top:16px;align-items:center}
+
+/* Cinema release tickets: a notched stock body with a perforated booking stub. */
+.unified-project-board>.film.release-ticket{--ticket-stock:#e2ca99;position:relative;isolation:isolate;overflow:visible;background:transparent;box-shadow:none;padding:22px 24px 18px;gap:18px;min-height:380px;border-radius:0;color:#263d3c}
+.release-ticket:nth-child(even){--ticket-stock:#dfbca8!important}
+.release-ticket:before{content:'';position:absolute;inset:0;background:var(--ticket-stock);z-index:-1;mask-image:radial-gradient(circle at 0 calc(100% - 76px),transparent 10px,#000 11px),radial-gradient(circle at 100% calc(100% - 76px),transparent 10px,#000 11px);mask-composite:intersect;border-radius:3px}
+.release-ticket:after{content:'';position:absolute;inset:8px;border:1px solid #5b61513b;z-index:-1;pointer-events:none}
+.ticket-kicker{display:flex;justify-content:space-between;padding-right:76px;gap:10px;font:10px Georgia,serif;color:#5d6555}
+.ticket-kicker>span{font:9px 'Avenir Next',sans-serif;white-space:nowrap}
+.ticket-heading{display:grid;gap:10px;padding-right:68px;min-height:106px}
+.release-ticket .ticket-heading h3{font-size:28px;line-height:1.12}
+.release-ticket .ticket-heading>small{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#815744}
+.release-ticket .film-tags,.release-ticket small{color:#536353!important}
+.ticket-receipts{display:flex;gap:32px}.ticket-receipts>span{display:grid;gap:4px}.ticket-receipts small{font-size:10px}.ticket-receipts strong{font:24px Georgia,serif}
+.ticket-run{display:grid;gap:8px;margin-top:auto}.ticket-run progress{height:4px}.ticket-run .film-status{font-size:12px}
+.release-ticket .ticket-stub{border-top:2px dashed #6b6e555c;margin:0 -13px;padding:16px 13px 0;min-height:60px;align-items:center}
+.ticket-stub>span{display:grid;gap:4px}.ticket-stub small{font-size:9px}.ticket-stub strong{font-size:12px;font-weight:500}.ticket-stub button{font-size:12px;min-height:34px}
+.release-ticket .project-attachment{border:2px solid var(--grade,#a8c7d4)}
+.release-ticket .project-attachment:hover{border-color:var(--grade,#a8c7d4)}
+.release-ticket .rd-attached-vacancy{border-style:dashed;color:#c5dfeb}
+.event-distribution{--event-color:#e2bb93}
+
+/* Administration shares the photographic facility selector with Post-production. */
+.admin-workspace .personnel-toolbar{padding:10px 18px;gap:18px;background:var(--nav)}
+.admin-workspace .room-tab{flex-basis:190px}
+.admin-workspace .admin-build-button{width:38px;height:38px;padding:0;font-size:27px;line-height:1}
+#admin-personnel{flex:none}
+
+/* Compact employee faces use the same translucent portrait shading as full cards. */
+.compact::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 20%,#102c3533 35%,#102c35c9 65%,#102c35ed)}
+
+/* Mixed administration work: a construction work order and a personnel case folder. */
+.admin-workspace .unified-project-board{gap:38px 32px}
+.admin-workspace .unified-project-board>.construction-project{position:relative;isolation:isolate;overflow:visible;min-height:410px;background:#ddd4b7;background-image:linear-gradient(#6f78640a 1px,transparent 1px),linear-gradient(90deg,#6f78640a 1px,transparent 1px);background-size:18px 18px;border:1px solid #978d71;border-radius:2px;box-shadow:0 8px 18px #263c3026;padding-top:18px}
+.construction-project:before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(135deg,#a77a3e 0 10px,#dfcd9e 10px 20px);pointer-events:none}
+.construction-header{display:flex;gap:20px;padding-right:76px;font:10px 'Avenir Next',sans-serif;letter-spacing:1.4px;color:#746242}
+.admin-project-heading{display:grid;gap:12px;padding-right:66px}
+.admin-project-heading>small{font-size:10px;line-height:1.5}
+.admin-workspace .admin-project-heading p{font-size:13px;line-height:1.55}
+.construction-plan{height:55px;color:#807954;opacity:.65}
+.construction-plan svg{height:100%;width:100%;fill:none;stroke:currentColor;stroke-width:1}
+.admin-job-progress{display:grid;gap:8px;margin-top:auto}.admin-job-progress progress{height:5px}.admin-job-progress>small{font-size:11px}
+.construction-project .film-foot>span{display:grid;gap:5px}.construction-project .film-foot strong{font-size:12px;font-weight:500}
+.admin-workspace .unified-project-board>.recovery-project{position:relative;isolation:isolate;overflow:visible;min-height:410px;background:#e7e2d0;border:1px solid #b1aa8f;border-radius:2px;box-shadow:4px 5px 0 #c8c0a4,0 8px 18px #263c3026;padding-top:30px}
+.case-file-tab{position:absolute;top:-17px;left:-1px;height:22px;padding:5px 16px 0;background:#e7e2d0;border:1px solid #b1aa8f;border-bottom:0;border-radius:5px 5px 0 0;font-size:9px;letter-spacing:1.4px;color:#6c715e;z-index:-1}
+.recovery-facts{display:grid;gap:16px;margin:0;font-size:12px}.recovery-facts>div{display:grid;gap:5px}.recovery-facts dt{color:#617269;font-size:10px}.recovery-facts dd{margin:0;line-height:1.5}
+.recovery-review{display:grid;grid-template-columns:1fr auto;gap:10px;border-top:1px solid #a6b4a5;padding-top:15px;margin-top:auto;font-size:13px}.recovery-review>small{grid-column:1/-1;font-size:10px}.recovery-project .film-foot>span{font-size:10px;max-width:150px;line-height:1.6}
+
+/* Shared project progress: activity / percent, bar, context / remaining days. */
+.project-progress{display:grid;gap:9px;width:100%;min-width:0;--progress-track:#526e6533;--progress-fill:#4a716a}
+.project-progress-heading,.project-progress-meta{display:flex;align-items:baseline;justify-content:space-between;gap:14px;min-width:0;line-height:1.35}
+.project-progress-heading{font-size:12px}.project-progress-heading>b{flex:none;font-size:12px;font-variant-numeric:tabular-nums}
+.project-progress-meta{font-size:10px;color:#486963}.project-progress-meta>span:first-child{min-width:0}.project-progress-days{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.project-progress>progress{display:block;appearance:none;width:100%;height:4px;margin:0;border:0;border-radius:0;background:var(--progress-track);accent-color:var(--progress-fill)}
+.project-progress>progress::-webkit-progress-bar{background:var(--progress-track)}.project-progress>progress::-webkit-progress-value{background:var(--progress-fill)}.project-progress>progress::-moz-progress-bar{background:var(--progress-fill)}
+.post-project .project-progress{--progress-track:#60716666;--progress-fill:#cbb984}.post-project .project-progress-meta{color:#c4d1cb}
+.rd-project .project-progress{--progress-track:#b9d6e333;--progress-fill:#dfebd6}.rd-project .project-progress-meta{color:#c4dbea}
+.dept-project-value{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Attached building and employee cards use the same larger portrait format. */
+.workspace .rd-attached-engineer{width:114px;height:162px;top:-24px}
+.workspace .rd-attached-engineer:after{width:11px;height:30px;left:14px;top:-8px}
+.paper-project-heading{padding-right:114px;min-height:150px}
+.workspace .rd-project-heading{padding-right:114px;min-height:132px}
+.ticket-heading{padding-right:114px;min-height:132px}
+.admin-project-heading,.construction-header{padding-right:114px}
+.post-project .micro-person{width:88px;height:126px;left:calc(-20px - var(--film-inset))}
+.post-project .parallel-task{min-height:84px;padding-inline:50px}
+.post-project .parallel-task:nth-child(even) .micro-person{right:calc(-20px - var(--film-inset))}
+.post-project .micro-person:after{width:24px;height:8px;top:10px;left:-10px}
+.post-project .parallel-task:nth-child(even) .micro-person:after{right:-10px}
+.post-project .parallel-tasks{gap:12px;margin-block:20px}
+
+/* Completed and pending preparation facilities share the department toolbar. */
+.preparation-buildings .room-tab{height:64px;flex-basis:190px}
+.preparation-buildings .room-tab small{font-size:10px;line-height:1.2}
+.room-tab.building-under-construction{border-color:#c9af6e;padding-top:13px}
+.room-tab.building-under-construction::before{content:'';position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(135deg,#a77a3e 0 10px,#dfcd9e 10px 20px);z-index:1;pointer-events:none}
+
+/* A single department leader and building-local specialists above a shared board. */
+.department-building-header{grid-column:1 / -1;grid-row:1;background:var(--nav);padding:7px 24px;min-height:44px;display:flex;align-items:center}
+.department-building-header:empty{padding:0;min-height:0}
+.department-primary-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.department-primary-actions button{font-size:12px;padding:6px 10px;min-height:30px}
+.department-staff-strip{gap:24px;padding-top:18px;padding-bottom:12px;align-items:stretch}
+.department-manager{flex:none;padding-right:24px;border-right:1px solid #7e928680}
+.building-specialists{display:flex;align-items:start;gap:18px;min-width:0}
+.building-no-staff{align-self:center;color:#34534c;font-size:13px;line-height:1.8;white-space:nowrap}.building-no-staff small{font-size:11px}
+@media(max-width:950px){.department-building-header{padding-inline:14px}}
+.department-staff-strip{overflow:hidden}
+.department-manager{padding-block:3px}
+.building-specialists{flex:1;overflow-x:auto;padding:3px 4px 10px;scrollbar-color:#70877b transparent}
+
+/* Preparation collects documents in a folder; production uses a shooting slate. */
+.film.paper-project.preparation-folder{background:#b7af88;border:1px solid #8d8b68;border-radius:2px 5px 5px 2px;padding:28px;box-shadow:0 9px 18px #20372f33;isolation:isolate}
+.preparation-folder::before{content:'';position:absolute;inset:12px 10px 10px 14px;background:#e8e3ce;border:1px solid #d1ccb6;box-shadow:0 2px 3px #484c3426;z-index:-1;pointer-events:none}
+.preparation-folder::after{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:#8c8e6c66;pointer-events:none}
+.preparation-folder-tab{position:absolute;top:-22px;left:-1px;padding:6px 18px 7px;background:#b7af88;border:1px solid #8d8b68;border-bottom:0;border-radius:5px 6px 0 0;font-size:10px;letter-spacing:.4px;color:#374d40;z-index:-1}
+.preparation-folder .paper-project-heading{border-bottom:1px solid #c0c4ab;padding-bottom:14px}
+.preparation-folder .film-foot{border-color:#bdc1a6}
+.film.paper-project.production-slate{background:#263130;color:#f0eddc;border:1px solid #172220;border-radius:3px;padding-top:64px;box-shadow:0 8px 16px #17332a40;min-height:370px}
+.production-slate::before{content:'';position:absolute;left:-1px;right:-1px;top:-1px;height:32px;border:1px solid #172220;border-radius:3px 3px 0 0;background:repeating-linear-gradient(135deg,#dedbc9 0 27px,#263130 27px 54px);box-shadow:0 5px 0 #172220;pointer-events:none}
+.production-slate::after{content:'';position:absolute;top:42px;left:13px;width:6px;height:6px;background:#8c958a;border:1px solid #b0b9aa;border-radius:50%;box-shadow:0 0 0 3px #1d2826;pointer-events:none}
+.production-slate .paper-project-heading{min-height:150px;border-bottom:1px solid #77877b77;padding-bottom:14px}
+.production-slate .paper-project-heading .film-kicker,.production-slate .film-tags,.production-slate small{color:#bdc9bd}
+.production-slate .project-progress{--progress-track:#91a29340;--progress-fill:#e0d8b6}
+.production-slate .project-progress-meta{color:#bdc9bd}
+.production-slate .film-foot{border-color:#77877b77}
+.production-slate .film-foot button{color:#f0eddc;border-color:#8c9b8d}
+.production-slate .film-foot button:hover{background:#ffffff12}
+
+/* Wire paperclips and stable, randomly tilted project attachments. */
+.workspace .clipped-project-card{transform:translateY(var(--attachment-y,0px)) rotate(var(--attachment-angle,6deg));transition:transform 180ms ease;transform-origin:center center}
+.workspace .post-project .micro-person.clipped-project-card{--attachment-y:-50%;transform:translateY(-50%) rotate(var(--attachment-angle,6deg))}
+.workspace .clipped-project-card:hover,.workspace .clipped-project-card:focus-visible,.workspace .post-project .micro-person.clipped-project-card:hover,.workspace .post-project .micro-person.clipped-project-card:focus-visible{transform:translateY(var(--attachment-y,0px)) rotate(0deg);z-index:4}
+/* The photograph occludes the rear wire while the inner loop stays in front. */
+.workspace .rd-attached-engineer.clipped-project-card{top:-18px}
+.workspace .clipped-project-card>img{position:relative;z-index:1}
+.workspace .clipped-project-card::before,.workspace .clipped-project-card::after{content:'';position:absolute;top:-15.6px;left:12px;right:auto;width:27.6px;height:51.6px;border:0;border-radius:0;box-shadow:none;pointer-events:none;transform:none;background:linear-gradient(90deg,var(--paperclip-color),color-mix(in srgb,var(--paperclip-color) 55%,white) 45%,var(--paperclip-color));mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2048%22%3E%3Cpath%20d%3D%22M9%2015v19a3%203%200%200%200%206%200V10a5%205%200%200%200-10%200v26a7%207%200%200%200%2014%200V14%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:drop-shadow(1px 2px 1px #0c221b99);z-index:0}
+.workspace .clipped-project-card::after{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2048%22%3E%3Cpath%20d%3D%22M9%2015v19a3%203%200%200%200%206%200V10a5%205%200%200%200-10%200v4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;z-index:2}
+.workspace .post-project .micro-person.clipped-project-card::before,.workspace .post-project .micro-person.clipped-project-card::after{width:22.8px;height:44.4px;top:1px;left:-9px;right:auto;transform:rotate(90deg)}
+.workspace .post-project .parallel-task:nth-child(even) .micro-person.clipped-project-card::before,.workspace .post-project .parallel-task:nth-child(even) .micro-person.clipped-project-card::after{left:auto;right:-9px;transform:rotate(-90deg)}
+@media(prefers-reduced-motion:reduce){.workspace .clipped-project-card{transition:none}}
+
+/* Light modal surfaces; collectible artwork keeps its own caption palette. */
+dialog{background:var(--work-surface);color:#173b45;--muted:#405f58;border-color:#82978c}
+dialog :is(input,select){background:#e9e5d3;color:#173b45;border-color:#799389}
+dialog .panel-note{background:#e9e5d3;color:#234442;border-left-color:#a78345}
+dialog :is(.person-card,.compact,.building-art-card){color:#e8ece1;--muted:#b1c1b9}
+dialog.inspection-dialog{background:transparent;border:0;box-shadow:none;color:#e8ece1;--muted:#b1c1b9}
+/* An upgrade is one building card with a single explicit action underneath. */
+dialog.building-upgrade-dialog{background:transparent;border:0;box-shadow:none;padding:12px 54px;width:min(490px,96vw);max-height:94dvh;color:#e8ece1;overflow:auto}
+.building-upgrade-dialog .dialog-header{position:absolute;top:12px;right:4px;margin:0;z-index:2}
+.building-upgrade-dialog .dialog-header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.building-upgrade-dialog .dialog-header button{width:38px;height:38px;padding:0;background:#193943;color:#e8ece1}
+.building-upgrade-preview{display:grid;gap:14px}
+.building-art-card.upgrade-building-card{height:min(560px,70dvh);min-height:390px;border-color:var(--gold);box-shadow:0 12px 30px #081a2466}
+.upgrade-building-card .building-card-copy{padding:65px 24px 24px;gap:13px;background:linear-gradient(transparent,#102d38d9 20%,#102d38fa)}
+.upgrade-building-card h3{font:32px/1.1 Georgia,serif}
+.upgrade-building-card .building-card-description{min-height:0;font-size:14px}
+.building-upgrade-level{font-size:21px;color:#ead49e}
+.building-upgrade-benefit{border-top:1px solid #cad7c366;padding-top:15px;font-size:15px;line-height:1.4}
+.building-upgrade-confirm{width:100%;min-height:50px;background:#dab96f;color:#17343b;border-color:#efd497;font-weight:600;font-size:16px;box-shadow:0 4px 12px #081a2444}
+.building-upgrade-confirm:hover:enabled{background:#e8cb8b;border-color:#f4dfa9}
+.building-upgrade-confirm:disabled{opacity:1;background:#929d93;color:#40554e;border-color:#7e9286}
+.building-upgrade-note{text-align:center;color:#e8ece1;font-size:13px}
+
+/* Available buildings float over the backdrop, with explicit purchase buttons. */
+dialog.building-catalog-dialog{background:transparent;border:0;box-shadow:none;color:#e8ece1;padding:12px 54px;width:min(1160px,96vw);max-height:94dvh}
+dialog.building-catalog-dialog.catalog-count-2{width:min(820px,96vw)}
+dialog.building-catalog-dialog.catalog-count-1{width:min(460px,96vw)}
+.building-catalog-dialog .dialog-header{position:absolute;top:18px;right:4px;margin:0;z-index:2}
+.building-catalog-dialog .dialog-header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.building-catalog-dialog .dialog-header button{width:38px;height:38px;padding:0;background:#193943;color:#e8ece1}
+.building-catalog-dialog .building-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:6px;align-items:start}
+.building-catalog-dialog.catalog-count-2 .building-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.building-catalog-dialog.catalog-count-1 .building-card-grid{grid-template-columns:1fr}
+.building-purchase-option{display:grid;gap:14px;min-width:0}
+.building-purchase-option .building-art-card{height:min(510px,66dvh);min-height:330px;border-color:var(--gold)}
+.building-purchase-option .building-card-description{min-height:64px}
+.building-catalog-empty{padding:70px 0;text-align:center;line-height:1.5}
+@media(max-width:800px){.building-catalog-dialog .building-card-grid,.building-catalog-dialog.catalog-count-2 .building-card-grid{grid-template-columns:1fr}.building-purchase-option{max-width:360px;width:100%;justify-self:center}}
+
+/* Upcoming milestones form one ordered row, independent of date spacing. */
+.studio-timeline{height:64px}
+.timeline-window{display:flex;align-items:center;overflow:hidden;padding-inline:24px}
+.timeline-track{display:flex;align-items:center;gap:10px;min-width:0;width:100%;height:100%;margin:0}
+.timeline-event{position:relative;left:auto;top:auto;transform:none;flex:0 1 28px;min-width:0;width:28px;height:28px;min-height:28px;padding:4px;border-radius:4px}
+.timeline-event svg{width:18px;max-width:100%;height:18px}
+.timeline-empty{color:#b9c8bd;font-size:12px}
+
+/* A slim continuous forecast: same-day events keep separate horizontal slots. */
+.studio-timeline{height:44px}
+.timeline-now>button{display:block}
+.timeline-track{display:block;position:relative}
+.timeline-line{position:absolute;inset-inline:0;top:50%;height:1px;background:#82968a;opacity:.65;pointer-events:none}
+.timeline-event{position:absolute;top:8px;flex:none}
+.timeline-empty{position:relative;display:inline-block;margin-top:13px;background:#203e44;padding-inline:6px}
+.dept-tab strong{display:flex;align-items:center;gap:8px}
+.dept-symbol{display:inline-flex;flex:none;color:var(--event-color,#d5c496)}
+.dept-symbol svg{width:20px;height:20px}
+.event-administration{--event-color:#d5c496}
+
+.film[data-admin-project].is-timeline-target,.film[data-admin-project]:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* Vacant attachments keep their dark fill while turning toward the viewer. */
+.workspace .rd-attached-engineer.rd-attached-vacancy,
+.workspace .post-project .micro-person.micro-vacancy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;background:#18373e;color:#c5dfeb}
+.workspace .rd-attached-engineer.rd-attached-vacancy:hover,
+.workspace .rd-attached-engineer.rd-attached-vacancy:focus-visible,
+.workspace .post-project .micro-person.micro-vacancy:hover,
+.workspace .post-project .micro-person.micro-vacancy:focus-visible{background:#18373e;color:#c5dfeb;border-color:var(--gold)}
+.workspace :is(.rd-attached-vacancy,.micro-vacancy)>span{font-size:30px;line-height:1}
+.workspace :is(.rd-attached-vacancy,.micro-vacancy)>small{font-size:11px;line-height:1.4;text-align:center;color:inherit;max-width:100%;overflow-wrap:anywhere}
+/* Employee choices float directly over the modal backdrop. */
+dialog.staff-picker-dialog{background:transparent;border:0;box-shadow:none;color:#e8ece1;--muted:#b1c1b9;padding:12px 54px;width:fit-content;max-width:96vw;max-height:94dvh;overflow:hidden}
+.staff-picker-dialog .dialog-header{position:absolute;top:12px;right:4px;margin:0;z-index:2}
+.staff-picker-dialog .dialog-header>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.staff-picker-dialog .dialog-header button{width:38px;height:38px;padding:0;background:#193943;color:#e8ece1}
+.staff-picker-dialog .desk-picker{justify-content:center;max-width:980px;max-height:calc(94dvh - 24px);overflow:auto;align-items:start}
+.staff-picker-dialog .desk-picker .compact{flex:none}
+.staff-picker-dialog .desk-picker>p{padding:48px 16px;text-align:center;color:#e8ece1}
+
+/* Large assignment and recruitment portraits wrap within a bounded overlay. */
+dialog.staff-picker-dialog{width:min(1200px,96vw)}
+.staff-picker-dialog .desk-picker{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;max-width:none;padding:12px;align-items:flex-start}
+.staff-picker-dialog .desk-picker .compact{width:280px;height:410px;max-width:100%}
+.staff-picker-dialog .desk-picker .mini-copy{padding:18px 16px}
+.staff-picker-dialog .desk-picker .mini-copy strong{font-size:23px;line-height:1.12}
+.staff-picker-dialog .desk-picker .mini-copy small{font-size:14px;line-height:1.5}
+.hiring-option{display:grid;gap:12px;width:280px;max-width:100%;flex:none}
+.hiring-option>.compact{position:relative;overflow:hidden;border:3px solid var(--grade);border-radius:4px;box-shadow:0 6px 18px #061b2466}
+.hiring-option>.compact>img{display:block;width:100%;height:100%;object-fit:cover}
+.hiring-option>.compact>.mini-copy{z-index:1}
+.hiring-option .building-upgrade-confirm{font-size:16px;min-height:48px}
+@media(max-width:650px){dialog.staff-picker-dialog{padding:48px 12px 12px}.staff-picker-dialog .desk-picker{max-height:calc(94dvh - 60px)}}
+
+/* Recruitment uses the same complete, reversible employee card as inspection. */
+.hiring-grid .hiring-option{width:320px}
+.hiring-option .person-card{width:100%;max-width:none;height:560px;margin:0;flex:none}
+.hiring-option .card-copy{padding:18px}
+.hiring-option .card-name{font-size:25px}
+.hiring-option .card-role,.hiring-option .attribute{font-size:13px}
+.hiring-option .card-metrics{font-size:14px}
+.hiring-option .card-face .attributes{gap:9px;padding:14px 0}
+.hiring-option .card-back{padding:22px;gap:13px;overflow:auto}
+.hiring-option .card-back p{font-size:14px;line-height:1.5}
+.hiring-option .card-back .budget-line{padding:12px 0;font-size:13px}
+.hiring-option .card-back .budget-line>span{white-space:nowrap}
+/* Contract negotiation has its own light workspace, ready for additional terms. */
+dialog.contract-dialog{width:min(960px,94vw);padding:28px;max-height:92dvh}
+.contract-offer{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px}
+.contract-candidate img{width:100%;height:255px;object-fit:cover;border:2px solid #789186;border-radius:4px}
+.contract-candidate h3{margin-top:14px;font-size:25px}
+.contract-candidate p{margin:6px 0 10px}
+.contract-terms h3{font-size:23px;margin:0 0 16px}
+.contract-term-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.contract-term-options button{display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:center;padding:14px 8px;background:#e9e5d3;border-color:#748c80}
+.contract-term-options button[aria-pressed=true]{background:#e4cb90;border-color:#8e723b;box-shadow:inset 0 0 0 1px #8e723b}
+.contract-term-options strong{font-size:20px;font-family:Georgia,serif;font-weight:400}
+.contract-term-options small{font-size:11px;color:#40594e}
+.contract-summary{margin:18px 0 12px}
+.contract-summary>div{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #758d7e77}
+.contract-summary dt{font-size:13px}.contract-summary dd{margin:0;text-align:right;font-weight:600;font-size:14px}
+.contract-summary>div:first-child dd{font-size:25px}.contract-summary dd small{display:block;font-weight:400;font-size:11px;margin-top:4px}
+.contract-pay-note{font-size:13px;line-height:1.5;color:#405f58}.contract-error{color:#793c32;margin-top:12px}
+.contract-footer{display:flex;justify-content:space-between;gap:18px;margin-top:26px;padding-top:20px;border-top:1px solid #758d7e}
+.contract-footer .primary{min-width:240px}
+@media(max-width:700px){.contract-offer{grid-template-columns:1fr}.contract-candidate{display:none}.contract-footer{flex-wrap:wrap}.contract-footer .primary{min-width:0;flex:1}.contract-term-options small{font-size:10px}}
+
+/* Shared Lucide symbols match the main application's StudioHud. */
+.hud .hud-icon{width:18px;height:18px;flex:none;color:#b9cdc0}
+.hud button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+dialog.reference-dialog{width:min(1200px,94vw);height:min(850px,90dvh);max-height:90dvh;overflow:hidden}
+dialog.reference-dialog[open]{display:flex;flex-direction:column}
+.reference-dialog .dialog-header{flex:none;margin-bottom:16px}
+.reference-tabs{display:flex;flex:none;align-items:center;gap:10px;padding-bottom:16px;flex-wrap:wrap}
+.reference-tabs button,.reference-tabs a{padding:8px 14px;border:1px solid #799389;border-radius:4px;color:#234442;font-size:14px}
+.reference-tabs [aria-pressed=true]{background:#234442;color:#f0ead8}
+.reference-content{min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 5px 20px}
+.reference-content .card-grid,.reference-content .trait-grid{overflow:visible;padding-top:0}
+.reference-buildings{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.reference-building{overflow:hidden;background:var(--paper);border:1px solid #83988d;border-radius:5px;color:#234442}
+.reference-building>img{width:100%;height:170px;object-fit:cover}
+.reference-building>div,.reference-topic{padding:18px}
+.reference-building h3,.reference-topic h3{font-size:23px;margin:7px 0 10px}
+.reference-building p,.reference-topic p{font-size:14px;line-height:1.5;margin-bottom:16px}
+.reference-building strong,.reference-topic strong{font-size:12px}
+.reference-topic{background:var(--paper);border:1px solid #83988d;border-radius:5px;color:#234442}
+
+/* Daily planning board with grouped month headings and one lane per film. */
+dialog.weekly-calendar-dialog{width:min(1560px,96vw);height:min(1040px,92dvh);max-height:92dvh;padding:28px;overflow:hidden}
+dialog.weekly-calendar-dialog[open]{display:flex;flex-direction:column}
+.weekly-calendar-dialog .dialog-header{flex:none;margin-bottom:20px}
+.weekly-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.weekly-board{position:relative;isolation:isolate;min-height:100%;}
+.calendar-months,.calendar-days,.weekly-project{display:grid;grid-template-columns:repeat(var(--calendar-days),24px)}
+.weekly-header{position:sticky;top:0;z-index:3;background:#a4b3ac;padding-bottom:18px;margin-bottom:5px}
+.calendar-months strong{min-width:0;font-size:14px;line-height:1.35;padding:12px 8px;border-left:1px solid #7d938b;color:#173c45;white-space:normal}
+.calendar-days time{text-align:center;font-size:10px;line-height:30px;color:#173c45;border-left:1px solid #77918940;border-bottom:2px solid #6c8580;font-variant-numeric:tabular-nums}
+.calendar-days .is-weekend{background:#8ba39a35}
+.calendar-days .is-current{background:#e8d6a5;border-bottom-color:#ad7d32;font-weight:700}
+.weekly-projects{padding:6px 0 20px;display:grid;gap:10px}
+.weekly-project{position:relative;z-index:2;row-gap:7px;grid-auto-rows:36px}
+.weekly-project .weekly-bar{min-width:0;min-height:0;display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-right:2px;border:1px solid #244e54;border-radius:4px;background:#244e54;color:#f0eddd;text-align:left;padding:5px 8px;box-shadow:0 2px 3px #173c4520}
+.weekly-project .weekly-bar.is-planned{background:#d9e0d5;color:#23474b;border-color:#7b9590;border-style:dashed}
+.weekly-project .weekly-bar:hover{background:#345f63;color:#fff9e8}
+.weekly-project .weekly-bar:focus-visible{outline:3px solid #d9b568;outline-offset:2px}
+.weekly-bar svg{width:18px;height:18px;flex:none}
+.weekly-bar>span{min-width:0;overflow:hidden}
+.weekly-bar strong{font-size:13px;line-height:1.2;overflow:hidden;display:block;white-space:nowrap;text-overflow:ellipsis}
+.weekly-unscheduled{flex:none;font-size:12px;line-height:1.5;margin-top:15px;color:#3b5c5c}
+.weekly-unscheduled{color:#79522e}
+@media(max-width:800px){dialog.weekly-calendar-dialog{padding:18px}.weekly-calendar-dialog .dialog-header h2{font-size:25px}}
+
+.calendar-today-line{position:absolute;top:0;bottom:0;width:2px;background:#c78a36;z-index:1;pointer-events:none}
+.calendar-days .is-current{background:#e8bf78;border-bottom-color:#b47324;box-shadow:inset 0 -3px #b47324}
+
+/* Buildings remain a separate, locally scrolling hand beside the department table. */
+.studio-layout .workspace.unified-workspace{display:grid;grid-template-columns:minmax(0,1fr) 200px;grid-template-rows:auto auto minmax(0,1fr)}
+.unified-workspace>.department-staff-strip{grid-column:1;grid-row:2;min-width:0;overflow-x:auto}
+.unified-workspace>:is(.unified-project-board,.post-film-table,.rd-project-board){grid-column:1;grid-row:3;min-width:0;min-height:0;overflow:auto}
+.department-building-rail{grid-column:2;grid-row:2 / 4;display:flex;flex-direction:column;gap:12px;padding:18px 14px;overflow:auto;min-height:0;border-left:1px solid #7b918966;background:#93a59d;scrollbar-color:#647d75 transparent}
+.department-building-card{position:relative;isolation:isolate;flex:none;width:100%;height:108px;min-height:108px;display:flex;flex-direction:column;justify-content:end;gap:5px;overflow:hidden;padding:12px;text-align:left;border:1px solid #84988d;border-radius:4px;background:#18363e;color:#e8ece1;box-shadow:0 3px 6px #18363e20}
+.department-building-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,#15333bd9)}
+.department-building-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.department-building-card>span{font:19px/1.1 Georgia,serif}
+.department-building-card>small{font-size:10px;line-height:1.2;color:#d0ddd4}
+.department-building-card:hover{border-color:var(--gold);background:#18363e}
+.department-building-card.department-build-add{align-items:center;justify-content:center;text-align:center;border:2px dashed #5c7770;background:#aeb9b3;color:#36564e;box-shadow:none}
+.department-build-add::before{content:none}
+.department-building-card.department-build-add>span{font:32px/1 sans-serif}
+.department-building-card.department-build-add>small{color:#36564e;font-size:12px}
+.department-building-card.department-build-add:hover{background:#b9c3bb;border-color:#36564e}
+dialog.building-inspection-dialog{position:fixed;width:min(490px,96vw);max-height:94dvh;background:transparent;border:0;box-shadow:none;padding:12px 64px 12px 12px;overflow:visible;color:#e8ece1}
+.building-inspection-dialog .dialog-header{position:absolute;right:8px;top:12px;margin:0}
+.building-inspection-dialog .dialog-header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.building-inspection-dialog .dialog-header button{width:42px;height:42px;min-height:42px;padding:0;background:#193943;color:#e8ece1}
+.building-inspection-dialog .employee-actions{top:66px}
+.inspected-building-card{height:min(580px,85dvh);border-color:var(--gold);box-shadow:0 12px 30px #081a2466}
+.reference-building.is-reference-target{outline:2px solid #b38739;outline-offset:3px}
+@media(max-width:950px){.studio-layout .workspace.unified-workspace{grid-template-columns:minmax(0,1fr) 156px}.department-building-rail{padding:12px 8px}.department-building-card>span{font-size:16px}}
+.department-building-card.building-under-construction{border-color:#c9af6e}
+.department-building-card.building-under-construction::after{content:'';position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(135deg,#a77a3e 0 10px,#dfcd9e 10px 20px);pointer-events:none}

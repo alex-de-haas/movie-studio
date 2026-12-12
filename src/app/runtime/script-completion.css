@@ -1,0 +1,48 @@
+.script-completion-dialog[role=dialog]{width:calc(100vw - 48px);max-width:850px;max-height:90dvh;overflow:auto;padding:26px;gap:22px;background:#e8ece3;color:#243d52;border:1px solid #91a99a;border-radius:8px;font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif}
+.script-completion-dialog h2{font:28px/1.2 Georgia,serif}
+.script-completion-dialog [id][class*=text-muted]{color:#61766b}
+.script-completion-body{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.2fr);gap:24px;background:#355b58;border-radius:7px;padding:24px}
+.completion-manuscript{position:relative;align-self:start;background:#f1eddf;color:#29434b;border-radius:3px;padding:22px;box-shadow:4px 4px 0 #c8cbbc,7px 7px 0 #9cae9e;min-width:0}
+.completion-manuscript>svg{color:#7d8d7c;margin-bottom:14px}
+.completion-date{font-size:10px;color:#6e8077}
+.completion-manuscript h3{font:27px/1.2 Georgia,serif;margin:10px 0;overflow-wrap:anywhere}
+.completion-manuscript>p{font-size:12px;color:#6e8077}
+.completion-scores{display:grid;gap:15px;margin-top:22px;padding-top:16px;border-top:1px solid #b8c5b4}
+.completion-scores span{display:flex;align-items:center;gap:6px;font-size:11px;color:#62766b}
+.completion-scores strong{display:block;font:25px Georgia,serif;margin-top:5px}
+.completion-scores small{font:12px 'Avenir Next',sans-serif;color:#6e8077}
+.completion-people{display:flex;flex-wrap:wrap;align-content:start;justify-content:center;gap:18px 16px;min-width:0}
+.completion-person{width:150px;max-width:100%;color:#edf1e5}
+.completion-person .personnel-xp-ring{width:36px;height:36px;top:7px;left:7px}
+.completion-person-result{font-size:11px;text-align:center;margin-top:12px;color:#52675f;min-height:17px}
+.completion-person[data-level-up] .completion-person-result{color:#7f5a22;font-weight:600;animation:completion-level-up .65s ease-out}
+.completion-person[data-level-up] .personnel-xp-ring{box-shadow:0 0 12px #e7ca8188}
+.completion-actions{display:flex;flex-wrap:wrap;align-items:start;gap:10px}
+.completion-actions button{border:1px solid #94aca0;border-radius:4px;padding:11px 14px;font:12px 'Avenir Next',sans-serif;min-height:40px;color:#294a50}
+.completion-actions button:hover:enabled{background:#d9e4d7}
+.completion-actions button:disabled{opacity:.5;cursor:not-allowed}
+.completion-actions button:focus-visible{outline:3px solid #bd9e58;outline-offset:3px}
+.completion-next{margin-left:auto;max-width:270px;text-align:right}
+.completion-next .completion-primary{background:#2d6469;border-color:#2d6469;color:#fff}
+.completion-next .completion-primary:hover:enabled{background:#244f53}
+.completion-next p{font-size:11px;line-height:1.5;color:#805c32;margin:7px 0 0}
+@keyframes completion-level-up{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.script-completion-body{grid-template-columns:1fr;padding:16px}.completion-next{max-width:none;margin-left:0;text-align:left}}
+@media(prefers-reduced-motion:reduce){.completion-person[data-level-up] .completion-person-result{animation:none}}
+
+.script-completion-dialog .completion-person-result{color:#d3dfcb}
+.script-completion-dialog .completion-person[data-level-up] .completion-person-result{color:#f1d79d}
+
+.completion-finance{border-top:1px solid #b8c5b4;padding-top:14px;margin-top:18px}
+.completion-finance dl{display:grid;gap:7px;font-size:11px;line-height:1.4}
+.completion-finance dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.completion-finance dd{white-space:nowrap;font-variant-numeric:tabular-nums}
+.completion-finance dt{color:#61736a}
+.completion-finance .completion-cost-total{border-top:1px solid #b8c5b4;padding-top:10px;margin-top:3px;font-weight:600}
+.completion-finance .completion-cost-total dt{color:#29434b}
+.completion-sale-result{font-weight:600}.completion-finance .completion-sale-result[data-positive=false],.completion-finance .completion-sale-result[data-positive=false] dt{color:#974738}.completion-finance .completion-sale-result[data-positive=true],.completion-finance .completion-sale-result[data-positive=true] dt{color:#38664d}
+.completion-finance>p{font-size:9px;line-height:1.5;color:#6e8077;margin:10px 0 0}
+.script-completion-dialog .completion-scores{grid-template-columns:1fr 1fr;gap:12px}
+.script-completion-dialog[role=dialog]{display:flex;flex-direction:column;overflow:hidden}
+.script-completion-dialog>:not(.script-completion-body){flex-shrink:0}
+.script-completion-body{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin}

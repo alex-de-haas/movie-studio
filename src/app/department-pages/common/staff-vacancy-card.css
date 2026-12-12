@@ -1,0 +1,5 @@
+.sw-room .staff-vacancy-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;flex:0 0 var(--staff-card-width,120px);width:100%;aspect-ratio:var(--collectible-card-ratio,2/3);padding:0;border:2px dashed #91a9a5;border-radius:8px;background:transparent;color:#46635e;text-align:center;font:12px/1.4 'Avenir Next',Avenir,'Segoe UI',sans-serif;cursor:pointer}
+.staff-vacancy-card>.staff-vacancy-plus{font:34px/1 Georgia,serif}
+.staff-vacancy-card>.staff-vacancy-label{font:inherit}
+.sw-room .staff-vacancy-card:hover:enabled{background:#dce5db;border-color:#718c80}
+.sw-room .staff-vacancy-card:disabled{opacity:.5;cursor:not-allowed}

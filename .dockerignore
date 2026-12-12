@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!index.html
+!*.config.*
+!tsconfig.json
+!public/**
+!docs/design/**
+!src/**
+!server/**

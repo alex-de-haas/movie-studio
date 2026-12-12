@@ -1,0 +1,102 @@
+import { SAVE_CONTRACT } from '../src/persistence/saveContract.ts';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createStudioServer } from '../server/server.mjs';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const directory = await mkdtemp(join(tmpdir(), 'story-rarity-'));
+const server = createStudioServer({ dataDir: directory, env: {} });
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+const saved = () => page.waitForFunction(() => window.render_game_to_text && JSON.parse(window.render_game_to_text()).save === 'saved');
+const read = async () => (await page.request.get(origin + '/api/workspace')).json();
+const snapshot = workspace => workspace.campaigns.find(c => c.id === workspace.activeCampaignId).snapshot;
+const colors = { common: 'rgb(101, 117, 129)', rare: 'rgb(53, 124, 168)', epic: 'rgb(134, 92, 165)', legendary: 'rgb(178, 138, 55)' };
+const card = id => page.locator(`[data-tag-id="${id}"] .story-art-card`);
+const edit = page.getByRole('dialog');
+await mkdir('output/story-rarity', { recursive: true });
+try {
+  await page.goto(origin + '/editor/tags'); await saved();
+  const first = await read();
+  const initialTags = snapshot(first.workspace).catalogs.tags;
+  assert.ok(Object.values(initialTags).every(tag => tag.rarity));
+  assert.deepEqual([...new Set(Object.values(initialTags).map(tag => tag.rarity))].sort(), Object.keys(colors).sort());
+  await page.goto('about:blank');
+  const legacy = structuredClone(first.workspace);
+  for (const catalogs of [legacy.library.catalogs, ...legacy.campaigns.map(c => c.snapshot.catalogs)]) {
+    Object.values(catalogs.tags).forEach(tag => { delete tag.rarity; });
+    catalogs.tags.detective.rarity = 'legendary';
+    catalogs.tags.custom_legacy = { label: 'Legacy card', description: 'Old custom content', tagType: 'THEME', power: 7 };
+  }
+  const response = await page.request.put(origin + '/api/workspace', { headers: { 'x-studio-request': '1' }, data: { saveContract: SAVE_CONTRACT, revision: first.revision, mutationId: 'legacy-story-rarities', workspace: legacy } });
+  assert.equal(response.status(), 200);
+  await page.goto(origin + '/editor/tags'); await saved();
+  const migrated = (await read()).workspace;
+  const tags = snapshot(migrated).catalogs.tags;
+  assert.equal(tags.detective.rarity, 'legendary');
+  assert.equal(tags.custom_legacy.rarity, 'common');
+  assert.ok(Object.values(migrated.library.catalogs.tags).every(tag => tag.rarity));
+  for (const [id, tag] of Object.entries(tags).filter(([id]) => !id.startsWith('market_'))) {
+    assert.equal(await card(id).getAttribute('data-rarity'), tag.rarity);
+    assert.equal(await card(id).evaluate(node => getComputedStyle(node).borderTopColor), colors[tag.rarity]);
+  }
+  await page.getByLabel('Rarity', { exact: true }).selectOption('legendary');
+  assert.equal(await page.locator('.tag-gallery-entry').count(), 4);
+  await page.screenshot({ path: 'output/story-rarity/legendary-catalog.png', animations: 'disabled' });
+  await page.getByLabel('Rarity', { exact: true }).selectOption('all');
+  for (const id of ['blackmail', 'disgraced_modifier']) {
+    await page.locator(`[data-tag-id="${id}"] .tag-gallery-edit`).click();
+    await edit.getByRole('button', { name: 'Epic', exact: true }).focus(); await page.keyboard.press('Enter');
+    assert.equal(await edit.getByRole('button', { name: 'Epic', exact: true }).getAttribute('aria-pressed'), 'true');
+    await page.screenshot({ path: 'output/story-rarity/editor.png', animations: 'disabled' });
+    await edit.getByRole('button', { name: 'Отмена', exact: true }).click();
+    assert.equal(await card(id).getAttribute('data-rarity'), tags[id].rarity);
+    await page.locator(`[data-tag-id="${id}"] .tag-gallery-edit`).click();
+    await edit.getByRole('button', { name: 'Epic', exact: true }).click();
+    await edit.getByRole('button', { name: 'Сохранить', exact: true }).click(); await saved();
+    const actual = snapshot((await read()).workspace);
+    assert.deepEqual(actual.catalogs.tags[id], { ...tags[id], rarity: 'epic' }, 'Rarity-only edits preserve every gameplay field');
+    assert.deepEqual(actual.catalogs.scenes, snapshot(migrated).catalogs.scenes, 'Rarity-only edits preserve scene templates');
+    assert.deepEqual(actual.ui, snapshot(migrated).ui);
+  }
+  await page.reload(); await saved();
+  assert.equal(await card('blackmail').getAttribute('data-rarity'), 'epic');
+  await card('blackmail').click();
+  await page.locator('.story-card-inspector').getByText('Epic', { exact: true }).waitFor();
+  await edit.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('button', { name: 'New story card', exact: true }).click();
+  assert.equal(await edit.getByRole('button', { name: 'Common', exact: true }).getAttribute('aria-pressed'), 'true');
+  await edit.locator('input').first().fill('A simple legendary idea');
+  await edit.locator('input').nth(1).fill('simple_legendary');
+  await edit.getByRole('button', { name: 'Legendary', exact: true }).click();
+  await edit.getByRole('combobox').nth(1).click();
+  await page.getByRole('option', { name: 'Малая (+1 день)', exact: true }).click();
+  await edit.getByRole('button', { name: 'Сохранить', exact: true }).click(); await saved();
+  const created = snapshot((await read()).workspace).catalogs.tags.simple_legendary;
+  assert.equal(created.rarity, 'legendary'); assert.equal(created.writeComplexity, 1);
+  await page.goto(origin + '/editor/json'); await saved();
+  const json = page.getByLabel('Tag catalog JSON');
+  const before = await json.inputValue(); const payload = JSON.parse(before);
+  payload.blackmail.rarity = 'star'; await json.fill(JSON.stringify(payload));
+  await page.getByRole('button', { name: 'Apply JSON', exact: true }).click();
+  await page.getByRole('alert').getByText(/Invalid card rarity/).waitFor();
+  assert.equal(snapshot((await read()).workspace).catalogs.tags.blackmail.rarity, 'epic');
+  payload.blackmail.rarity = 'rare'; await json.fill(JSON.stringify(payload));
+  await page.getByRole('button', { name: 'Apply JSON', exact: true }).click(); await saved();
+  await page.goto(origin + '/game/script'); await saved();
+  await page.getByRole('button', { name: /^Story cards/ }).click();
+  assert.equal(await page.locator('.sw-story-library [data-story-id="blackmail"]').getAttribute('data-rarity'), 'rare');
+  assert.equal(await page.locator('.sw-story-library [data-story-id="simple_legendary"]').getAttribute('data-rarity'), 'legendary');
+  if (process.env.GAME_CLIENT_SCRIPT) await promisify(execFile)(process.execPath, [process.env.GAME_CLIENT_SCRIPT, '--url', origin + '/editor/tags', '--actions-json', '{"steps":[{"buttons":[],"frames":1}]}', '--iterations', '1', '--pause-ms', '250', '--screenshot-dir', 'output/story-rarity/game-client']);
+  assert.deepEqual(errors, []);
+  console.log('PASS: seed and legacy grade migration, preserved explicit/custom data, all frame colors, rarity filter, editor keyboard/cancel/save/reload, unchanged mechanics/scenes, inspector, independent complexity, JSON validation and department synchronization.');
+} catch (error) { await page.screenshot({ path: 'output/story-rarity/failure.png', animations: 'disabled' }); throw error; }
+finally { await browser.close(); await new Promise(resolve => server.close(resolve)); await rm(directory, { recursive: true, force: true }); }

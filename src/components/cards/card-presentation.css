@@ -1,0 +1,5 @@
+/* Shared dimensions for collectible personnel and story cards. */
+:root{--collectible-card-ratio:2/3;--collectible-gallery-min:200px;--collectible-gallery-max:300px}
+.employee-gallery-grid,.tag-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--collectible-gallery-min),1fr));gap:28px 22px;align-items:start}
+.employee-gallery-entry,.tag-gallery-entry{position:relative;min-width:0;max-width:var(--collectible-gallery-max)}
+.card-rarity-particle-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none!important;z-index:80}

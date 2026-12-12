@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovieStudio — Story cards</title>
+<link rel="stylesheet" href="card-study.css">
+<link rel="stylesheet" href="card-art-treatment.css">
+<style>
+.story-stage{padding:26px 30px 24px}.story-card{aspect-ratio:260/426}.story-card .type-label{position:absolute;top:4.2%;left:17%;font-size:5cqw;font-weight:650;color:var(--accent)}.story-card .family-label{position:absolute;right:7%;top:5%;font-size:3.6cqw;color:#526571}.story-card .story-name{position:absolute;top:65.6%;left:8%;right:7%;font-family:"Avenir Next Condensed","Arial Narrow",sans-serif;font-size:8.4cqw;font-weight:650;color:var(--ink);line-height:1.1}.story-card .story-summary{position:absolute;top:72.8%;left:8%;right:8%;font-size:4.4cqw;line-height:1.5;color:#52636b}.story-card .story-cost{position:absolute;top:85%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;font-size:4.5cqw;color:var(--ink)}.story-cost b{font-size:5cqw}.story-card .story-footer{position:absolute;top:93%;left:8%;right:8%;font-size:3.8cqw;color:#50616c;display:flex;justify-content:space-between}.complexity{display:inline-flex;gap:3px;margin-left:5px;vertical-align:1px}.complexity i{width:6px;height:6px;background:#bfc9c5;border-radius:1px}.complexity i.on{background:var(--accent)}.story-workbench{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:28px}.effect-panel{background:var(--paper);border:1px solid #cbd4ce;border-radius:8px;padding:22px 26px}.effect-panel h2{font-size:26px}.effect-panel p{font-size:13px;color:var(--muted);margin-top:10px}.effect-panel .source-note{font-size:11px}.effect-panel .actions{margin-top:17px}.core-panel{padding:5px 0}.core-panel h2{font-size:24px}.core-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:15px}.core-slot{min-height:87px;border:1px dashed #9bb0a4;border-radius:5px;padding:10px;font-size:12px;background:#edf2ec}.core-slot strong{display:block;font-weight:500;font-size:10px;color:#5d7064;margin-bottom:8px}.core-slot.filled{border-style:solid;background:#f5f8f3}.core-slot.active{box-shadow:0 0 0 2px #387d85}.optional-slot{font-size:12px;padding:12px 0;border-bottom:1px solid #c3d0c7;margin-top:9px}.optional-slot b{font-weight:600;color:var(--ink);margin-right:15px}.core-notice{font-size:12px;color:#795324;margin-top:13px}.story-actions-note{font-size:11px;color:var(--muted);margin-top:15px}.card-choice[aria-pressed=true] .card{outline-offset:5px}.story-status{min-height:20px;font-size:12px;color:#285c47;margin-top:12px}.effects-list{margin:12px 0 0;padding:0;list-style:none;display:flex;gap:10px;flex-wrap:wrap}.effects-list li{font-size:12px;padding:6px 9px;background:#eaf0e9;border-radius:3px;color:var(--ink)}
+</style>
+</head>
+<body>
+<study-navigation></study-navigation><script src="study-navigation.js"></script>
+<main class="workspace">
+<div class="page-heading"><div><h1>The cards behind the story</h1><p>Build a protagonist, introduce pressure, shape the ending.</p></div><div class="set-mark">Screenplay collection<br>Four examples from the current catalog</div></div>
+<p id="art-error" class="art-error" role="alert" hidden>Artwork could not load. Keep the assets folder beside this page, then reload.</p>
+<div class="collection-stage story-stage"><div class="card-grid" id="story-grid"></div></div>
+<div class="story-workbench"><section class="effect-panel" aria-labelledby="effect-title"><h2 id="effect-title"></h2><p id="effect-description"></p><ul class="effects-list" id="effects-list"></ul><p class="source-note" id="source-note"></p><div class="actions"><button type="button" class="btn primary" id="place">Place in preview</button><button type="button" class="btn" id="remove" hidden>Remove card</button></div><div class="story-status" id="status" role="status"></div></section>
+<section class="core-panel" aria-labelledby="core-title"><h2 id="core-title">The story takes shape</h2><div class="core-slots" id="core-slots"></div><div class="optional-slot" id="optional-slot"></div><p class="core-notice" id="core-notice">Incomplete story core. A setting card is still needed.</p><p class="story-actions-note">Placement preview only. No writing, quality calculation or card consumption.</p></section></div>
+<footer class="screen-footer"><span>Type, complexity and collectible grade are separate properties</span><a href="story-card-study.md">Design notes & artwork provenance</a></footer>
+</main>
+<script src="card-art-treatment.js"></script>
+<script>
+'use strict';
+const tags=[
+{id:'detective',asset:'detective',name:'Detective',type:'Protagonist',accent:'#365b7d',symbol:'◉',complexity:2,summary:'Follows clues. Gives the story its point of view.',footer:'Required story core',hint:'Protagonist',slot:'protagonist',description:'The protagonist anchors the story. Detective occupies the required protagonist slot. Its existing base impact vector can be adjusted by compatible modifier operations.',effects:['Drama 0.55','Emotion 0.45','Suspense 0.70'],source:'Complexity 2 is explicit in the catalog. No scene template is attached to this tag.'},
+{id:'disgraced_modifier',asset:'disgraced',name:'Disgraced',type:'Modifier',accent:'#736080',symbol:'◇',complexity:1,summary:'A fallen reputation makes the case personal.',footer:'Targets Detective',hint:'Optional theme',slot:'act2',description:'A theme card with modifier operations targeting Detective. Add it to an optional act slot; the example uses Act II. The additions below are raw vector changes, not direct quality or box-office bonuses.',effects:['Drama +0.25','Emotion +0.20','Suspense +0.10'],source:'Stored type: THEME. Complexity 1 is explicit. Any optional act is allowed; no new pairwise synergy rule.'},
+{id:'blackmail',asset:'blackmail',name:'Blackmail',type:'Conflict',accent:'#a64e56',symbol:'⌁',complexity:2,summary:'A secret becomes leverage. Someone must choose.',footer:'Minimum PG-13',hint:'Opposition or act',slot:'opposition',description:'Can supply the required core conflict when no antagonist supplies opposition. It can also be an optional act conflict; this example uses core opposition. The existing scene template is set in Act II, on a pavilion set.',effects:['External conflict 26','Scene tension 20','Dialogue subtext 12','Plot drive 10'],source:'Minimum PG-13 is explicit. Complexity 2 comes from the CONFLICT type fallback.'},
+{id:'ambiguous_verdict',asset:'ambiguous_verdict',name:'Ambiguous verdict',type:'Finale',accent:'#387d85',symbol:'▱',complexity:3,summary:'The case is closed. The questions remain.',footer:'Required finale',hint:'Outside optional acts',slot:'finale',description:'A disputed or open resolution. This card occupies the required finale slot and cannot be placed in an optional-act slot. Its attached scene template belongs to Act III, on a pavilion set.',effects:['Finale slot only','Scene: Act III','Location: pavilion'],source:'Complexity 3 comes from the FINALE type fallback. Scene metadata and card placement are separate.'}
+];
+let selected='disgraced_modifier';const placed=new Set();const images={};
+function markup(t){return `<button class="card-choice" type="button" data-id="${t.id}" aria-pressed="${selected===t.id}" aria-label="Inspect ${t.name} story card"><div class="card story-card" data-id="${t.id}" style="--accent:${t.accent}"><canvas aria-hidden="true"></canvas><span class="type-label">${t.type}</span><span class="family-label">Story</span><strong class="story-name">${t.name}</strong><span class="story-summary">${t.summary}</span><span class="story-cost"><span>Complexity <span class="complexity" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=t.complexity?'on':''}"></i>`).join('')}</span></span><b>${t.complexity}</b></span><span class="story-footer"><span>${t.footer}</span></span></div><span class="grade-caption"><span><span class="selection-mark" aria-hidden="true"><span>✓</span></span>${t.type}</span><small>${t.hint}</small></span></button>`;}
+function render(){
+ document.getElementById('story-grid').innerHTML=tags.map(markup).join('');
+ const t=tags.find(t=>t.id===selected);document.getElementById('effect-title').textContent=t.name;
+ document.getElementById('effect-description').textContent=t.description;
+ document.getElementById('effects-list').innerHTML=t.effects.map(effect=>`<li>${effect}</li>`).join('');
+ document.getElementById('source-note').textContent=t.source;
+ const place=document.getElementById('place');place.disabled=placed.has(t.id);place.textContent=placed.has(t.id)?'Placed in preview':'Place in preview';document.getElementById('remove').hidden=!placed.has(t.id);
+ document.getElementById('core-slots').innerHTML=[['protagonist','Protagonist'],['setting','Setting'],['opposition','Opposition'],['finale','Finale']].map(([slot,label])=>{const card=tags.find(t=>t.slot===slot&&placed.has(t.id));return `<div class="core-slot ${card?'filled':''} ${t.slot===slot?'active':''}"><strong>${label}</strong>${card?card.name:'Not selected'}</div>`;}).join('');
+ document.getElementById('optional-slot').innerHTML='<b>Optional · Act II</b>'+ (placed.has('disgraced_modifier')?'Disgraced':'No theme placed');
+ const missing=[['detective','protagonist'],[null,'setting'],['blackmail','opposition'],['ambiguous_verdict','finale']].filter(([id])=>!placed.has(id)).map(([,label])=>label);
+ document.getElementById('core-notice').textContent='Incomplete story core. Missing: '+missing.join(', ')+'.';
+ drawAll();
+}
+function drawAll(){document.querySelectorAll('.story-card').forEach(el=>{
+ const t=tags.find(t=>t.id===el.dataset.id),canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d'),w=el.getBoundingClientRect().width||260,ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(w*426/260*ratio);ctx.setTransform(canvas.width/260,0,0,canvas.height/426,0,0);
+ if(CardArtTreatment.isFull()){CardArtTreatment.draw(ctx,images[t.id],426,{story:true,edge:t.accent,symbol:t.symbol});return;}
+ const frame=ctx.createLinearGradient(0,0,260,426);frame.addColorStop(0,'#b7c4c7');frame.addColorStop(.5,'#6d838b');frame.addColorStop(1,'#d5dfdc');ctx.fillStyle=frame;ctx.beginPath();ctx.roundRect(0,0,260,426,12);ctx.fill();ctx.fillStyle='#f5f5ed';ctx.beginPath();ctx.roundRect(5,5,250,416,9);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.roundRect(12,44,236,228,5);ctx.clip();ctx.fillStyle='#334954';ctx.fillRect(12,44,236,228);
+ const image=images[t.id];if(image?.complete&&image.naturalWidth){const top=t.id==='detective'?5:55;ctx.drawImage(image,12,44-top,236,354);}
+ ctx.restore();ctx.strokeStyle='#6c8188';ctx.lineWidth=.7;ctx.beginPath();ctx.roundRect(12,44,236,228,5);ctx.stroke();
+ ctx.fillStyle=t.accent;ctx.fillRect(12,269,236,4);ctx.font='17px Georgia';ctx.textAlign='center';ctx.fillText(t.symbol,29,31);ctx.textAlign='left';
+ ctx.strokeStyle='#b5c0b9';for(const y of [355,389]){ctx.beginPath();ctx.moveTo(21,y);ctx.lineTo(239,y);ctx.stroke();}
+});}
+document.getElementById('story-grid').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;selected=button.dataset.id;document.getElementById('status').textContent='';render();document.querySelector(`button[data-id="${selected}"]`).focus({preventScroll:true});});
+document.getElementById('place').addEventListener('click',()=>{placed.add(selected);render();const t=tags.find(t=>t.id===selected);document.getElementById('status').textContent=t.name+' placed in this preview.'+(selected==='disgraced_modifier'&&!placed.has('detective')?' Add Detective to supply its modifier target.':'');document.getElementById('remove').focus({preventScroll:true});});
+document.getElementById('remove').addEventListener('click',()=>{placed.delete(selected);render();document.getElementById('status').textContent='Card removed from the preview.';document.getElementById('place').focus({preventScroll:true});});
+for(const t of tags){const image=new Image();images[t.id]=image;image.onload=drawAll;image.onerror=()=>document.getElementById('art-error').hidden=false;image.src='assets/story-'+t.asset+'.png';}
+window.addEventListener('resize',drawAll);render();
+</script>
+</body>
+</html>

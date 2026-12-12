@@ -1,0 +1,39 @@
+.building-plan-flip{width:100%;aspect-ratio:2/3;perspective:900px;min-width:0}
+.building-plan-turn{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.2,.7,.2,1)}
+.building-plan-flip[data-flipped=true] .building-plan-turn{transform:rotateY(180deg)}
+.building-plan-front,.building-plan-back{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.building-plan-front[aria-hidden=true],.building-plan-back[aria-hidden=true]{pointer-events:none}
+.building-plan-back{display:flex;flex-direction:column;transform:rotateY(180deg);border:3px solid #8da297;border-radius:7px;padding:13px;background:repeating-linear-gradient(45deg,transparent 0 8px,#d9c08b06 8px 9px),radial-gradient(ellipse at top,#36625e,#16363e 85%);color:#f1efdf;overflow:hidden}
+.building-plan-description{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.hud-dialog .building-plan-description h3{font:20px/1.15 Georgia,serif;overflow-wrap:anywhere;margin:0 0 12px}
+.building-plan-description p{font:12px/1.5 'Avenir Next',Avenir,sans-serif;margin:0 0 12px;color:#d5e1d1}
+.building-plan-duration{display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:8px;color:#edce91}
+.building-plan-description .building-plan-terms{font-size:10px;color:#bbd0c2}
+.building-plan-actions{display:grid;gap:7px;padding-top:12px;flex:none}
+.building-plan-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 4px;font-size:11px;border:1px solid #a3b9a7;border-radius:4px;color:#e4ecd9;background:transparent}
+.building-plan-actions .building-construct{background:#dce4cf;color:#294b49;border-color:#dce4cf}
+.building-plan-actions button:hover:enabled{filter:brightness(1.12)}
+.building-plan-actions button:disabled{opacity:.5;cursor:not-allowed}
+.building-plan-flip button:focus-visible,.building-plan-description:focus-visible{outline:2px solid #edce91;outline-offset:-3px}
+.hud-dialog.building-catalog-dialog[role=dialog]{--construction-card-width:min(320px,calc((100dvh - 170px)*2/3),calc(100vw - 112px));display:flex;flex-direction:column;width:max-content;max-width:min(1200px,calc(100vw - 40px));max-height:calc(100dvh - 40px);padding:46px 12px 12px;border:0;background:transparent;box-shadow:none;color:#eef2e7;overflow:hidden}
+.building-catalog-dialog .building-plan-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px 8px 12px;align-items:flex-start}
+.building-catalog-dialog>button:last-child{top:0;right:12px;width:32px;height:32px;display:grid;place-items:center;border:1px solid #819d9b;background:#193b44;color:#eef2e7;opacity:1}
+.building-catalog-dialog>p{max-width:580px;text-align:center}
+.building-construction-choice{display:grid;grid-template-columns:var(--construction-card-width) 34px;grid-template-rows:auto auto;align-items:start;gap:12px 8px;flex:none}
+.building-construction-portrait{width:100%;box-shadow:0 8px 22px #061a2445}
+.building-construction-choice .building-construction-portrait>span{inset:auto 16px 18px;gap:9px}
+.building-construction-choice .building-construction-portrait strong{font-size:28px}
+.building-construction-choice .building-construction-portrait small{font-size:12px;color:#d7e3dc}
+.building-construction-duration{display:flex;align-items:center;gap:6px}
+.building-construction-reference{width:34px;height:34px;display:grid;place-items:center;border:1px solid #819d9b;border-radius:4px;background:#193b44;color:#eef2e7}
+.building-construction-buy{grid-column:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:10px 8px;border:1px solid #edce91;border-radius:4px;background:#dabb76;color:#143440;font-size:15px;font-weight:600}
+.building-construction-unavailable{grid-column:1;text-align:center;color:#edce91;font-size:12px}
+.building-construction-buy:disabled{opacity:.55;cursor:not-allowed}
+.building-construction-reference:hover,.building-construction-buy:hover:enabled{filter:brightness(1.12)}
+.building-construction-choice button:focus-visible{outline:2px solid #edce91;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.building-plan-turn{transition:none}}
+
+.building-plan-front .building-plan-price{margin-top:8px;font-size:13px;font-weight:600;color:#edce91}
+.building-plan-description .building-plan-cost{font:22px/1.2 Georgia,serif;color:#edce91;margin-bottom:10px}
+
+.building-plan-back{cursor:pointer}

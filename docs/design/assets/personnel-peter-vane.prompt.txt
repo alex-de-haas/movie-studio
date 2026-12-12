@@ -1,0 +1,7 @@
+Use case: historical-scene
+Asset type: vertical 2:3 collectible personnel portrait for a 1920s movie-studio game, 1024 × 1536.
+Input image: style and period wardrobe reference only. Create a different fictional person, not a copy of this face.
+Primary request: Peter Vane, a 33-year-old male screenwriter, unmistakably working in a writing department. A thoughtful clean-shaven man with wavy chestnut hair, a longer narrow face and hazel eyes, wearing a cream shirt with rolled sleeves and a charcoal waistcoat. He sits at a wooden writing desk, pausing with a fountain pen over a marked-up screenplay beside a clearly visible period mechanical typewriter. Manuscript stacks, a brass desk lamp, bookshelves and pinned story notes establish the screenwriter's workplace.
+Style/medium: match the reference's richly detailed, realistic painterly historical illustration, subtle oil brush texture, warm amber lamplight against cool blue window light, restrained aged wood and dark teal palette.
+Composition/framing: single seated person, head and upper torso dominant, face clearly readable in the upper half; writing props visible around the middle; quieter dark desk area in the lower quarter for the game's text overlay. Natural anatomy and hands.
+Constraints: a new distinct fictional face; period-appropriate 1920 interior and equipment. No motion-picture camera, film reels or cinematography equipment. No text overlay, legible lettering, card frame, border, logo or watermark.

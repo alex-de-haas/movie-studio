@@ -1,0 +1,579 @@
+{
+  "detective": {
+    "label": "Детектив",
+    "tagType": "PROTAGONIST",
+    "writeComplexity": 2,
+    "description": "Профессиональный расследователь, ведущий сюжет через поиск улик и причинно-следственные связи.",
+    "impactVector": {
+      "drama": 0.55,
+      "suspense": 0.7,
+      "humor": 0.1,
+      "pace": 0.25,
+      "emotion": 0.45,
+      "surprise": 0.5
+    },
+    "rarity": "rare"
+  },
+  "police_officer": {
+    "label": "Полицейский",
+    "tagType": "PROTAGONIST",
+    "writeComplexity": 2,
+    "description": "Герой закона с доступом к официальным каналам расследования и силовому ресурсу.",
+    "rarity": "common"
+  },
+  "working_person": {
+    "label": "Рабочий человек",
+    "tagType": "PROTAGONIST",
+    "writeComplexity": 1,
+    "description": "Приземленный герой из повседневной среды, усиливающий эмпатию и социальный конфликт.",
+    "rarity": "common"
+  },
+  "market_protagonist": {
+    "label": "Рыночный протагонист",
+    "tagType": "PROTAGONIST",
+    "description": "Базовый герой из купленного сценария без дополнительной детализации.",
+    "rarity": "common"
+  },
+  "politician": {
+    "label": "Политик",
+    "tagType": "ANTAGONIST",
+    "writeComplexity": 2,
+    "description": "Влиятельный оппонент, использующий институты власти и публичное давление.",
+    "rarity": "rare"
+  },
+  "gangster": {
+    "label": "Бандит",
+    "tagType": "ANTAGONIST",
+    "writeComplexity": 2,
+    "description": "Криминальный оппонент, решающий конфликты через угрозы, шантаж и силовое давление.",
+    "rarity": "common"
+  },
+  "gang": {
+    "label": "Банда",
+    "tagType": "ANTAGONIST",
+    "writeComplexity": 3,
+    "minAgeRating": "PG-13",
+    "castRoleRange": {
+      "antagonist": {
+        "min": 2,
+        "max": 5
+      }
+    },
+    "description": "Групповой антагонист с переменным числом участников, повышающий масштаб угрозы.",
+    "rarity": "rare"
+  },
+  "market_antagonist": {
+    "label": "Рыночный антагонист",
+    "tagType": "ANTAGONIST",
+    "description": "Базовый противник из купленного сценария без дополнительной детализации.",
+    "rarity": "common"
+  },
+  "market_setting": {
+    "label": "Рыночный сеттинг",
+    "tagType": "SETTING",
+    "description": "Базовый сеттинг из купленного сценария без дополнительной детализации.",
+    "rarity": "common"
+  },
+  "ambiguous_verdict": {
+    "label": "Неоднозначный вердикт",
+    "tagType": "FINALE",
+    "description": "Открытая или спорная развязка, оставляющая простор для интерпретации.",
+    "rarity": "epic"
+  },
+  "public_reconciliation": {
+    "label": "Публичное примирение",
+    "tagType": "FINALE",
+    "description": "Эмоциональная развязка через примирение сторон перед обществом.",
+    "rarity": "common"
+  },
+  "duel_at_dawn": {
+    "label": "Дуэль на рассвете",
+    "tagType": "FINALE",
+    "description": "Кульминационное столкновение героев в финальной сцене.",
+    "rarity": "common"
+  },
+  "market_finale": {
+    "label": "Рыночный финал",
+    "tagType": "FINALE",
+    "description": "Базовая развязка из купленного сценария без дополнительной детализации.",
+    "rarity": "common"
+  },
+  "blackmail": {
+    "label": "Шантаж",
+    "tagType": "CONFLICT",
+    "minAgeRating": "PG-13",
+    "description": "Драматический рычаг давления, усиливающий напряжение между персонажами.",
+    "narrativeSignal": {
+      "conflictExternal": 26,
+      "sceneTension": 20,
+      "dialogueSubtext": 12,
+      "dialoguePlotDrive": 10
+    },
+    "rarity": "common"
+  },
+  "loyal_friend": {
+    "label": "Верный друг",
+    "tagType": "THEME",
+    "description": "Подчеркивает лояльность и поддержку в сложных обстоятельствах.",
+    "castRoles": {
+      "supporting": 1
+    },
+    "rarity": "common"
+  },
+  "disgraced_modifier": {
+    "label": "Опальный",
+    "tagType": "THEME",
+    "writeComplexity": 1,
+    "description": "Модификатор репутационного падения для героя, усиливающий личную драму и конфликт с окружением.",
+    "modifierOps": [
+      {
+        "target": "tag:detective",
+        "op": "add",
+        "field": "drama",
+        "value": 0.25
+      },
+      {
+        "target": "tag:detective",
+        "op": "add",
+        "field": "emotion",
+        "value": 0.2
+      },
+      {
+        "target": "tag:detective",
+        "op": "add",
+        "field": "suspense",
+        "value": 0.1
+      }
+    ],
+    "rarity": "rare"
+  },
+  "loser_modifier": {
+    "label": "Неудачник",
+    "tagType": "THEME",
+    "writeComplexity": 1,
+    "description": "Глобальный модификатор протагониста: уязвимый герой с частыми срывами, повышающий эмпатию и комедийный потенциал.",
+    "modifierOps": [
+      {
+        "target": "tagType:PROTAGONIST",
+        "op": "add",
+        "field": "humor",
+        "value": 0.25
+      },
+      {
+        "target": "tagType:PROTAGONIST",
+        "op": "add",
+        "field": "emotion",
+        "value": 0.2
+      },
+      {
+        "target": "tagType:PROTAGONIST",
+        "op": "mul",
+        "field": "pace",
+        "value": 0.9
+      }
+    ],
+    "rarity": "common"
+  },
+  "hero_modifier": {
+    "label": "Герой",
+    "tagType": "THEME",
+    "writeComplexity": 1,
+    "description": "Глобальный модификатор протагониста: сильная моральная позиция и высокая агентность.",
+    "modifierOps": [
+      {
+        "target": "tagType:PROTAGONIST",
+        "op": "add",
+        "field": "drama",
+        "value": 0.2
+      },
+      {
+        "target": "tagType:PROTAGONIST",
+        "op": "add",
+        "field": "pace",
+        "value": 0.15
+      },
+      {
+        "target": "tagType:PROTAGONIST",
+        "op": "add",
+        "field": "surprise",
+        "value": 0.1
+      }
+    ],
+    "rarity": "rare"
+  },
+  "rainy_city": {
+    "label": "Дождливый город",
+    "tagType": "SETTING",
+    "description": "Мрачная городская среда, формирующая атмосферу истории.",
+    "rarity": "common"
+  },
+  "double_cross": {
+    "label": "Двойная игра",
+    "tagType": "CONFLICT",
+    "minAgeRating": "PG-13",
+    "description": "Предательство и скрытые мотивы, усиливающие интригу.",
+    "narrativeSignal": {
+      "conflictExternal": 20,
+      "conflictInternal": 14,
+      "sceneTension": 18,
+      "dialogueSubtext": 14
+    },
+    "rarity": "epic"
+  },
+  "war_memory": {
+    "label": "Память о войне",
+    "tagType": "THEME",
+    "minAgeRating": "R",
+    "description": "Тема травмы и последствий прошлого, влияющих на персонажей.",
+    "narrativeSignal": {
+      "conflictInternal": 24,
+      "dialogueCharacterReveal": 12,
+      "dialogueSubtext": 10
+    },
+    "rarity": "rare"
+  },
+  "mentor": {
+    "label": "Наставник",
+    "tagType": "THEME",
+    "description": "Линия взросления героя через влияние более опытного персонажа.",
+    "castRoles": {
+      "supporting": 1
+    },
+    "modifierOps": [
+      {
+        "target": "tagType:PROTAGONIST",
+        "op": "add",
+        "field": "emotion",
+        "value": 0.2
+      },
+      {
+        "target": "tagType:CONFLICT",
+        "op": "mul",
+        "field": "suspense",
+        "value": 0.95
+      }
+    ],
+    "narrativeSignal": {
+      "ideas": [
+        "рост через наставничество"
+      ],
+      "conflictInternal": 14,
+      "dialogueCharacterReveal": 14
+    },
+    "rarity": "common"
+  },
+  "small_town": {
+    "label": "Маленький город",
+    "tagType": "SETTING",
+    "description": "Компактная социальная среда, где личные конфликты заметны каждому.",
+    "rarity": "common"
+  },
+  "train_heist": {
+    "label": "Ограбление поезда",
+    "tagType": "CONFLICT",
+    "minAgeRating": "PG-13",
+    "description": "Ключевое преступление или экшен-событие, задающее темп истории.",
+    "castRoles": {
+      "supporting": 1
+    },
+    "narrativeSignal": {
+      "conflictExternal": 28,
+      "sceneTension": 20,
+      "sceneChange": 12,
+      "visualAction": 20
+    },
+    "rarity": "rare"
+  },
+  "frontier_town": {
+    "label": "Пограничный городок",
+    "tagType": "SETTING",
+    "description": "Фронтирная локация с высокой напряженностью и слабым порядком.",
+    "rarity": "common"
+  },
+  "redemption": {
+    "label": "Искупление",
+    "tagType": "THEME",
+    "description": "Тема внутреннего очищения и попытки исправить прошлые ошибки.",
+    "narrativeSignal": {
+      "themes": [
+        "искупление"
+      ],
+      "conflictInternal": 20,
+      "dialogueCharacterReveal": 12
+    },
+    "rarity": "rare"
+  },
+  "legacy": {
+    "label": "Наследие",
+    "tagType": "THEME",
+    "description": "Противостояние ожиданий прошлого и личного выбора героя.",
+    "narrativeSignal": {
+      "themes": [
+        "наследие"
+      ],
+      "conflictInternal": 16,
+      "dialogueSubtext": 12
+    },
+    "rarity": "rare"
+  },
+  "heist": {
+    "label": "Ограбление",
+    "tagType": "CONFLICT",
+    "description": "Сюжетный двигатель, связанный с рисковой операцией и планированием.",
+    "castRoles": {
+      "supporting": 1
+    },
+    "narrativeSignal": {
+      "conflictExternal": 24,
+      "sceneTension": 18,
+      "sceneChange": 10,
+      "visualAction": 14
+    },
+    "rarity": "common"
+  },
+  "frontier": {
+    "label": "Фронтир",
+    "tagType": "SETTING",
+    "description": "Пограничная территория с повышенной опасностью и борьбой за контроль.",
+    "rarity": "common"
+  },
+  "duel": {
+    "label": "Дуэль",
+    "tagType": "CONFLICT",
+    "minAgeRating": "PG-13",
+    "description": "Личное противостояние, часто выступающее кульминацией конфликта.",
+    "narrativeSignal": {
+      "conflictExternal": 24,
+      "conflictInternal": 8,
+      "sceneTension": 20,
+      "sceneChange": 16,
+      "visualAction": 16
+    },
+    "rarity": "common"
+  },
+  "war_correspondent": {
+    "label": "Военный корреспондент",
+    "tagType": "PROTAGONIST",
+    "writeComplexity": 2,
+    "description": "Герой, фиксирующий правду с фронта и оказывающийся между долгом и выживанием.",
+    "rarity": "rare"
+  },
+  "stage_magician": {
+    "label": "Сценический иллюзионист",
+    "tagType": "PROTAGONIST",
+    "writeComplexity": 2,
+    "description": "Харизматичный мастер трюков, скрывающий личные тайны за публичным образом.",
+    "rarity": "epic"
+  },
+  "factory_foreman": {
+    "label": "Бригадир фабрики",
+    "tagType": "PROTAGONIST",
+    "writeComplexity": 1,
+    "description": "Практичный лидер рабочих, вынужденный защищать людей в условиях давления сверху.",
+    "rarity": "common"
+  },
+  "runaway_heiress": {
+    "label": "Сбежавшая наследница",
+    "tagType": "PROTAGONIST",
+    "writeComplexity": 2,
+    "description": "Героиня, отказавшаяся от привилегий ради самостоятельного выбора и свободы.",
+    "rarity": "rare"
+  },
+  "idealist_lawyer": {
+    "label": "Идеалист-юрист",
+    "tagType": "PROTAGONIST",
+    "writeComplexity": 2,
+    "description": "Принципиальный адвокат, пытающийся выиграть дело вопреки системе.",
+    "rarity": "common"
+  },
+  "corrupt_judge": {
+    "label": "Коррумпированный судья",
+    "tagType": "ANTAGONIST",
+    "writeComplexity": 2,
+    "description": "Оппонент, использующий судебную власть в личных интересах.",
+    "rarity": "rare"
+  },
+  "smuggler_kingpin": {
+    "label": "Глава контрабандистов",
+    "tagType": "ANTAGONIST",
+    "writeComplexity": 3,
+    "minAgeRating": "PG-13",
+    "description": "Холодный стратег подпольного рынка, контролирующий сеть поставок и угроз.",
+    "rarity": "epic"
+  },
+  "fanatic_preacher": {
+    "label": "Фанатичный проповедник",
+    "tagType": "ANTAGONIST",
+    "writeComplexity": 2,
+    "description": "Идейный лидер, радикально влияющий на толпу и решения сообщества.",
+    "rarity": "common"
+  },
+  "rival_director": {
+    "label": "Соперник-режиссёр",
+    "tagType": "ANTAGONIST",
+    "writeComplexity": 2,
+    "description": "Личный конкурент героя, готовый на манипуляции ради творческой и карьерной победы.",
+    "rarity": "common"
+  },
+  "industrial_baron": {
+    "label": "Промышленный барон",
+    "tagType": "ANTAGONIST",
+    "writeComplexity": 2,
+    "description": "Влиятельный магнат, подавляющий сопротивление через деньги и связи.",
+    "rarity": "rare"
+  },
+  "forbidden_love": {
+    "label": "Запретная любовь",
+    "tagType": "THEME",
+    "description": "Линия чувств вопреки социальным правилам и ожиданиям окружения.",
+    "rarity": "rare"
+  },
+  "class_struggle": {
+    "label": "Классовая борьба",
+    "tagType": "THEME",
+    "description": "Противостояние социальных групп с разными интересами и доступом к ресурсам.",
+    "rarity": "rare"
+  },
+  "price_of_fame": {
+    "label": "Цена славы",
+    "tagType": "THEME",
+    "description": "Тема успеха, который требует личных жертв и ведет к внутреннему кризису.",
+    "rarity": "epic"
+  },
+  "loyalty_vs_truth": {
+    "label": "Верность против правды",
+    "tagType": "THEME",
+    "description": "Выбор между защитой близких и раскрытием неудобной истины.",
+    "rarity": "epic"
+  },
+  "lost_childhood": {
+    "label": "Потерянное детство",
+    "tagType": "THEME",
+    "description": "Мотив раннего взросления и эмоциональных последствий пережитого.",
+    "rarity": "common"
+  },
+  "faith_and_doubt": {
+    "label": "Вера и сомнение",
+    "tagType": "THEME",
+    "description": "Внутренний конфликт между убеждениями и тревожной реальностью.",
+    "rarity": "epic"
+  },
+  "family_duty": {
+    "label": "Семейный долг",
+    "tagType": "THEME",
+    "description": "Тема обязательств перед семьей, вступающих в конфликт с личными целями.",
+    "rarity": "common"
+  },
+  "hunger_for_power": {
+    "label": "Жажда власти",
+    "tagType": "THEME",
+    "description": "Стремление к контролю как источник выбора, ошибок и морального падения.",
+    "rarity": "rare"
+  },
+  "fear_of_change": {
+    "label": "Страх перемен",
+    "tagType": "THEME",
+    "description": "Сопротивление новому, мешающее героям выйти из привычной модели жизни.",
+    "rarity": "common"
+  },
+  "second_chance": {
+    "label": "Второй шанс",
+    "tagType": "THEME",
+    "description": "История о возможности исправить прежние ошибки и восстановить отношения.",
+    "rarity": "common"
+  },
+  "hostage_crisis": {
+    "label": "Захват заложников",
+    "tagType": "CONFLICT",
+    "minAgeRating": "PG-13",
+    "description": "Острое противостояние с высоким риском для гражданских и ограниченным временем.",
+    "rarity": "rare"
+  },
+  "sabotage": {
+    "label": "Саботаж",
+    "tagType": "CONFLICT",
+    "description": "Умышленный срыв плана изнутри, подрывающий доверие в команде.",
+    "rarity": "common"
+  },
+  "forged_evidence": {
+    "label": "Сфабрикованные улики",
+    "tagType": "CONFLICT",
+    "description": "Подмена доказательств, меняющая ход расследования и общественное мнение.",
+    "rarity": "epic"
+  },
+  "public_scandal": {
+    "label": "Публичный скандал",
+    "tagType": "CONFLICT",
+    "description": "Информационный взрыв, вынуждающий героев действовать под давлением общества.",
+    "rarity": "common"
+  },
+  "kidnapping": {
+    "label": "Похищение",
+    "tagType": "CONFLICT",
+    "minAgeRating": "PG-13",
+    "description": "Личный кризис, превращающий частную драму в гонку на время.",
+    "rarity": "common"
+  },
+  "mutiny": {
+    "label": "Мятеж",
+    "tagType": "CONFLICT",
+    "description": "Внутренний раскол и открытое восстание против установленной иерархии.",
+    "rarity": "rare"
+  },
+  "border_raid": {
+    "label": "Налёт на границе",
+    "tagType": "CONFLICT",
+    "minAgeRating": "PG-13",
+    "description": "Агрессивный инцидент на окраине территории, запускающий эскалацию конфликта.",
+    "rarity": "common"
+  },
+  "strike_breaking": {
+    "label": "Срыв забастовки",
+    "tagType": "CONFLICT",
+    "description": "Силовое вмешательство в протест, обостряющее социальное напряжение.",
+    "rarity": "common"
+  },
+  "secret_society": {
+    "label": "Тайное общество",
+    "tagType": "CONFLICT",
+    "description": "Скрытая организация с собственной повесткой, вмешивающаяся в действия героев.",
+    "rarity": "legendary"
+  },
+  "epidemic_outbreak": {
+    "label": "Вспышка эпидемии",
+    "tagType": "CONFLICT",
+    "minAgeRating": "PG-13",
+    "description": "Кризис общественного здоровья, обнуляющий привычные правила поведения.",
+    "rarity": "epic"
+  },
+  "bittersweet_departure": {
+    "label": "Горько-сладкое расставание",
+    "tagType": "FINALE",
+    "description": "Финал с эмоциональной утратой и надеждой на будущее.",
+    "rarity": "epic"
+  },
+  "courtroom_confession": {
+    "label": "Признание в суде",
+    "tagType": "FINALE",
+    "description": "Кульминационная исповедь, меняющая исход дела и судьбы героев.",
+    "rarity": "rare"
+  },
+  "sacrifice_for_city": {
+    "label": "Жертва ради города",
+    "tagType": "FINALE",
+    "description": "Развязка, где герой отказывается от личного ради спасения сообщества.",
+    "rarity": "legendary"
+  },
+  "open_road_future": {
+    "label": "Дорога в неизвестность",
+    "tagType": "FINALE",
+    "description": "Открытый финал с движением вперед без окончательных ответов.",
+    "rarity": "common"
+  },
+  "crown_without_joy": {
+    "label": "Корона без радости",
+    "tagType": "FINALE",
+    "description": "Победа, достигнутая слишком высокой ценой и не приносящая удовлетворения.",
+    "rarity": "legendary"
+  }
+}

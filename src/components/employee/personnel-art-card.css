@@ -1,0 +1,31 @@
+.personnel-art-card{position:relative;display:block;isolation:isolate;width:100%;aspect-ratio:var(--collectible-card-ratio,2/3);overflow:hidden;border:4px solid #899aa0;border-radius:8px;background:#203943;color:#fffaf0;text-align:left;box-shadow:0 5px 12px #152d3a26;font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif;container-type:inline-size}
+.personnel-art-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.personnel-art-card::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,#102c351a 42%,#102c35d9 70%,#102c35fa)}
+.personnel-caption{position:absolute;inset:auto 0 0;padding:6.5%;display:flex;flex-direction:column;gap:2.3cqw}
+.personnel-identity{display:flex;align-items:baseline;gap:3cqw}
+.personnel-name{flex:1;min-width:0;font:650 clamp(18px,9.2cqw,34px)/1.05 'Avenir Next Condensed','Arial Narrow',sans-serif;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 2px 8px #0005}
+.personnel-age{flex:none;font:500 clamp(12px,6cqw,22px)/1 'Avenir Next Condensed','Arial Narrow',sans-serif;color:#d8e2df;font-variant-numeric:tabular-nums}
+.personnel-profession{display:flex;align-items:baseline;justify-content:space-between;gap:5px;font-size:clamp(9px,4.6cqw,15px);color:#d9e2e2}
+.personnel-gender{font-size:clamp(8px,3.6cqw,11px);color:#bfcfcb}
+.personnel-stats{display:flex;justify-content:space-between;align-items:baseline;gap:5px;font-size:clamp(9px,4.3cqw,14px);color:#eef0e9;padding-top:3.5cqw;margin-top:1cqw;border-top:1px solid #d3dac149;font-variant-numeric:tabular-nums}
+.personnel-stats>span{white-space:nowrap}
+.personnel-stats b{font-size:clamp(12px,6cqw,20px);font-weight:600}
+.personnel-traits{display:flex;flex-wrap:wrap;gap:4px;font-size:clamp(9px,3.9cqw,12px);line-height:1.4;border-top:1px solid #d3dac149;padding-top:3cqw;margin-top:1cqw}
+.personnel-traits:empty{min-height:calc(1.4em + 3cqw);visibility:hidden}
+.personnel-traits>span{color:#e0e8df}
+.personnel-traits>span+span::before{content:' / ';color:#9cafaa}
+.personnel-art-card--compact .personnel-caption{padding:6%;gap:2cqw}
+.personnel-art-card--compact .personnel-name{font-size:clamp(15px,10cqw,23px)}
+.personnel-art-card--compact .personnel-gender{display:none}
+.personnel-art-card--compact .personnel-stats{flex-wrap:wrap;font-size:clamp(8px,4cqw,11px);gap:3px}
+.personnel-art-card--compact .personnel-stats b{font-size:clamp(10px,5.5cqw,14px)}
+
+.personnel-xp-ring{position:absolute;top:6px;left:6px;width:30px;height:30px;border-radius:50%;background:#102d36d9;box-shadow:0 1px 5px #0005}
+.personnel-xp-ring svg{display:block;width:100%;height:100%;fill:none}
+.personnel-xp-track{stroke:#aec3ba55;stroke-width:3}
+.personnel-xp-fill{stroke:#ead095;stroke-width:3;stroke-linecap:butt}
+.personnel-xp-mark{stroke:#f4ecd5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.personnel-activity{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(8px,4.5cqw,12px);line-height:1.35;color:#d4e1d8}
+
+.personnel-status-icon{position:absolute;top:8px;right:8px;display:flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid #d6c18a80;border-radius:50%;background:#153a3de8;color:#e8cc85;z-index:2;box-shadow:0 2px 5px #10232355}

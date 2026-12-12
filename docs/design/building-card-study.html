@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Buildings as cards · MovieStudio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="building-card-study.css"></head>
+<body>
+<study-navigation></study-navigation><script src="study-navigation.js"></script>
+<main>
+  <div class="page-heading"><div><h1>The studio, in cards.</h1><p>Spaces for the people who make your pictures.</p></div><div class="accounts"><div><small>Planning budget</small><strong id="cash"></strong></div><div><small>Operating upkeep</small><strong id="upkeep"></strong></div></div></div>
+  <div class="toolbar"><div class="filters" role="group" aria-label="Facility filter"><button data-filter="all" aria-pressed="true" type="button">All facilities <span>4</span></button><button data-filter="active" aria-pressed="false" type="button">In operation</button><button data-filter="plans" aria-pressed="false" type="button">Construction plans</button></div><div class="calendar"><strong id="day">Day 1</strong><button id="advance" type="button">Advance one week <span aria-hidden="true">▹</span></button></div></div>
+  <div class="layout"><section class="collection" aria-label="Facility cards"><div id="cards" class="card-grid"></div><p id="empty" class="empty" hidden></p><div class="collection-foot"><p>Choose a facility to build, develop or inspect.</p><span id="collection-count"></span></div></section><aside id="details" class="details" aria-label="Selected facility"></aside></div>
+  <section class="research-strip" aria-labelledby="research-heading"><div class="research-intro"><h2 id="research-heading">When departments work together.</h2><p>Give a discovery the facilities it needs.<br>The laboratory explores; the workshop makes it tangible.</p></div><div id="research" class="research-body"></div></section>
+  <section class="notes-row"><div><h2>A growing studio</h2><p>Recording, orchestral scoring, publicity, casting and support services belong to this same family. Four illustrated facilities are shown here to compare the direction.</p></div><div><h2>One visual language</h2><p>The same painted artwork and full-card composition as personnel and story cards. Building level and construction status are shown separately from the frame.</p></div></section>
+  <footer><span>Interactive visual study · illustrative costs and benefits · no campaign saves</span><a href="building-card-study.md">Design notes & original artwork</a><button id="reset" type="button">Reset preview</button></footer>
+</main><p id="notice" class="notice" role="status" aria-live="polite"></p><script type="module" src="building-card-study.js"></script>
+</body></html>

@@ -1,0 +1,131 @@
+.studio-chrome{position:sticky;top:0;z-index:30;background:#203e46;color:#f0f3e9;box-shadow:0 5px 18px #163a3320}.studio-chrome .save-rail{position:static;padding:5px 24px;gap:16px;background:#18333c;color:#d9e5dc;border-bottom:1px solid #49625f;min-height:34px}.studio-chrome .save-rail button{padding:3px 10px;border-color:#5a746f;font-size:11px}.studio-chrome .save-rail button:hover{background:#365651}.studio-chrome .save-rail>[role=status]{color:#bccfc5;font-size:10px}.studio-chrome .bureau-brand{font-size:18px}.studio-command-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;border-bottom:1px solid #536c62;font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif}.studio-command-bar button{border-radius:4px}.studio-command-bar button:hover{background:#ffffff0c}.hud-metric{text-align:left;padding:2px 9px;display:grid;gap:3px}.hud-metric small{font-size:10px;color:#c1d2c7}.hud-metric strong{font:21px/1.2 Georgia,serif;white-space:nowrap}.hud-date strong{font-size:19px}.hud-menu{display:grid;justify-items:center;gap:3px;font-size:18px;padding:4px}.hud-menu span{font-size:9px}.hud-time{display:flex;align-items:center;border:1px solid #6b8275;border-radius:5px}.hud-time button{padding:8px;font-size:15px}.hud-time button:nth-child(2){min-width:76px;display:flex;gap:9px;align-items:center;justify-content:center}.hud-time span{font-size:11px}.facility-shelf{display:flex;gap:12px;padding:12px 24px 14px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#779486 #203e46}.facility-card{position:relative;flex:0 0 100px;height:126px;overflow:hidden;border:3px solid #81968d;border-radius:7px;text-align:left;isolation:isolate;box-shadow:0 3px 8px #071e2777;transition:transform .12s}.facility-card:hover{transform:translateY(-3px);border-color:#dde2c6}.facility-card[aria-current=page]{border-color:#e3c88e}.facility-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.facility-card::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 15%,#0c30385e 35%,#112d36f5);z-index:-1}.facility-caption{position:absolute;inset:auto 6px 7px;display:grid;gap:4px}.facility-caption strong{font:14px/1.08 Georgia,serif;overflow-wrap:anywhere}.facility-caption small{font-size:9px;color:#d2ddd1}.facility-alert,.facility-booking{position:absolute;right:5px;top:5px;border-radius:50%;background:#e1c389;color:#233f41;width:18px;height:18px;display:grid;place-items:center;font:12px Georgia,serif}.facility-booking{background:#d2e3db;font-size:10px}.facility-add{flex:0 0 100px;height:126px;border:2px dashed #82998a;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#d3dfcf}.facility-add b{font:32px Georgia,serif}.facility-add span{font-size:11px}.studio-chrome button:focus-visible{outline:3px solid #edce91;outline-offset:3px}.hud-dialog[role=dialog]{max-width:min(1000px,calc(100vw - 48px));max-height:85vh;overflow:auto;color:#243d52;background:#f6f7ef}.hud-dialog h3{font:25px Georgia,serif}.hud-dialog button:not([aria-label]){border-radius:5px}.hud-stage-details button{padding:12px;text-align:left;border:1px solid #b2c6ba;display:grid;gap:5px;background:#e9efe4}.hud-stage-details span{font-size:12px}.hud-stage-details small{font-size:11px;color:#607769}.hud-standing{display:grid;grid-template-columns:1fr 1fr;gap:25px}.hud-standing>div{display:grid;gap:10px}.hud-standing strong{font:44px Georgia,serif}.hud-standing p{font-size:13px}.hud-standing button{grid-column:1/-1;padding:12px;border:1px solid #b2c6ba}.building-plan-layout{display:grid;grid-template-columns:1fr 240px;gap:26px}.building-plan-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.building-plan-card{position:relative;aspect-ratio:2/3;overflow:hidden;border:3px solid #8da297;border-radius:7px;color:#fff;text-align:left;isolation:isolate}.building-plan-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2}.building-plan-card::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 20%,#19343beb);z-index:-1}.building-plan-card>span{position:absolute;inset:auto 10px 12px;display:grid;gap:7px}.building-plan-card strong{font:22px/1.1 Georgia,serif}.building-plan-card small{font-size:10px}.building-plan-card[aria-pressed=true]{border-color:#ceab6c}.building-plan-detail{display:flex;flex-direction:column;gap:20px}.building-plan-detail p{font-size:13px;line-height:1.6}.building-plan-detail button{padding:12px;background:#dfe6da;color:#637365;cursor:pointer}.building-plan-note{font-size:11px!important;color:#627369;line-height:1.6}.hud-stage-details{display:grid;grid-template-columns:220px 1fr;gap:22px}.hud-stage-details>img{width:100%;border:4px solid #81968d;border-radius:8px}.hud-stage-details>div{display:grid;align-content:start;gap:10px}.studio-navigation-dialog[role=dialog]{max-width:560px;max-height:80vh;overflow:auto}.studio-navigation-dialog [data-sidebar=menu]{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pp-deck{min-height:min(560px,calc(100dvh - var(--studio-rail-height,56px) - 38px))!important}@media(max-width:1250px){.studio-command-bar{gap:5px;padding-inline:16px}.hud-metric{padding-inline:5px}.hud-metric strong{font-size:18px}.facility-shelf{padding-inline:16px;gap:10px}.facility-card,.facility-add{flex-basis:96px}.hud-time button{padding:6px}}@media(prefers-reduced-motion:reduce){.facility-card{transition:none}}
+
+.hud-day-progress{display:block;height:2px;background:#6b827544;margin-top:3px}.hud-day-progress i{display:block;height:100%;background:#e1c389}
+
+/* Production-stage overview: keep the original shelf height and move facilities into the collection. */
+.pipeline-card{position:relative;isolation:isolate;flex:1 1 220px;min-width:160px;max-width:260px;height:126px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:26px minmax(0,1fr) 17px;column-gap:6px;padding-right:9px;overflow:hidden;border:2px solid #69867f;border-radius:7px;background:#18383f;color:#eef3e7}
+.pipeline-card[aria-current=page]{border-color:#e3c88e}
+.pipeline-art{position:absolute;inset:0;z-index:0;overflow:hidden;background:#28494c}
+.pipeline-art img{display:block;height:100%;width:100%;object-fit:cover;object-position:center 45%}
+.pipeline-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#102a3114 0%,#102a3126 26%,#102d358c 40%,#102d35c9 65%,#102d35de 100%),linear-gradient(0deg,#0c262c99,transparent 70%)}
+.pipeline-art:focus-visible{outline:2px solid #f2db9f;outline-offset:-4px}
+.pipeline-heading,.pipeline-films,.pipeline-more{grid-column:2;position:relative;z-index:1;text-shadow:0 1px 3px #071b23}
+.pipeline-films{pointer-events:none}
+.pipeline-film{pointer-events:auto}
+.pipeline-heading{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0;text-align:left}
+.pipeline-heading strong{font:13px/1 Georgia,serif}
+.pipeline-alert{flex:none;width:13px;height:13px;display:grid;place-items:center;border-radius:50%;background:#e1c389;color:#18383f;font-size:10px}
+.pipeline-films{display:flex;flex-direction:column;gap:5px;min-width:0;overflow:hidden}
+.pipeline-film{display:grid;gap:3px;min-width:0;text-align:left;padding:0 1px 2px;border-radius:2px}
+.pipeline-film:hover{background:#ffffff10}
+.pipeline-film-line{display:flex;align-items:center;gap:4px;min-width:0;height:15px}
+.pipeline-film-line>strong{flex:1;min-width:0;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;line-height:15px;font-weight:500}
+.pipeline-status-icon{flex:none;color:#d8e4cd}
+.pipeline-percent{flex:none;font-size:9px;line-height:13px;color:#d3e1d8;font-variant-numeric:tabular-nums}
+.pipeline-progress{display:block;width:100%;height:2px;background:#49625f;border-radius:3px;overflow:hidden}
+.pipeline-progress i{display:block;height:100%;background:#8bb8ae}
+.pipeline-film[data-tone=attention] .pipeline-progress i{background:#dab16d}
+.pipeline-film[data-tone=attention] .pipeline-status-icon{color:#e7c28d}
+.pipeline-film[data-tone=ready] .pipeline-status-icon{color:#c4dfa9}
+.pipeline-film[data-tone=ready] .pipeline-progress i{background:#b7cfa3}
+.pipeline-more{text-align:left;font-size:9px;line-height:15px;color:#cbd8c2;white-space:nowrap}
+.pipeline-more:hover{text-decoration:underline}
+.pipeline-empty{font-size:10px;line-height:1.4;color:#a6bfb3;align-self:start;margin:10px 0}
+.facility-shelf>.facility-add{flex:0 0 82px}
+.facility-shelf>.facility-add b{font-size:25px}
+.facility-shelf>.facility-add span{font-size:10px}
+.owned-buildings-actions{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:12px}
+.owned-buildings-actions button{padding:10px 16px;background:#2d6469;color:#fff}
+.owned-buildings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.owned-buildings-grid .building-plan-card{max-width:210px}
+.owned-buildings-grid .building-plan-card strong{font-size:20px}
+.buildings-back{text-align:left;font-size:12px;text-decoration:underline;margin-bottom:16px}
+
+/* Compact command row: icon labels are available on hover and keyboard focus. */
+.studio-command-bar{padding:6px 24px;gap:20px;justify-content:flex-start;min-height:44px}
+.studio-command-bar .hud-menu{display:flex;align-items:center;justify-content:center;padding:7px}
+.studio-command-bar .hud-metric{display:flex;align-items:center;gap:9px;padding:5px 7px;position:relative;white-space:nowrap}
+.studio-command-bar .hud-metric>svg{flex-shrink:0;color:#b9cdc0}
+.studio-command-bar .hud-metric strong{font-size:19px;line-height:1.2}
+.studio-command-bar .hud-date strong{font-size:17px}
+.studio-command-bar .hud-date{padding-bottom:8px}
+.studio-command-bar .hud-date .hud-day-progress{position:absolute;left:32px;right:7px;bottom:3px;width:auto;margin:0}
+.studio-command-bar .hud-budget{margin-left:auto}
+.studio-command-bar .hud-time button{display:flex;align-items:center;justify-content:center;padding:6px;min-height:28px}
+.studio-command-bar .hud-time button:nth-child(2){min-width:34px;gap:5px}
+@media(max-width:1250px){.studio-command-bar{padding-inline:16px;gap:14px}.studio-command-bar .hud-metric strong{font-size:18px}}
+
+.stage-complex-summary{display:flex;align-items:center;gap:20px;padding:12px 0 20px}.stage-complex-summary button{margin-left:auto;border:1px solid #abc0b0;padding:9px 14px}.stage-complex-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.stage-complex-list>button{display:grid;gap:6px;padding:14px;text-align:left;border:1px solid #abc0b0;background:#e5ece1}.stage-complex-list span,.stage-complex-list small{font-size:12px;color:#607769}
+
+.building-plan-detail .building-construct{background:#2c6269;color:#fff;border:1px solid #2c6269}
+.building-plan-detail button:disabled{opacity:.55;cursor:default}
+
+.pipeline-building button:disabled{cursor:default}
+.pipeline-construction-label{font-size:11px;color:#e0c990;margin-bottom:5px}
+.pipeline-building .pipeline-films>strong{display:block;font-size:12px;margin-bottom:8px}
+.pipeline-building .pipeline-more{font-size:10px;color:#c6d5cb}
+.building-in-progress{cursor:default;border-style:dashed}
+
+/* Shared operational warning, directly below the building shelf on department pages. */
+.department-stopped-banner{display:flex;align-items:center;gap:12px;padding:10px 24px;background:#914735;color:#fff7ec;border-top:1px solid #c98262;border-bottom:1px solid #733525;font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif}
+.department-stopped-banner>svg{flex:none;color:#ffe0ac}
+.department-stopped-banner>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;min-width:0}
+.department-stopped-banner strong{font-size:14px;font-weight:600}
+.department-stopped-banner span{font-size:13px;color:#fff0dc}
+.department-stopped-banner>button{flex:none;margin-left:auto;padding:7px 14px;border:1px solid #ffe0b3;border-radius:4px;background:#fff0dc;color:#713725;font-size:13px;font-weight:600}
+.department-stopped-banner>button:hover{background:#fffaf1}
+.department-stopped-banner>button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:1250px){.department-stopped-banner{padding-inline:16px}}
+
+/* Facilities occupy a left rail; only save/time controls remain above the desk. */
+:root{--studio-facility-width:220px}
+.facility-shelf{position:fixed;top:var(--studio-facility-top,var(--studio-rail-height,78px));bottom:0;left:0;width:var(--studio-facility-width);display:flex;flex-direction:column;gap:8px;padding:12px 10px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:#203e46;border-right:1px solid #536c62;box-shadow:4px 0 12px #163a3314}
+.facility-list>.pipeline-card{flex:none;width:100%;min-width:0;max-width:none;height:126px;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);grid-template-rows:22px minmax(0,1fr) 14px 20px;column-gap:4px;padding-right:7px}
+.facility-shelf .pipeline-heading strong{font-size:12px;line-height:1.1}
+.facility-shelf .pipeline-films{gap:3px}
+.facility-shelf .pipeline-film{gap:2px;padding-bottom:0}
+.facility-shelf .pipeline-film-line{height:13px}
+.facility-shelf .pipeline-film-line>strong{font-size:11px;line-height:13px}
+.facility-shelf .pipeline-more{font-size:9px;line-height:14px}
+.facility-list>.sandbox-empty-shelf{flex:none;min-width:0;padding:12px 4px}
+.facility-list>.sandbox-empty-shelf strong{font-size:20px}
+.bureau-main{margin-left:var(--studio-facility-width);width:calc(100% - var(--studio-facility-width))}
+.department-stopped-banner{margin-left:var(--studio-facility-width)}
+
+/* One command row: saved games are managed inside the studio menu. */
+.studio-navigation-dialog .campaign-switcher>button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:10px 12px;border:1px solid #9bb2a6;border-radius:5px;color:#243d52;background:#e7eee5;text-align:left}
+.studio-navigation-dialog .campaign-dropdown{position:static;width:100%;max-width:none;margin-top:8px;box-shadow:none}
+.studio-navigation-dialog>[role=status]{font-size:11px;color:#61766a}
+.hud-save[data-save-status=pending]{color:#e8c884}
+.hud-save[data-save-status=error],.hud-save[data-save-status=conflict]{color:#ffc39c}
+.hud-save:disabled{cursor:default;opacity:.65}
+.studio-chrome>.save-error{padding:10px 24px;background:#713e31;color:#fff0dc;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.studio-chrome>.save-error button,.studio-chrome>.save-error a{padding:4px 8px;border:1px solid #e9bfa2;border-radius:4px}
+
+/* Building level and daily upkeep share the bottom stat row, like personnel cards. */
+.pipeline-footer{grid-column:1/-1;grid-row:4;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding-left:7px;text-shadow:0 1px 3px #071b23}
+.pipeline-footer .pipeline-more{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pipeline-upkeep{display:inline-flex;align-items:baseline;gap:3px;flex:none;color:#eef3e7;white-space:nowrap;font-size:10px;font-variant-numeric:tabular-nums}
+.pipeline-upkeep strong{font-weight:600}
+.pipeline-upkeep small{font-size:8px;color:#cbd8c2}
+
+/* Keep construction reachable while the complete owned-building list scrolls. */
+.facility-shelf{overflow:hidden}
+.facility-shelf>.facility-build{flex:none;width:100%;height:48px;min-width:0;flex-direction:row;gap:10px}
+.facility-shelf>.facility-build span{font-size:12px}
+.facility-list{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#779486 transparent;padding:2px 3px 8px}
+.facility-list:focus-visible{outline:2px solid #edce91;outline-offset:-2px}
+.facility-list>.pipeline-facility .pipeline-heading{height:auto;min-height:24px;align-items:start}
+.facility-list>.pipeline-facility{grid-template-rows:minmax(28px,auto) minmax(0,1fr) 14px 20px}
+
+.department-construction-banner{background:#31585b;border-color:#91aaa4}.department-construction-banner span{color:#e1e8de}
+
+.facility-list>.pipeline-card>.pipeline-more{grid-column:1/-1;grid-row:3;padding-left:7px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pipeline-level{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;font-size:10px;font-variant-numeric:tabular-nums;color:#eef3e7}
+.pipeline-level small{font-size:8px;color:#cbd8c2}
+.pipeline-level strong{font-weight:600}
+.pipeline-footer{border-top:1px solid #cbd8c233;margin-left:7px;padding-left:0}
+.pipeline-facility .pipeline-empty{margin:4px 0}
+
+/* Preserve card geometry while distinguishing stopped operations from attention. */
+.pipeline-alert--stopped{background:#914735;color:#fff0dc}

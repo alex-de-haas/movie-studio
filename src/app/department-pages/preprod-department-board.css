@@ -1,0 +1,32 @@
+.po-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px}
+.po-project{min-width:0;max-width:520px}
+.po-paper{min-height:330px;display:flex;flex-direction:column}
+.po-paper .sw-title{margin:16px 0 6px}
+.po-paper dl{display:grid;grid-template-columns:1fr auto;gap:9px 16px;font-size:12px;margin:16px 0 22px}
+.po-paper dd{text-align:right;font-variant-numeric:tabular-nums}
+.po-paper dt{color:#657972}
+.po-genre,.po-status{font-size:11px;line-height:1.6;color:#637970}
+.po-project-action{margin-top:auto;padding:10px 14px;border:1px solid #859b90;border-radius:4px;background:#2d6469;color:#fff;font-size:12px!important}
+.po-blockers{color:#923f32;font-size:12px;line-height:1.6;padding:12px 0 14px 18px;list-style:disc}
+.po-team{padding:20px 6px 12px;color:#d8e4d9}
+.po-team h3{font-size:12px;margin:0 0 12px}
+.po-team p{font-size:12px;line-height:1.6}
+.po-team-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.po-new-film{min-height:240px;width:100%;margin:0;align-self:start}
+.po-ready-card{min-height:300px}
+.po-ready-card dt{display:flex;align-items:center;gap:6px}
+.sw-library-dialog.po-library-dialog[role=dialog]{display:flex;flex-direction:column;overflow:hidden;max-width:1080px;gap:18px}
+.po-library-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px;flex-shrink:0}
+.po-library-search{display:flex;align-items:center;gap:8px;flex:1;min-width:180px;border-bottom:1px solid #859b90;color:#617871}
+.po-library-search input{width:100%;padding:10px 0;background:transparent;color:#314447;outline-offset:3px}
+.po-library-note{flex-basis:100%;font-size:12px;color:#785b3c}
+.po-library-results{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 8px 12px 0;scrollbar-width:thin}
+.po-library-results .sw-archive{padding-top:4px}
+.po-library-empty{padding:24px 0;color:#617871;font-size:14px}
+.po-room .sw-table{min-height:500px}
+@media(min-width:1700px){.po-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.po-room .sw-section-title>span{flex-basis:auto}
+.po-ready-card>p{font-size:12px;line-height:1.6;color:#617871;margin-bottom:18px}
+.po-ready-card dl{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:12px;border-block:1px solid #b7c5b9;padding:14px 0;margin-top:auto;margin-bottom:18px}
+.po-ready-card dd{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.po-ready-card>.sw-primary,.po-library-tools>.sw-primary{padding:10px 15px;border:1px solid #2d6469;border-radius:4px;font-size:12px;min-height:40px}

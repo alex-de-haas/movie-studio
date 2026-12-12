@@ -1,0 +1,9 @@
+.card-particle-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.particle-controls{display:flex;align-items:center;gap:18px;margin:-10px 0 25px;padding:10px 0 16px;border-bottom:1px solid #c3ccc7;font-size:12px;color:#5d6970}
+.particle-controls label{display:flex;align-items:center;gap:9px;white-space:nowrap;font-weight:600;color:#243d52;cursor:pointer}
+.particle-controls input{width:16px;height:16px;accent-color:#387d85}
+.particle-controls input:focus-visible{outline:3px solid #387d85;outline-offset:3px}
+.particle-controls p{line-height:1.5}.particle-motion-note{margin-left:auto;font-size:11px;white-space:nowrap}
+/* Keep the particle perimeter aligned with the gently lifted card. */
+.card-choice:hover .card{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.card-choice:hover .card{transform:none}.card-particle-layer{display:none}}

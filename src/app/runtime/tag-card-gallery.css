@@ -1,0 +1,28 @@
+.tag-card-gallery{font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif;color:#243d52}
+.tag-gallery-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:28px 0 24px}
+.tag-gallery-heading h2{font:32px/1.2 Georgia,serif;margin:0 0 8px}
+.tag-gallery-heading p,.tag-gallery-note{font-size:12px;color:#647e74}
+.tag-gallery-tools{display:flex;align-items:end;gap:18px;border-block:1px solid #becfc5;padding:18px 0}
+.tag-gallery-tools label{display:flex;flex-direction:column;gap:7px;font-size:11px}
+.tag-gallery-tools label:first-child{flex:1;max-width:390px}
+.tag-gallery-tools input,.tag-gallery-tools select{padding:10px 12px;border:1px solid #a9c0b3;border-radius:4px;background:#f6f8f1;color:#243d52;font:12px 'Avenir Next',sans-serif;height:40px;min-width:150px}
+.tag-gallery-tools>span{margin-left:auto;white-space:nowrap;font-size:11px;padding-bottom:12px}
+.tag-gallery-note{margin:14px 0 22px}
+.tag-gallery-entry .story-art-card{max-width:none}
+.tag-gallery-edit{position:absolute;top:17%;right:10px;display:grid;place-items:center;width:30px;height:30px;border:1px solid #b6c9c7;border-radius:4px;background:#15343deb;color:#edf4ed;cursor:pointer}
+.tag-gallery-edit:hover{background:#356168}
+.tag-gallery-edit:focus-visible,.tag-gallery-tools :is(input,select):focus-visible{outline:3px solid #387d85;outline-offset:3px}
+.tag-gallery-empty{text-align:center;padding:55px;color:#5a756b}
+.story-card-inspector[role=dialog]{width:calc(100vw - 70px);max-width:930px;max-height:88vh;overflow:auto;padding:30px;background:#f5f6ee;color:#243d52;display:block}
+.story-card-inspector>h2{font:30px/1.2 Georgia,serif;margin:0 0 8px}
+.story-card-inspector>p{margin:0 0 24px}
+.story-inspector-layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+.story-inspector-layout>.story-art-card{max-width:none}
+.story-inspector-notes{font:13px/1.6 'Avenir Next',Avenir,sans-serif;min-width:0;overflow-wrap:anywhere}
+.story-inspector-notes>p{margin:0 0 20px;color:#58766d}
+.story-inspector-notes h3{font:22px Georgia,serif;margin:24px 0 12px}
+.story-inspector-notes dl{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1.4fr);gap:9px 16px;font-size:12px}
+.story-inspector-notes dt{color:#6b8279;text-transform:capitalize}
+.story-detail-row{display:contents}
+.story-inspector-notes button{margin-top:24px}
+.story-inspector-notes ul{padding-left:18px;list-style:disc}

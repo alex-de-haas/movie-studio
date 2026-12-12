@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1200}});
+const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
+page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
+const state=()=>page.evaluate(()=>JSON.parse(window.render_game_to_text()));
+const weeks=async n=>{for(let i=0;i<n;i++)await page.locator('#advance').click();};
+await mkdir('output/studio-board/browser',{recursive:true});
+const shot=async name=>{await page.waitForFunction(()=>!document.querySelector('#notice').textContent);await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:`output/studio-board/browser/${name}.png`,fullPage:true});};
+const pick=async(index,type)=>{await page.locator(`[data-slot="${index}"]`).click();await page.locator(`[data-plan="${type}"]`).click();};
+try{
+ await page.goto(`${process.env.STUDIO_BOARD_ORIGIN||'http://127.0.0.1:4188'}/studio-board.html`,{waitUntil:'networkidle'});
+ assert.equal((await state()).cash,180000);assert.equal((await state()).upkeepDaily,230);
+ assert.equal(await page.locator('.empty-card').count(),4);
+ assert.equal(await page.locator('study-navigation a').count(),7);
+ assert.equal(await page.locator('study-navigation [aria-current]').getAttribute('data-study'),'studio-board.html');
+ await shot('opening');
+ await page.locator('[data-slot="2"]').focus();await page.keyboard.press('Enter');
+ assert.equal((await state()).planPickerOpen,true);
+ await shot('plans');
+ await page.keyboard.press('Escape');assert.equal((await state()).planPickerOpen,false);
+ await pick(2,'workshop');assert.equal((await state()).cash,180000);assert.equal((await state()).proposedPlan,'workshop');
+ await page.locator('#cancel-plan').click();assert.equal((await state()).proposedPlan,null);assert.equal((await state()).slots[2].type,null);
+ await pick(2,'workshop');await page.locator('#change-plan').click();await page.locator('[data-plan="lab"]').click();
+ assert.equal((await state()).proposedPlan,'lab');await page.locator('[data-slot="0"]').click();assert.equal((await state()).proposedPlan,null);
+ await pick(2,'workshop');await page.locator('#contractor').selectOption('express');
+ await page.locator('#commission').click();assert.equal((await state()).cash,145000);assert.equal((await state()).slots[2].order.daysLeft,10);
+ assert.equal(await page.locator('#commission').count(),0);assert.equal((await state()).slots[2].level,null);assert.equal((await state()).upkeepDaily,230);
+ await shot('construction');
+ await page.locator('[data-slot="3"]').click();assert.equal(await page.locator('[data-plan="workshop"]').count(),0);await page.locator('[data-plan="lab"]').click();
+ await page.locator('#contractor').selectOption('regular');await page.locator('#commission').click();
+ assert.equal((await state()).cash,109000);await weeks(2);
+ assert.equal((await state()).slots[2].level,1);assert.equal((await state()).slots[3].order.daysLeft,7);
+ assert.equal(await page.locator('#research-start').isDisabled(),true);await weeks(1);
+ assert.equal((await state()).slots[3].level,1);assert.equal((await state()).upkeepDaily,470);
+ await page.locator('#research-start').click();assert.equal((await state()).cash,101000);
+ await weeks(2);assert.deepEqual((await state()).discoveries,['forced-perspective']);assert.equal((await state()).cash,90730);
+ await page.locator('[data-slot="0"]').click();await page.locator('#contractor').selectOption('express');await page.locator('#commission').click();
+ assert.equal((await state()).slots[0].level,1);assert.equal((await state()).slots[0].order.daysLeft,7);await weeks(1);
+ assert.equal((await state()).slots[0].level,2);assert.equal((await state()).upkeepDaily,540);assert.equal(await page.locator('#commission').count(),0);
+ await shot('developed');await page.locator('[data-slot="4"]').click();assert.equal(await page.locator('.empty-plans').isVisible(),true);await page.locator('#close-plans').click();
+ await page.locator('#reset').click();assert.equal((await state()).day,1);assert.equal((await state()).cash,180000);assert.deepEqual((await state()).discoveries,[]);assert.equal(await page.locator('.empty-card').count(),4);
+ for(const width of [1200,1440,1920]){
+  await page.setViewportSize({width,height:1100});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow at ${width}`);
+  assert.ok(await page.locator('.facility-card').evaluateAll(cards=>cards.every(c=>{const role=c.querySelector('.card-role').getBoundingClientRect();const copy=c.querySelector('.card-copy').getBoundingClientRect();return role.bottom<copy.top&&copy.bottom<=c.getBoundingClientRect().bottom;})));
+  assert.ok(await page.locator('img').evaluateAll(imgs=>imgs.every(img=>img.complete&&img.naturalWidth)));
+  await shot(`desktop-${width}`);
+ }
+ assert.deepEqual(errors,[]);
+ console.log('Studio board passed: initial/empty slots, keyboard picker, preview/cancel/change, contractor costs, construction, simultaneous orders, operating upkeep, monthly charge, upgrades, research, exhausted catalog, reset, seven-link navigation and desktop layout/images. No browser errors.');
+}finally{await browser.close();}

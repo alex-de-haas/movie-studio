@@ -1,0 +1,20 @@
+{
+  "tool": "Built-in image_gen",
+  "use": "Prototype-only illustrated trait icons",
+  "prompts": {
+    "mentor": "Use case: stylized-concept. Asset type: small illustrated trait icon for a 1920s film studio card game. Create a single square icon, not a sheet. Hand-painted vintage gouache and engraved edges, simple bold silhouette readable at 40 pixels, restrained cream, aged gold and muted sage palette on a flat deep teal #18363e background. Central object fills 80% of the square; no border, no text, no lettering, no watermark, no extra scene. Subject: An open cream notebook with a fountain pen laid across it, symbolizing sharing knowledge.",
+    "network": "Use case: stylized-concept. Asset type: small illustrated trait icon for a 1920s film studio card game. Create a single square icon, not a sheet. Hand-painted vintage gouache and engraved edges, simple bold silhouette readable at 40 pixels, restrained cream, aged gold and muted sage palette on a flat deep teal #18363e background. Central object fills 80% of the square; no border, no text, no lettering, no watermark, no extra scene. Subject: Two clasped hands in period suit cuffs, symbolizing trusted professional contacts.",
+    "perfectionist": "Use case: stylized-concept. Asset type: small illustrated trait icon for a 1920s film studio card game. Create a single square icon, not a sheet. Hand-painted vintage gouache and engraved edges, simple bold silhouette readable at 40 pixels, restrained cream, aged gold and muted sage palette on a flat deep teal #18363e background. Central object fills 80% of the square; no border, no text, no lettering, no watermark, no extra scene. Subject: An old-fashioned cinema clapperboard with a circular retake arrow, symbolizing one more take.",
+    "nightowl": "Use case: stylized-concept. Asset type: small illustrated trait icon for a 1920s film studio card game. Create a single square icon, not a sheet. Hand-painted vintage gouache and engraved edges, simple bold silhouette readable at 40 pixels, restrained cream, aged gold and muted sage palette on a flat deep teal #18363e background. Central object fills 80% of the square; no border, no text, no lettering, no watermark, no extra scene. Subject: A crescent moon above a glowing brass desk lamp, symbolizing working after midnight.",
+    "burnout": "Use case: stylized-concept. Asset type: small illustrated trait icon for a 1920s film studio card game. Create a single square icon, not a sheet. Hand-painted vintage gouache and engraved edges, simple bold silhouette readable at 40 pixels, restrained cream, aged gold and muted sage palette on a flat deep teal #18363e background. Central object fills 80% of the square; no border, no text, no lettering, no watermark, no extra scene. Subject: A nearly spent candle with a tiny wavering flame, symbolizing exhaustion and need for rest.",
+    "dependency": "Use case: stylized-concept. Asset type: small illustrated trait icon for a 1920s film studio card game. Create a single square icon, not a sheet. Hand-painted vintage gouache and engraved edges, simple bold silhouette readable at 40 pixels, restrained cream, aged gold and muted sage palette on a flat deep teal #18363e background. Central object fills 80% of the square; no border, no text, no lettering, no watermark, no extra scene. Subject: A small amber bottle enclosed by a loose knotted cord, a sober non-glamorizing symbol of alcohol dependence."
+  },
+  "files": {
+    "mentor": "trait-mentor.png",
+    "network": "trait-network.png",
+    "perfectionist": "trait-perfectionist.png",
+    "nightowl": "trait-nightowl.png",
+    "burnout": "trait-burnout.png",
+    "dependency": "trait-dependency.png"
+  }
+}

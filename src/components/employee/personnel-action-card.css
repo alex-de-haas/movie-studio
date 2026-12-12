@@ -1,0 +1,26 @@
+.personnel-action-card{width:100%;aspect-ratio:var(--collectible-card-ratio,2/3);perspective:900px}
+.personnel-action-turn{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.2,.7,.2,1)}
+.personnel-action-card[data-flipped=true] .personnel-action-turn{transform:rotateY(180deg)}
+.personnel-action-front,.personnel-action-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px}
+.personnel-action-front{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.personnel-action-front .personnel-art-card{height:100%}
+.personnel-action-back{display:flex;flex-direction:column;padding:8px;transform:rotateY(180deg);border:4px solid var(--action-card-border);background:repeating-linear-gradient(45deg,transparent 0 8px,#d9c08b06 8px 9px),radial-gradient(ellipse at top,#36625e,#16363e 85%);box-shadow:inset 0 0 0 1px #cfbb8540,0 5px 12px #152d3a26;color:#faf3e0;overflow:hidden}
+.personnel-action-front[aria-hidden=true],.personnel-action-back[aria-hidden=true]{pointer-events:none}
+.personnel-action-back-heading{display:flex;align-items:center;gap:3px;padding-bottom:5px;border-bottom:1px solid #ceb98266}
+.personnel-action-back-heading strong{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12px/1.2 'Avenir Next Condensed','Arial Narrow',sans-serif}
+.personnel-action-back-label{padding-top:5px;font:8px/1.2 'Avenir Next',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c5d4be}
+.personnel-action-options{display:flex;flex-direction:column;justify-content:center;gap:4px;flex:1;min-height:0;padding-top:6px}
+.personnel-action-options>button{display:block;width:100%;min-height:25px;padding:5px 3px!important;border:1px solid #bacaa64d;border-radius:3px;background:#13323a80;color:#f4efdf;font:10px/1.2 'Avenir Next',Avenir,sans-serif!important;text-align:center;white-space:normal}
+.personnel-action-options>button:hover{background:#d8e3bc24}
+.personnel-action-options>button[data-destructive=true]{color:#ffd1bd;border-color:#c6836b80;background:#793e3038}
+.personnel-action-card button:focus-visible{outline:2px solid #f0d092!important;outline-offset:2px!important}
+@media(prefers-reduced-motion:reduce){.personnel-action-turn{transition:none}}
+
+.manager-card-contract{display:block;letter-spacing:0;text-transform:none;font-size:9px;line-height:1.3;color:#e4d4ae}
+
+
+.personnel-action-back-heading .personnel-xp-ring{position:static;flex:0 0 24px;width:24px;height:24px;box-shadow:none}
+.personnel-action-options{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;justify-content:flex-start}
+.personnel-action-options>button{flex-shrink:0}
+
+.personnel-action-back{cursor:pointer}

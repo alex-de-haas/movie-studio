@@ -1,0 +1,30 @@
+/* Approved full-art direction; the printed baseline remains available for comparison. */
+.art-controls{display:flex;align-items:center;gap:20px;max-width:1260px;margin:22px auto 0;padding:0 0 18px;border-bottom:1px solid #c3ccc7;font-size:13px}
+.art-controls-title{font-weight:600;color:var(--ink)}
+.art-switch{display:flex;gap:3px;padding:3px;border:1px solid #a9b6b1;border-radius:7px;background:#f4f6f1}
+.art-switch button{border:0;border-radius:4px;padding:8px 15px;background:transparent;color:#50606b;font-size:13px}
+.art-switch button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 1px 3px #243d5233}
+.art-only{margin-left:auto;display:flex;align-items:center;gap:9px;color:#42545c;cursor:pointer}
+.art-only input{width:16px;height:16px;accent-color:var(--ink)}
+.art-only input:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.art-controls .treatment-note{font-size:12px;color:var(--muted);margin:0;max-width:270px;line-height:1.4}
+.workspace>.art-controls{margin-top:0;margin-bottom:25px}
+body[data-art-treatment=full] .card:not([data-back=true]){border-radius:4%;background:#17252e}
+body[data-art-treatment=full] .card .grade-title,
+body[data-art-treatment=full] .story-card .type-label{color:#fffaf0;text-shadow:0 1px 6px #0009;top:5%;left:18%}
+body[data-art-treatment=full] .card .edition,
+body[data-art-treatment=full] .story-card .family-label{color:#e0e5e4;opacity:1;top:5.5%;right:8%;text-shadow:0 1px 5px #0009}
+body[data-art-treatment=full] .card .identity{top:69%;left:8%;right:7%}
+body[data-art-treatment=full] .card .identity strong{color:#fffaf0;font-size:9.2cqw;text-shadow:0 2px 8px #0005}
+body[data-art-treatment=full] .card .identity span{color:#d9e2e2;margin-top:1.5cqw}
+body[data-art-treatment=full] .card .metrics{color:#eef0e9;top:82.8%}
+body[data-art-treatment=full] .card .trait{color:#edf1ed}
+body[data-art-treatment=full] .card .trait-tier{color:#ecf2ef;border-color:#8fa8ae;background:#b5c7ce12}
+body[data-art-treatment=full] .story-card .story-name{color:#fffaf0;top:69%;font-size:8.1cqw;text-shadow:0 2px 8px #0005}
+body[data-art-treatment=full] .story-card .story-summary{color:#e1e7e4;top:76%;font-size:4.3cqw;line-height:1.4}
+body[data-art-treatment=full] .story-card .story-cost{top:86.8%;color:#fffaf0;font-size:4.2cqw}
+body[data-art-treatment=full] .story-card .story-footer{top:94.3%;color:#d7e1dd;font-size:3.8cqw}
+body[data-art-treatment=full] .story-card .complexity i{background:#62717a}
+body[data-art-treatment=full] .story-card .complexity i.on{background:#f0e5cd}
+body[data-art-treatment=full][data-art-only=true] .card:not([data-back=true])>:not(canvas){opacity:0}
+@media(min-width:1650px){.workspace>.art-controls{margin-bottom:30px}}

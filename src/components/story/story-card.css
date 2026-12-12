@@ -1,0 +1,24 @@
+/* Frames encode collectible rarity; the heading and symbol identify narrative type. */
+.cs-story-card.story-art-card{position:relative;isolation:isolate;container-type:inline-size;display:block;width:100%;aspect-ratio:var(--collectible-card-ratio,2/3);border:4px solid #899aa0;border-radius:8px;overflow:hidden;background:#101d29;color:#fffaf0;text-align:left;padding:0;font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif;box-shadow:0 5px 12px #152d3a26}
+.story-card-art{position:absolute;inset:0;width:100%;height:auto;display:block;z-index:-2}
+.story-art-card::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#101b27c9,transparent 25%),linear-gradient(180deg,transparent 46%,#101d2955 60%,#101d29ee 80%,#101d29 94%)}
+.story-card-heading{position:absolute;top:4%;left:6%;right:6%;display:flex;align-items:center;gap:2cqw;font-size:clamp(10px,5cqw,16px);font-weight:600;text-shadow:0 1px 6px #0009}
+.story-card-symbol{display:grid;place-items:center;flex:none;width:10cqw;height:10cqw;border-radius:50%;background:#12232ad9;color:#f2e6cf;font:6cqw Georgia,serif}
+.story-card-heading small{margin-left:auto;font-size:clamp(8px,3.6cqw,12px);font-weight:400;color:#d9e2e2}
+.story-card-caption{position:absolute;bottom:4%;left:7%;right:7%;display:flex;flex-direction:column;gap:3cqw}
+.story-card-name{font:650 clamp(18px,8.1cqw,30px)/1.1 'Avenir Next Condensed','Arial Narrow',sans-serif;overflow-wrap:anywhere;text-shadow:0 2px 8px #0005;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.story-card-summary{font-size:clamp(10px,4.3cqw,14px);line-height:1.4;color:#e1e7e4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.2em}
+.story-card-metrics{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid #dce5e733;padding-top:3cqw;font-size:clamp(9px,4.2cqw,14px)}
+.story-card-metrics b{font-size:clamp(12px,5cqw,18px);font-weight:600}
+.story-card-pips{display:inline-flex;gap:3px;margin-left:4px;vertical-align:middle}
+.story-card-pips i{width:5px;height:5px;border-radius:1px;background:#62717a}
+.story-card-pips .is-filled{background:#f0e5cd}
+.story-card-footer{display:flex;align-items:baseline;justify-content:space-between;gap:5px;min-height:1.5em;border-top:1px solid #dce5e733;padding-top:3cqw;color:#d7e1dd;font-size:clamp(9px,3.8cqw,13px)}
+.story-card-footer b{font-weight:500;white-space:nowrap}
+button.story-art-card{cursor:pointer;transition:box-shadow .16s ease}
+button.story-art-card:hover{box-shadow:0 8px 18px #152d3a40}
+button.story-art-card:focus-visible{outline:3px solid #387d85;outline-offset:4px}
+
+.sw-story-library .cs-story-card.story-art-card{aspect-ratio:var(--collectible-card-ratio,2/3)}
+
+.story-card-heading>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

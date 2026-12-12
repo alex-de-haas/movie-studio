@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "app.0.1",
+  "id": "com.haas.movie-studio",
+  "name": "Movie Studio",
+  "description": "A film studio simulation with editable cards and independent campaigns.",
+  "version": "0.3.0",
+  "runtimeProfiles": [
+    {
+      "key": "docker",
+      "type": "docker",
+      "default": true
+    },
+    {
+      "key": "dev",
+      "type": "docker",
+      "development": true
+    }
+  ],
+  "defaultRuntime": "docker",
+  "services": [
+    {
+      "key": "web",
+      "runtimes": {
+        "docker": {
+          "type": "docker",
+          "image": {
+            "repository": "ghcr.io/alex-de-haas/movie-studio",
+            "tag": "0.3.0"
+          },
+          "ports": [
+            {
+              "key": "http",
+              "containerPort": 4173,
+              "protocol": "http",
+              "public": true
+            }
+          ],
+          "healthcheck": {
+            "type": "exec",
+            "command": "node -e \"fetch('http://127.0.0.1:4173/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"",
+            "gracePeriodSeconds": 20,
+            "intervalSeconds": 10,
+            "timeoutSeconds": 5,
+            "retries": 3
+          }
+        },
+        "dev": {
+          "type": "docker",
+          "image": {
+            "repository": "node",
+            "tag": "24-bookworm-slim"
+          },
+          "artifact": "source",
+          "sourceMount": {
+            "path": ".",
+            "target": "/workspace",
+            "mode": "ro",
+            "caches": [
+              "node_modules",
+              "dist"
+            ]
+          },
+          "workingDirectory": ".",
+          "setup": "npm ci --no-audit --no-fund --ignore-scripts && npm run build:hosty",
+          "command": "HOST=0.0.0.0 PORT=4173 MOVIE_STUDIO_REQUIRE_HOSTY=1 node server/server.mjs",
+          "ports": [
+            {
+              "key": "http",
+              "containerPort": 4173,
+              "protocol": "http",
+              "public": true
+            }
+          ],
+          "healthcheck": {
+            "type": "exec",
+            "command": "node -e \"fetch('http://127.0.0.1:4173/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"",
+            "gracePeriodSeconds": 180,
+            "intervalSeconds": 10,
+            "timeoutSeconds": 5,
+            "retries": 3
+          }
+        }
+      }
+    }
+  ],
+  "endpoints": [
+    {
+      "key": "http",
+      "service": "web",
+      "port": "http",
+      "protocol": "http",
+      "public": true
+    }
+  ],
+  "catalogMetadata": {
+    "icon": "public/favicon.svg",
+    "iconLight": "public/icon-light.svg",
+    "iconDark": "public/icon-dark.svg"
+  },
+  "ui": {
+    "category": "Games",
+    "icon": "film",
+    "entrypoint": {
+      "endpoint": "http",
+      "path": "/desk"
+    },
+    "navigation": [
+      {
+        "label": "Studio",
+        "path": "/desk",
+        "endpoint": "http"
+      },
+      {
+        "label": "Employee cards",
+        "path": "/editor/employees",
+        "endpoint": "http"
+      },
+      {
+        "label": "Story tags",
+        "path": "/editor/tags",
+        "endpoint": "http"
+      },
+      {
+        "label": "Advanced tags",
+        "path": "/editor/json",
+        "endpoint": "http"
+      }
+    ]
+  },
+  "data": {
+    "enabled": true,
+    "targets": [
+      {
+        "runtime": "docker",
+        "service": "web",
+        "containerPath": "/app/data",
+        "environment": "HOSTY_APP_DATA_DIR"
+      },
+      {
+        "runtime": "dev",
+        "service": "web",
+        "containerPath": "/app/data",
+        "environment": "HOSTY_APP_DATA_DIR"
+      }
+    ]
+  },
+  "capabilities": [
+    "logs",
+    "backup"
+  ],
+  "source": {
+    "type": "git",
+    "repository": "https://github.com/alex-de-haas/movie-studio.git",
+    "branch": "main"
+  }
+}

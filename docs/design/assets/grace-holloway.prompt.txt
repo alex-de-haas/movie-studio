@@ -1,0 +1,10 @@
+Use case: stylized-concept.
+Asset type: portrait artwork for a collectible personnel card in a desktop film studio management game.
+Primary request: Create a beautiful richly painted character illustration of Grace Holloway, a fictional early-cinema screenwriter. This is card artwork only; frames, text, and game UI will be drawn separately.
+Subject: a thoughtful, self-possessed woman in her early thirties, expressive dark eyes, softly waved dark brown hair pinned back, wearing an elegant period ivory blouse with a dark ink-blue waistcoat. Seated at her writing desk, holding a pencil lightly near a manuscript, looking toward the viewer with quiet confidence. No resemblance to a specific real celebrity.
+Scene/backdrop: an early twentieth-century writing office at a motion-picture studio, softly suggested manuscript pages, desk lamp and tall studio window. Background should be atmospheric and simple, with cinematic pools of light, not clutter.
+Style/medium: sophisticated hand-painted gouache and oil editorial illustration for a premium collectible cinema card; visible brushwork, detailed face, simplified confident shapes in clothing and scenery, subtle print grain. Believable anatomy; neither photorealistic nor cartoon caricature.
+Composition/framing: portrait 2:3 composition, head and upper torso dominate, head in upper central third with generous space above, hands and writing desk lower in frame. Usable at card scale and at enlarged inspection scale. Full bleed artwork, no border.
+Lighting/mood: cool blue daylight with muted warm lamplight on face and hands, welcoming creative concentration.
+Color palette: slate blue, deep petrol teal, muted parchment highlights, a restrained honey accent. Natural skin tones.
+Constraints: one person only; no text, no letters, no logos, no watermarks, no card UI, no ornate fantasy decoration, no playing card symbols.

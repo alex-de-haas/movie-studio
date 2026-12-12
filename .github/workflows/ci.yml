@@ -1,0 +1,58 @@
+name: Verify and package Movie Studio
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
+      - name: Validate release version
+        run: |
+          node -e "const m=require('./manifest.json'); require('node:assert').equal(m.version,require('./package.json').version); require('node:assert').equal(m.version,m.services[0].runtimes.docker.image.tag)"
+  image:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and verify the Hosty image
+        run: |
+          version=$(node -p "require('./manifest.json').version")
+          image="ghcr.io/alex-de-haas/movie-studio:$version"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          docker build --tag "$image" .
+          docker run -d --name studio -p 127.0.0.1:4173:4173 -e HOSTY_APP_DATA_DIR=/app/data "$image"
+          trap 'docker logs studio && docker rm -f studio' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/health | grep -q '"status":"ok"'
+          curl -fsS http://127.0.0.1:4173/desk | grep -q 'hosty-managed'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/api/workspace)" = 401
+      - name: Publish the verified image from main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'alex-de-haas/movie-studio'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"

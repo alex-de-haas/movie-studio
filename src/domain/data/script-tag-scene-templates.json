@@ -1,0 +1,18 @@
+{
+  "rainy_city": { "act": "act1", "title": "Улицы под дождем", "allowedLocationTypes": ["outdoor", "pavilion"], "locationType": "outdoor" },
+  "small_town": { "act": "act1", "title": "Площадь маленького города", "allowedLocationTypes": ["outdoor", "pavilion"], "locationType": "outdoor" },
+  "frontier_town": { "act": "act1", "title": "Главная улица фронтира", "locationType": "outdoor" },
+  "frontier": { "act": "act1", "title": "Пограничная территория", "locationType": "outdoor" },
+  "politician": { "act": "act2", "title": "Кабинет политика", "locationType": "pavilion" },
+  "gangster": { "act": "act2", "title": "Переговоры с бандитом", "locationType": "pavilion" },
+  "gang": { "act": "act2", "title": "Точка банды", "allowedLocationTypes": ["outdoor", "pavilion"], "locationType": "outdoor" },
+  "blackmail": { "act": "act2", "title": "Сцена шантажа", "locationType": "pavilion" },
+  "double_cross": { "act": "act2", "title": "Раскрытие двойной игры", "allowedLocationTypes": ["outdoor", "pavilion"], "locationType": "pavilion" },
+  "heist": { "act": "act2", "title": "Подготовка ограбления", "allowedLocationTypes": ["outdoor", "pavilion"], "locationType": "pavilion" },
+  "train_heist": { "act": "act2", "title": "Ограбление поезда", "locationType": "outdoor" },
+  "duel": { "act": "act3", "title": "Решающая дуэль", "locationType": "outdoor" },
+  "duel_at_dawn": { "act": "act3", "title": "Дуэль на рассвете", "locationType": "outdoor" },
+  "public_reconciliation": { "act": "act3", "title": "Публичное примирение", "allowedLocationTypes": ["outdoor", "pavilion"], "locationType": "pavilion" },
+  "ambiguous_verdict": { "act": "act3", "title": "Неоднозначный вердикт", "locationType": "pavilion" },
+  "market_finale": { "act": "act3", "title": "Рыночная развязка", "allowedLocationTypes": ["outdoor", "pavilion"], "locationType": "pavilion" }
+}

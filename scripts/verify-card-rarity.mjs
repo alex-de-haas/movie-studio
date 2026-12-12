@@ -1,0 +1,95 @@
+import { SAVE_CONTRACT } from '../src/persistence/saveContract.ts';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createStudioServer } from '../server/server.mjs';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const directory = await mkdtemp(join(tmpdir(), 'card-rarity-'));
+const server = createStudioServer({ dataDir: directory, env: {} });
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+const saved = () => page.waitForFunction(() => window.render_game_to_text && JSON.parse(window.render_game_to_text()).save === 'saved');
+const read = async () => (await page.request.get(origin + '/api/workspace')).json();
+const active = workspace => workspace.campaigns.find(c => c.id === workspace.activeCampaignId).snapshot;
+const bootstrap = level => level >= 9 ? 'legendary' : level >= 7 ? 'epic' : level >= 4 ? 'rare' : 'common';
+const colors = { common: 'rgb(101, 117, 129)', rare: 'rgb(53, 124, 168)', epic: 'rgb(134, 92, 165)', legendary: 'rgb(178, 138, 55)' };
+await mkdir('output/card-rarity', { recursive: true });
+try {
+  await page.goto(origin + '/editor/employees'); await saved();
+  const initial = await read();
+  assert.ok(active(initial.workspace).employees.every(p => p.rarity === bootstrap(p.level)));
+  // Simulate a real v1 save lacking rarity, with one explicitly authored exception.
+  await page.goto('about:blank');
+  const old = structuredClone(initial.workspace);
+  old.library.employees.forEach(p => { delete p.rarity; });
+  for (const { snapshot } of old.campaigns) {
+    snapshot.employees.forEach(p => { delete p.rarity; });
+    [...snapshot.ui.managers, ...snapshot.ui.managerMarket, ...snapshot.ui.departments.flatMap(d => d.staff)].forEach(p => { delete p.rarity; });
+    snapshot.employees[0].rarity = 'legendary';
+  }
+  const response = await page.request.put(origin + '/api/workspace', { headers: { 'x-studio-request': '1' }, data: { saveContract: SAVE_CONTRACT, revision: initial.revision, mutationId: 'legacy-fixture', workspace: old } });
+  assert.equal(response.status(), 200);
+  await page.goto(origin + '/editor/employees'); await saved();
+  const migrated = (await read()).workspace;
+  const people = active(migrated).employees;
+  const writer = people[0];
+  assert.equal(writer.rarity, 'legendary');
+  assert.ok(people.slice(1).every(p => p.rarity === bootstrap(p.level)));
+  assert.ok(migrated.library.employees.every(p => p.rarity));
+  assert.deepEqual(active(migrated).ui.timeline, active(old).ui.timeline);
+  assert.deepEqual(active(migrated).ui.topBar, active(old).ui.topBar);
+  for (const person of people) {
+    const card = page.locator(`[data-employee-id="${person.id}"] .personnel-art-card`);
+    assert.equal(await card.getAttribute('data-rarity'), person.rarity);
+    assert.equal(await card.evaluate(node => getComputedStyle(node).borderTopColor), colors[person.rarity]);
+  }
+  const entry = page.locator(`[data-employee-id="${writer.id}"]`);
+  await entry.getByRole('button', { name: `Edit ${writer.name}`, exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  assert.equal(await dialog.getByRole('button', { name: 'Legendary', exact: true }).getAttribute('aria-pressed'), 'true');
+  await dialog.getByRole('button', { name: 'Common', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Отмена', exact: true }).click();
+  await dialog.waitFor({ state: 'detached' });
+  assert.equal(await entry.locator('.personnel-art-card').getAttribute('data-rarity'), 'legendary');
+  await entry.getByRole('button', { name: `Edit ${writer.name}`, exact: true }).click();
+  await dialog.getByRole('button', { name: 'Epic', exact: true }).focus(); await page.keyboard.press('Enter');
+  await page.screenshot({ path: 'output/card-rarity/editor.png', animations: 'disabled' });
+  await dialog.getByRole('button', { name: 'Сохранить', exact: true }).click(); await saved();
+  const edited = active((await read()).workspace);
+  assert.equal(edited.employees.find(p => p.id === writer.id).rarity, 'epic');
+  assert.equal(edited.ui.departments.flatMap(d => d.staff).find(p => p.id === writer.id).rarity, 'epic');
+  assert.deepEqual(edited.ui.timeline, active(migrated).ui.timeline);
+  await page.reload(); await saved();
+  await entry.locator('.employee-gallery-card').click();
+  await page.locator('.personnel-inspector').getByText('Card rarity', { exact: true }).waitFor();
+  assert.equal(await page.locator('.personnel-inspector .personnel-art-card').getAttribute('data-rarity'), 'epic');
+  await page.locator('.personnel-inspector').getByText('Epic', { exact: true }).waitFor();
+  await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
+  await page.goto(origin + '/game/script'); await saved();
+  const writerCards = page.locator('.sw-room .personnel-art-card[data-rarity="epic"]');
+  assert.ok(await writerCards.count() > 0, 'Assigned cards and writer hand share the canonical grade');
+  await page.goto(origin + '/editor/employees'); await saved();
+  await page.getByRole('button', { name: 'Добавить сотрудника', exact: true }).click();
+  await page.getByLabel('Employee code', { exact: true }).fill('rarity_new');
+  await page.getByLabel('Employee name', { exact: true }).fill('New legendary writer');
+  await page.getByRole('button', { name: 'Legendary', exact: true }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click(); await saved();
+  const created = active((await read()).workspace).employees.find(p => p.id === 'rarity_new');
+  assert.equal(created.level, 0); assert.equal(created.rarity, 'legendary');
+  await page.reload(); await saved();
+  assert.equal(await page.locator('[data-employee-id="rarity_new"] .personnel-art-card').getAttribute('data-rarity'), 'legendary');
+  await page.waitForFunction(() => [...document.querySelectorAll('.employee-gallery img')].slice(0, 6).every(i => i.complete && i.naturalWidth));
+  await page.screenshot({ path: 'output/card-rarity/bank.png', animations: 'disabled' });
+  if (process.env.GAME_CLIENT_SCRIPT) await promisify(execFile)(process.execPath, [process.env.GAME_CLIENT_SCRIPT, '--url', origin + '/editor/employees', '--actions-json', '{"steps":[{"buttons":[],"frames":1}]}', '--iterations', '1', '--pause-ms', '250', '--screenshot-dir', 'output/card-rarity/game-client']);
+  assert.deepEqual(errors, []);
+  console.log('PASS: legacy save bootstrap, preserved explicit rarity, frame colors for every card, editor keyboard/cancel/save, roster synchronization, shared inspector, creation independent of level and reload.');
+} catch (error) { await page.screenshot({ path: 'output/card-rarity/failure.png', animations: 'disabled' }); throw error; }
+finally { await browser.close(); await new Promise(resolve => server.close(resolve)); await rm(directory, { recursive: true, force: true }); }

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovieStudio — Collectible card study</title>
+<link rel="stylesheet" href="card-study.css">
+<link rel="stylesheet" href="card-art-treatment.css">
+<link rel="stylesheet" href="card-hover-particles.css">
+</head>
+<body>
+<study-navigation></study-navigation><script src="study-navigation.js"></script>
+<nav class="context-nav" aria-label="Card contexts"><button type="button" data-view="collection" aria-pressed="true">Collection</button><button type="button" data-view="assignment" aria-pressed="false">Project assignment</button><button type="button" data-view="inspection" aria-pressed="false">Card inspection</button><span class="nav-hint">Four rarities, the same character</span></nav>
+<main class="workspace">
+<p id="art-error" class="art-error" role="alert" hidden>Portrait could not load. Keep the assets folder beside this HTML file, then reload.</p>
+<section id="collection" aria-labelledby="collection-title">
+<div class="page-heading"><div><h1 id="collection-title" tabindex="-1">People who make the pictures</h1><p>Grace Holloway, screenwriter. Compare four rarity frames on the same character.</p></div><div class="set-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9v14l-13 7L3 23V9Z M8 21V11l8 6 8-6v10 M16 17v9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><div>Studio founders<small>Illustrative content set</small></div></div></div>
+<div class="collection-stage"><div class="card-grid" id="card-grid"></div><div class="collection-bottom"><p><b id="selection-name">Legendary edition selected.</b><br>Same level, salary and trait in every edition. These are visual alternatives.</p><div class="actions"><button type="button" class="btn" data-go="inspection">Inspect card</button><button type="button" class="btn primary" data-go="assignment">Try project assignment</button></div></div></div>
+<div class="footnotes"><p><strong>Collectible grade</strong><br>At rest, the frame identifies rarity. Optional hover particles use the same color; details provide its name.</p><p><strong>Campaign development</strong><br>Level and experience belong to the employee. The silver label belongs to the Gifted trait.</p></div>
+</section>
+<section id="assignment" aria-labelledby="assignment-title" hidden>
+<div class="page-heading"><div><h1 id="assignment-title" tabindex="-1">Give the story its writer</h1><p>The card remains recognizable when it becomes part of a production.</p></div><button type="button" class="btn" data-go="collection">Back to collection</button></div>
+<div class="assignment-layout"><aside class="candidate"><p class="candidate-state" id="candidate-state">Available for this preview</p><div id="candidate-card"></div><div class="actions"><button type="button" class="btn" data-go="inspection">Inspect card</button></div></aside>
+<article class="project-document"><h2>Paper Lantern</h2><p class="project-subtitle">A story waiting for its voice.</p><div class="project-meta"><div><span>Department</span>Scriptwriting</div><div><span>Stage</span>Development</div></div><div class="writer-slot" id="writer-slot"></div><div class="actions"><button type="button" class="btn primary" id="assign-button">Assign Grace</button><button type="button" class="btn" id="remove-button" hidden>Remove assignment</button></div><p class="feedback" role="status" id="assignment-feedback"></p></article>
+<aside class="assignment-summary"><h3>Assignment details</h3><div class="summary-row"><span>Screenwriter</span><strong>Grace Holloway</strong></div><div class="summary-row"><span>Level</span><strong>5.9 / 10</strong></div><div class="summary-row"><span>Daily salary</span><strong>$450</strong></div><div class="summary-row"><span>Trait experience</span><strong>1.35×</strong></div><div class="summary-row"><span>Card grade</span><strong id="assignment-grade">Legendary</strong></div><p>Grade does not change eligibility, cost or output in this study. The project and assignment state are illustrative.</p></aside></div>
+</section>
+<section id="inspection" aria-labelledby="inspection-title" hidden>
+<div class="page-heading"><div><h1 id="inspection-title" tabindex="-1">A closer look</h1><p>Artwork on the face. A working dossier on the reverse.</p></div><button type="button" class="btn" data-go="collection">Back to collection</button></div>
+<div class="inspection-layout"><div class="inspection-stage"><div id="inspection-card"></div><div class="actions"><button type="button" class="btn" id="flip-button" aria-pressed="false">View reverse</button></div></div><article class="inspection-details"><h2>Grace Holloway</h2><p class="role-detail">Screenwriter</p><div class="grade-picker" id="grade-picker" role="group" aria-label="Visual grade"></div><p class="grade-description" id="grade-description"></p><dl class="detail-stats"><div><dt>Level</dt><dd>5.9 <small>/ 10</small></dd></div><div><dt>Daily salary</dt><dd>$450</dd></div><div><dt>Experience</dt><dd>0 <small>/ 100</small></dd></div></dl><div class="trait-detail"><span class="trait-icon" aria-hidden="true">✦</span><div><h3>Gifted <span>Silver trait strength</span></h3><p>Earns experience 35% faster on professional tasks. This is the existing trait effect, independent of the card's grade.</p></div></div><div class="provenance"><b>Studio founders</b>Grace Holloway · Personnel edition · Illustrative set<br>A fictional character from the current personnel catalog.</div><div class="actions"><button type="button" class="btn primary" data-go="assignment">Try project assignment</button></div></article></div>
+</section>
+<footer class="screen-footer"><span>Visual proposal · Grade names and collection rules remain open</span><a href="collectible-card-study.md">Design notes & artwork provenance</a></footer>
+</main>
+<script src="card-art-treatment.js"></script>
+<script>
+'use strict';
+const grades = [
+ {id:'common',name:'Common',edge:'#657581',ink:'#344d60',light:'#c2ccd1',fullFinish:'Slate frame',fullDescription:'A plain slate frame. Rarity is independent of skill, popularity and trait strength.',finish:'Slate frame',description:'The original printed layout with a plain slate frame.'},
+ {id:'rare',name:'Rare',edge:'#357ca8',ink:'#245579',light:'#8ac4e9',fullFinish:'Blue frame',fullDescription:'A blue frame, with no rarity plaque, emblem or glow.',finish:'Blue frame',description:'The original printed layout with a blue frame.'},
+ {id:'epic',name:'Epic',edge:'#865ca5',ink:'#584365',light:'#ccabe5',fullFinish:'Violet frame',fullDescription:'A violet frame. A rare card does not automatically make its character a star.',finish:'Violet frame',description:'The original printed layout with a violet frame.'},
+ {id:'legendary',name:'Legendary',edge:'#b28a37',ink:'#72521b',light:'#f2d894',fullFinish:'Gold frame',fullDescription:'A gold frame around uninterrupted artwork. No rarity plaque, emblem, engraving or halo.',finish:'Gold frame',description:'The original printed layout with a gold frame.'}
+];
+let selected = 'legendary', view = 'collection', assigned = false, reverse = false;
+const portrait = new Image();
+portrait.src = 'assets/grace-holloway.png';
+portrait.onload = drawAll;
+portrait.onerror = () => {document.getElementById('art-error').hidden=false;};
+function cardMarkup(grade,back=false){
+ const g=grades.find(item=>item.id===grade);
+ return `<div class="card" style="--grade-ink:${g.ink}" data-grade="${grade}" data-back="${back}"><canvas width="520" height="840" aria-hidden="true"></canvas>${back?`<div class="back-copy"><strong class="back-name">Grace<br>Holloway</strong><span class="back-role">Screenwriter · ${g.name} edition</span><h3>A working dossier</h3><p>Gifted · Silver trait strength<br>Earns experience 35% faster on professional tasks.</p><dl><div><dt>Level</dt><dd>5.9 / 10</dd></div><div><dt>Daily salary</dt><dd>$450</dd></div><div><dt>Experience</dt><dd>0 / 100</dd></div></dl><p class="back-edition">Studio founders<br>Personnel edition · Grace Holloway<br>Illustrative content set</p></div>`:`<span class="edition">Founders</span><div class="identity"><strong>Grace Holloway</strong><span>Screenwriter</span></div><div class="metrics"><span>Level <b>5.9</b></span><span><b>$450</b> / day</span></div><div class="trait"><span>✦ Gifted</span><span class="trait-tier">Silver trait</span></div>`}</div>`;
+}
+function renderCards(){
+ document.getElementById('card-grid').innerHTML=grades.map(g=>`<button type="button" class="card-choice" data-select="${g.id}" aria-pressed="${selected===g.id}" aria-label="Select ${g.name} edition of Grace Holloway">${cardMarkup(g.id)}<span class="grade-caption"><span><span class="selection-mark" aria-hidden="true"><span>✓</span></span>${g.name}</span><small>${CardArtTreatment.isFull()?g.fullFinish:g.finish}</small></span></button>`).join('');
+ document.getElementById('candidate-card').innerHTML=cardMarkup(selected);
+ document.getElementById('inspection-card').innerHTML=cardMarkup(selected,reverse);
+ document.getElementById('grade-picker').innerHTML=grades.map(g=>`<button type="button" data-select="${g.id}" aria-pressed="${g.id===selected}">${g.name}</button>`).join('');
+ const grade=grades.find(g=>g.id===selected);
+ document.getElementById('selection-name').textContent=grade.name+' edition selected.';
+ document.getElementById('assignment-grade').textContent=grade.name;
+ document.getElementById('grade-description').textContent=CardArtTreatment.isFull()?grade.fullDescription:grade.description;
+ document.getElementById('flip-button').textContent=reverse?'View front':'View reverse';
+ document.getElementById('flip-button').setAttribute('aria-pressed',String(reverse));
+ drawAll();
+}
+function drawAll(){document.querySelectorAll('.card').forEach(el=>drawCard(el));window.dispatchEvent(new Event('study-cards-rendered'));}
+function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function drawCard(el){
+ const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d'),g=grades.find(item=>item.id===el.dataset.grade),rank=grades.indexOf(g);
+ const pixelRatio=Math.min(window.devicePixelRatio||1,2),width=el.getBoundingClientRect().width||260;
+ canvas.width=Math.round(width*pixelRatio);canvas.height=Math.round(width*420/260*pixelRatio);ctx.setTransform(canvas.width/260,0,0,canvas.height/420,0,0);
+ ctx.clearRect(0,0,260,420);
+ if(CardArtTreatment.isFull() && el.dataset.back!=='true'){CardArtTreatment.draw(ctx,portrait,420,{rank,edge:g.edge,light:g.light});return;}
+ const metal=ctx.createLinearGradient(0,0,260,420);metal.addColorStop(0,g.light);metal.addColorStop(.19,g.edge);metal.addColorStop(.44,g.light);metal.addColorStop(.68,g.edge);metal.addColorStop(1,g.light);
+ rounded(ctx,0,0,260,420,12);ctx.fillStyle=metal;ctx.fill();ctx.strokeStyle=g.edge;ctx.lineWidth=1.5;ctx.stroke();
+ rounded(ctx,10,10,240,400,7);ctx.fillStyle='#f5f5ed';ctx.fill();ctx.strokeStyle=g.edge;ctx.lineWidth=rank>1?1.4:.7;ctx.stroke();
+ if(el.dataset.back==='true'){
+ ctx.fillStyle='#e8eee7';rounded(ctx,12,12,236,396,5);ctx.fill();ctx.globalAlpha=.15;ctx.strokeStyle=g.edge;
+ for(let i=0;i<10;i++){ctx.beginPath();ctx.moveTo(13+i*27,14);ctx.lineTo(247,250-i*24);ctx.stroke();}ctx.globalAlpha=1;return;
+ }
+ ctx.save();rounded(ctx,12,45,236,238,5);ctx.clip();ctx.fillStyle='#607c82';ctx.fillRect(12,45,236,238);
+ if(portrait.complete&&portrait.naturalWidth){ctx.drawImage(portrait,12,40,236,354);}
+ const shade=ctx.createLinearGradient(0,208,0,284);shade.addColorStop(0,'#152f3800');shade.addColorStop(1,'#18354488');ctx.fillStyle=shade;ctx.fillRect(12,208,236,76);ctx.restore();
+ ctx.strokeStyle=g.edge;ctx.lineWidth=rank>0?2:1;rounded(ctx,12,45,236,238,5);ctx.stroke();
+ // The card face is a reusable print plate; grade never changes gameplay text.
+ ctx.fillStyle='#f5f5ed';ctx.beginPath();ctx.moveTo(13,283);ctx.lineTo(248,283);ctx.lineTo(248,290);ctx.lineTo(13,290);ctx.fill();
+ ctx.strokeStyle=g.edge;ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(21,338);ctx.lineTo(239,338);ctx.stroke();
+ ctx.strokeStyle='#a9b4ad';ctx.beginPath();ctx.moveTo(21,377);ctx.lineTo(239,377);ctx.stroke();
+
+}
+function showView(next,focus=true){
+ view=next;for(const id of ['collection','assignment','inspection'])document.getElementById(id).hidden=id!==next;
+ document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===next)));
+ drawAll();if(focus)document.getElementById(next+'-title').focus({preventScroll:true});
+}
+function updateAssignment(){
+ document.getElementById('writer-slot').classList.toggle('filled',assigned);
+ document.getElementById('writer-slot').innerHTML=assigned?'<img class="slot-portrait" src="assets/grace-holloway.png" alt="Portrait of Grace Holloway"><div><h3>Grace Holloway</h3><p>Screenwriter assigned<br>Level 5.9 · $450 / day</p></div>':'<span class="slot-placeholder" aria-hidden="true">+</span><div><h3>Screenwriter needed</h3><p>Assign the selected card to this project.</p></div>';
+ const button=document.getElementById('assign-button');button.disabled=assigned;button.textContent=assigned?'Assigned to Paper Lantern':'Assign Grace';
+ document.getElementById('remove-button').hidden=!assigned;
+ document.getElementById('candidate-state').textContent=assigned?'Assigned to Paper Lantern':'Available for this preview';
+}
+document.addEventListener('click',event=>{
+ const navigation=event.target.closest('[data-go],[data-view]');if(navigation){showView(navigation.dataset.go||navigation.dataset.view);return;}
+ const selector=event.target.closest('[data-select]');if(selector){const parentId=selector.closest('[id]').id;selected=selector.dataset.select;renderCards();document.querySelector(`#${parentId} [data-select="${selected}"]`).focus({preventScroll:true});}
+});
+document.getElementById('assign-button').addEventListener('click',()=>{assigned=true;updateAssignment();document.getElementById('assignment-feedback').textContent='Grace is assigned in this preview. No campaign data has changed.';document.getElementById('remove-button').focus({preventScroll:true});});
+document.getElementById('remove-button').addEventListener('click',()=>{assigned=false;updateAssignment();document.getElementById('assignment-feedback').textContent='Assignment removed. Grace is available again.';document.getElementById('assign-button').focus({preventScroll:true});});
+document.getElementById('flip-button').addEventListener('click',()=>{reverse=!reverse;renderCards();});
+window.addEventListener('resize',drawAll);
+renderCards();updateAssignment();showView('collection',false);
+</script>
+<script src="card-hover-particles.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const browser = await chromium.launch({ headless: true });
+const origin = process.env.WORKSHOP_ORIGIN || 'http://127.0.0.1:4188';
+const errors = [];
+await mkdir('output/workshop/browser', { recursive: true });
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', e => { if (e.type() === 'error') errors.push(e.text()); });
+  page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  const state = () => page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  const inspect = id => page.locator(`#library [data-inspect="${id}"]`).click();
+  const place = (id, destination) => page.locator(`#inspector [data-place="${id}"][data-destination="${destination}"]`).click();
+  await page.goto(`${origin}/screenplay-workshop.html`, { waitUntil: 'networkidle' });
+  assert.equal((await state()).result, null);
+  assert.equal(await page.locator('#write').isEnabled(), true);
+  assert.ok(await page.locator('img').evaluateAll(imgs => imgs.every(img => img.complete && img.naturalWidth > 0)));
+  await page.screenshot({ path: 'output/workshop/browser/opening.png', fullPage: true });
+
+  await inspect('disgraced'); await place('disgraced', 'target:detective');
+  await inspect('detective'); await page.locator('[data-remove="detective"]').click();
+  assert.deepEqual((await state()).draft.attachments, {});
+  assert.equal(await page.locator('#write').isDisabled(), true);
+  await inspect('disgraced');
+  assert.equal(await page.locator('[data-place="disgraced"]').isDisabled(), true);
+  await page.keyboard.press('Escape');
+  await page.locator('.empty-core').click(); await place('detective', 'protagonist');
+  assert.equal(await page.locator('#write').isEnabled(), true);
+  await inspect('disgraced'); await place('disgraced', 'target:detective');
+
+  await page.locator('[data-add-beat="0"]').first().click(); await place('loyal_friend', 'act:0');
+  await page.locator('[data-add-beat="1"]').first().click(); await place('double_cross', 'act:1');
+  assert.ok((await state()).hints.some(h => h.includes('earlier relationship')));
+  await inspect('loyal_friend'); await place('loyal_friend', 'act:2');
+  assert.deepEqual((await state()).draft.acts, [[], ['double_cross'], ['loyal_friend']]);
+  assert.ok((await state()).hints.some(h => h.includes('needs trust')));
+  await inspect('loyal_friend'); await place('loyal_friend', 'act:0');
+  const seniorDays = (await state()).forecast.days;
+  await page.locator('#writer').selectOption('marta');
+  assert.ok((await state()).forecast.days > seniorDays);
+  await page.locator('#writer').selectOption('grace');
+  await page.locator('#film-title').fill('The last light on Mercer Street');
+  await page.locator('#film-title').blur();
+  await page.waitForFunction(() => !document.querySelector('#notice').textContent);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: 'output/workshop/browser/assembled.png', fullPage: true });
+  await inspect('disgraced');
+  await page.screenshot({ path: 'output/workshop/browser/modifier.png' });
+  await page.keyboard.press('Escape');
+  await page.locator('#write').click();
+  assert.equal((await state()).mode, 'writing');
+  assert.equal((await state()).result, null);
+  assert.equal(await page.locator('#writer').isDisabled(), true);
+  assert.equal(await page.locator('#film-title').isDisabled(), true);
+  await page.evaluate(() => window.advanceTime(2000));
+  assert.equal((await state()).result, null);
+  await page.screenshot({ path: 'output/workshop/browser/writing.png' });
+  await page.evaluate(() => window.advanceTime(4500));
+  const completed = await state();
+  assert.equal(completed.mode, 'completed');
+  assert.ok(completed.result.entries.some(e => e.title === 'Setup pays off'));
+  assert.equal(await page.locator('#result-title').textContent(), 'The last light on Mercer Street');
+  await page.screenshot({ path: 'output/workshop/browser/completed.png' });
+  await page.keyboard.press('Escape');
+  await page.locator('#write').click();
+  assert.equal((await state()).result.score, completed.result.score);
+  await page.locator('[data-revise]').first().click();
+  assert.equal((await state()).result, null);
+  assert.equal(await page.locator('#writer').isEnabled(), true);
+
+  await page.locator('#film-title').fill('<img src=x onerror=alert(1)>');
+  await page.locator('#write').click();
+  await page.evaluate(() => window.advanceTime(4500));
+  assert.equal(await page.locator('#result-title img').count(), 0);
+  assert.equal(await page.locator('#result-title').textContent(), '<img src=x onerror=alert(1)>');
+  await page.locator('[data-revise]').first().click();
+  await page.locator('#new-draft').click();
+  assert.deepEqual((await state()).draft.acts, [[], [], []]);
+  assert.deepEqual((await state()).draft.attachments, {});
+
+  for (const width of [1200, 1920]) {
+    await page.setViewportSize({ width, height: 1000 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.ok(await page.locator('.core-grid .card').evaluateAll(elements => elements.every(el => el.scrollHeight <= el.clientHeight + 2)));
+    await page.screenshot({ path: `output/workshop/browser/desktop-${width}.png`, fullPage: true });
+  }
+  assert.deepEqual(errors, []);
+  console.log('Workshop browser verification passed: placement, modifier lifecycle, moves, hints, writers, writing freeze, completion, revision, title escaping, reset and desktop widths 1200/1440/1920. No console, page or HTTP errors.');
+} finally { await browser.close(); }

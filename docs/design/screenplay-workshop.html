@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The writing room · MovieStudio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="screenplay-workshop.css">
+</head>
+<body>
+  <study-navigation></study-navigation><script src="study-navigation.js"></script>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">From a handful of cards, a story.</p><h1>The writing room<span>.</span></h1></div><p class="intro">Find a character. Give them something to lose.<br>Decide what remains when the lights go out.</p></div>
+    <div class="work-area">
+      <section class="board" aria-label="Screenplay board">
+        <div class="board-heading"><div><label class="eyebrow" for="film-title">WORKING TITLE</label><input id="film-title" maxlength="72" value="The city keeps its secrets" autocomplete="off"></div><span class="genre">NOIR<br><small>Story study</small></span></div>
+        <div class="section-label"><h2>01 <span>The premise</span></h2><span>Four cards that hold the story together</span></div>
+        <div id="core" class="core-grid"></div>
+        <div class="section-label acts-label"><h2>02 <span>The dramatic arc</span></h2><span>Optional beats · two per act</span></div>
+        <div id="acts" class="acts-grid"></div>
+        <div class="desk-caption"><span aria-hidden="true">↳</span> Establish something worth caring about. Then put it at risk.</div>
+      </section>
+      <aside class="brief" aria-label="Writing brief">
+        <p class="eyebrow">AT THE TYPEWRITER</p><h2>A voice for the story</h2>
+        <label class="control-label" for="writer">Screenwriter</label><select id="writer"><option value="grace">Grace Holloway · Level 5.9</option><option value="marta">Marta Ilyin · Level 0.9</option></select>
+        <div id="writer-profile" class="writer-profile"></div>
+        <div id="forecast" class="forecast"></div>
+        <div class="notes"><p class="eyebrow">MARGIN NOTES</p><ul id="hints"></ul></div>
+        <div id="writing-status" class="writing-status" role="status" aria-live="polite"></div>
+        <button id="write" class="primary" type="button">Write screenplay <span aria-hidden="true">↗</span></button>
+        <button id="new-draft" class="text-button" type="button">Reset to the opening premise</button>
+        <p class="brief-footnote">The final assessment is revealed after writing. Craft alone does not predict ticket sales.</p>
+      </aside>
+    </div>
+    <section class="library" aria-labelledby="library-heading"><div class="library-heading"><div><p class="eyebrow">YOUR STORY MATERIAL</p><h2 id="library-heading">A few possibilities</h2></div><p>Choose a card to inspect, place or move it.<br>Modifiers attach to a character, beats belong to acts.</p></div><div id="library" class="library-grid"></div></section>
+    <footer class="page-footer"><span>INTERACTIVE PROTOTYPE · Experimental evaluation</span><span>Local template prose · No AI or campaign saves · Reload resets the desk</span><a href="screenplay-workshop.md">Design notes ↗</a></footer>
+  </main>
+  <dialog id="inspector" aria-labelledby="inspector-title"><div id="inspector-body"></div></dialog>
+  <dialog id="manuscript" aria-labelledby="result-title"><div id="result-body"></div></dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <script type="module" src="screenplay-workshop.js"></script>
+</body>
+</html>

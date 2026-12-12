@@ -1,0 +1,8 @@
+.release-schedule{display:flex;align-items:flex-start;gap:9px;margin:20px 0 4px;font-size:12px;line-height:1.6;color:#4c6861}
+.release-schedule>svg{flex:none;margin-top:2px}
+.release-schedule p{margin-bottom:4px}
+.release-schedule>div>span{font-size:11px;color:#62776c}
+.release-paper dl.release-finances{border-top:1px solid #bdcbbb;padding-top:15px;margin-top:16px}
+.release-net{font-weight:600;padding-top:4px}
+.release-net[data-positive=true]{color:#38664d}.release-net[data-positive=false]{color:#974738}
+.release-paper .release-details{display:block;margin:14px auto 0;color:#35575a}

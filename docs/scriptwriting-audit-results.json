@@ -1,0 +1,624 @@
+{
+  "seed": 20260909,
+  "methodology": "3,000 seeded random drafts per genre; five required tags, six unique optional tags, two optional tags per act; base scores before writer and production. This is sampling, not exhaustive optimization or a profit simulation.",
+  "catalog": {
+    "count": 61,
+    "modifiers": [
+      "hero_modifier",
+      "mentor",
+      "loser_modifier",
+      "disgraced_modifier"
+    ]
+  },
+  "samples": [
+    {
+      "genre": "Noir",
+      "count": 3000,
+      "boxOffice100": 2,
+      "artistic100": 2569,
+      "both100": 2,
+      "potential": {
+        "min": 8.93,
+        "median": 9.5,
+        "max": 9.78
+      },
+      "bestSample": {
+        "core": {
+          "protagonist": "police_officer",
+          "antagonist": "politician",
+          "coreConflict": "heist",
+          "setting": "rainy_city",
+          "finale": "courtroom_confession"
+        },
+        "optionalTagsByAct": {
+          "act1": [
+            "double_cross",
+            "war_memory"
+          ],
+          "act2": [
+            "blackmail",
+            "train_heist"
+          ],
+          "act3": [
+            "strike_breaking",
+            "sabotage"
+          ]
+        },
+        "score": {
+          "scriptPotential": 9.78,
+          "boxOfficePotential": 99,
+          "artisticValue": 100,
+          "genreFit": 0.961,
+          "overheatPenalty": 0,
+          "actPlacementScore": 0.959,
+          "actCurveFit": 0.975,
+          "depthScore": 1,
+          "structurePenalty": 0,
+          "metricVector": {
+            "drama": 0.34,
+            "suspense": 0.474,
+            "humor": -0.036,
+            "pace": 0.262,
+            "emotion": 0.251,
+            "surprise": 0.291
+          }
+        }
+      }
+    },
+    {
+      "genre": "Drama",
+      "count": 3000,
+      "boxOffice100": 0,
+      "artistic100": 700,
+      "both100": 0,
+      "potential": {
+        "min": 8.75,
+        "median": 9.27,
+        "max": 9.55
+      },
+      "bestSample": {
+        "core": {
+          "protagonist": "factory_foreman",
+          "antagonist": "fanatic_preacher",
+          "coreConflict": "blackmail",
+          "setting": "small_town",
+          "finale": "public_reconciliation"
+        },
+        "optionalTagsByAct": {
+          "act1": [
+            "fear_of_change",
+            "redemption"
+          ],
+          "act2": [
+            "double_cross",
+            "war_memory"
+          ],
+          "act3": [
+            "mentor",
+            "class_struggle"
+          ]
+        },
+        "score": {
+          "scriptPotential": 9.55,
+          "boxOfficePotential": 96,
+          "artisticValue": 100,
+          "genreFit": 0.908,
+          "overheatPenalty": 0,
+          "actPlacementScore": 1,
+          "actCurveFit": 0.958,
+          "depthScore": 1,
+          "structurePenalty": 0,
+          "metricVector": {
+            "drama": 0.366,
+            "suspense": 0.256,
+            "humor": 0.073,
+            "pace": 0.131,
+            "emotion": 0.378,
+            "surprise": 0.202
+          }
+        }
+      }
+    },
+    {
+      "genre": "Western",
+      "count": 3000,
+      "boxOffice100": 0,
+      "artistic100": 2745,
+      "both100": 0,
+      "potential": {
+        "min": 9.06,
+        "median": 9.49,
+        "max": 9.69
+      },
+      "bestSample": {
+        "core": {
+          "protagonist": "idealist_lawyer",
+          "antagonist": "corrupt_judge",
+          "coreConflict": "double_cross",
+          "setting": "frontier_town",
+          "finale": "bittersweet_departure"
+        },
+        "optionalTagsByAct": {
+          "act1": [
+            "hunger_for_power",
+            "price_of_fame"
+          ],
+          "act2": [
+            "duel",
+            "blackmail"
+          ],
+          "act3": [
+            "war_memory",
+            "mutiny"
+          ]
+        },
+        "score": {
+          "scriptPotential": 9.69,
+          "boxOfficePotential": 98,
+          "artisticValue": 100,
+          "genreFit": 0.928,
+          "overheatPenalty": 0,
+          "actPlacementScore": 1,
+          "actCurveFit": 0.961,
+          "depthScore": 1,
+          "structurePenalty": 0,
+          "metricVector": {
+            "drama": 0.355,
+            "suspense": 0.368,
+            "humor": 0.018,
+            "pace": 0.198,
+            "emotion": 0.306,
+            "surprise": 0.249
+          }
+        }
+      }
+    },
+    {
+      "genre": "Comedy",
+      "count": 3000,
+      "boxOffice100": 0,
+      "artistic100": 0,
+      "both100": 0,
+      "potential": {
+        "min": 7.18,
+        "median": 7.86,
+        "max": 8.26
+      },
+      "bestSample": {
+        "core": {
+          "protagonist": "working_person",
+          "antagonist": "politician",
+          "coreConflict": "train_heist",
+          "setting": "small_town",
+          "finale": "sacrifice_for_city"
+        },
+        "optionalTagsByAct": {
+          "act1": [
+            "loser_modifier",
+            "mentor"
+          ],
+          "act2": [
+            "second_chance",
+            "duel"
+          ],
+          "act3": [
+            "hero_modifier",
+            "war_memory"
+          ]
+        },
+        "score": {
+          "scriptPotential": 8.26,
+          "boxOfficePotential": 89,
+          "artisticValue": 93,
+          "genreFit": 0.382,
+          "overheatPenalty": 0,
+          "actPlacementScore": 1,
+          "actCurveFit": 0.781,
+          "depthScore": 1,
+          "structurePenalty": 0,
+          "metricVector": {
+            "drama": 0.368,
+            "suspense": 0.26,
+            "humor": 0.095,
+            "pace": 0.154,
+            "emotion": 0.389,
+            "surprise": 0.215
+          }
+        }
+      }
+    }
+  ],
+  "equivalentAntagonists": [
+    {
+      "antagonist": "gang",
+      "score": {
+        "scriptPotential": 5.95,
+        "boxOfficePotential": 77,
+        "artisticValue": 76,
+        "genreFit": 0.698,
+        "overheatPenalty": 0,
+        "actPlacementScore": 1,
+        "actCurveFit": 0.869,
+        "depthScore": 0,
+        "structurePenalty": 1.1,
+        "metricVector": {
+          "drama": 0.338,
+          "suspense": 0.466,
+          "humor": -0.01,
+          "pace": 0.251,
+          "emotion": 0.21,
+          "surprise": 0.357
+        }
+      }
+    },
+    {
+      "antagonist": "gangster",
+      "score": {
+        "scriptPotential": 5.95,
+        "boxOfficePotential": 77,
+        "artisticValue": 76,
+        "genreFit": 0.698,
+        "overheatPenalty": 0,
+        "actPlacementScore": 1,
+        "actCurveFit": 0.869,
+        "depthScore": 0,
+        "structurePenalty": 1.1,
+        "metricVector": {
+          "drama": 0.338,
+          "suspense": 0.466,
+          "humor": -0.01,
+          "pace": 0.251,
+          "emotion": 0.21,
+          "surprise": 0.357
+        }
+      }
+    },
+    {
+      "antagonist": "smuggler_kingpin",
+      "score": {
+        "scriptPotential": 5.95,
+        "boxOfficePotential": 77,
+        "artisticValue": 76,
+        "genreFit": 0.698,
+        "overheatPenalty": 0,
+        "actPlacementScore": 1,
+        "actCurveFit": 0.869,
+        "depthScore": 0,
+        "structurePenalty": 1.1,
+        "metricVector": {
+          "drama": 0.338,
+          "suspense": 0.466,
+          "humor": -0.01,
+          "pace": 0.251,
+          "emotion": 0.21,
+          "surprise": 0.357
+        }
+      }
+    },
+    {
+      "antagonist": "corrupt_judge",
+      "score": {
+        "scriptPotential": 5.95,
+        "boxOfficePotential": 77,
+        "artisticValue": 76,
+        "genreFit": 0.698,
+        "overheatPenalty": 0,
+        "actPlacementScore": 1,
+        "actCurveFit": 0.869,
+        "depthScore": 0,
+        "structurePenalty": 1.1,
+        "metricVector": {
+          "drama": 0.338,
+          "suspense": 0.466,
+          "humor": -0.01,
+          "pace": 0.251,
+          "emotion": 0.21,
+          "surprise": 0.357
+        }
+      }
+    },
+    {
+      "antagonist": "politician",
+      "score": {
+        "scriptPotential": 5.95,
+        "boxOfficePotential": 77,
+        "artisticValue": 76,
+        "genreFit": 0.698,
+        "overheatPenalty": 0,
+        "actPlacementScore": 1,
+        "actCurveFit": 0.869,
+        "depthScore": 0,
+        "structurePenalty": 1.1,
+        "metricVector": {
+          "drama": 0.338,
+          "suspense": 0.466,
+          "humor": -0.01,
+          "pace": 0.251,
+          "emotion": 0.21,
+          "surprise": 0.357
+        }
+      }
+    },
+    {
+      "antagonist": "industrial_baron",
+      "score": {
+        "scriptPotential": 5.95,
+        "boxOfficePotential": 77,
+        "artisticValue": 76,
+        "genreFit": 0.698,
+        "overheatPenalty": 0,
+        "actPlacementScore": 1,
+        "actCurveFit": 0.869,
+        "depthScore": 0,
+        "structurePenalty": 1.1,
+        "metricVector": {
+          "drama": 0.338,
+          "suspense": 0.466,
+          "humor": -0.01,
+          "pace": 0.251,
+          "emotion": 0.21,
+          "surprise": 0.357
+        }
+      }
+    },
+    {
+      "antagonist": "rival_director",
+      "score": {
+        "scriptPotential": 5.95,
+        "boxOfficePotential": 77,
+        "artisticValue": 76,
+        "genreFit": 0.698,
+        "overheatPenalty": 0,
+        "actPlacementScore": 1,
+        "actCurveFit": 0.869,
+        "depthScore": 0,
+        "structurePenalty": 1.1,
+        "metricVector": {
+          "drama": 0.338,
+          "suspense": 0.466,
+          "humor": -0.01,
+          "pace": 0.251,
+          "emotion": 0.21,
+          "surprise": 0.357
+        }
+      }
+    },
+    {
+      "antagonist": "fanatic_preacher",
+      "score": {
+        "scriptPotential": 5.95,
+        "boxOfficePotential": 77,
+        "artisticValue": 76,
+        "genreFit": 0.698,
+        "overheatPenalty": 0,
+        "actPlacementScore": 1,
+        "actCurveFit": 0.869,
+        "depthScore": 0,
+        "structurePenalty": 1.1,
+        "metricVector": {
+          "drama": 0.338,
+          "suspense": 0.466,
+          "humor": -0.01,
+          "pace": 0.251,
+          "emotion": 0.21,
+          "surprise": 0.357
+        }
+      }
+    }
+  ],
+  "duplicateAcrossActs": {
+    "one": {
+      "scriptPotential": 7.13,
+      "boxOfficePotential": 84,
+      "artisticValue": 85,
+      "genreFit": 0.79,
+      "overheatPenalty": 0,
+      "actPlacementScore": 1,
+      "actCurveFit": 0.896,
+      "depthScore": 0.275,
+      "structurePenalty": 0.604,
+      "metricVector": {
+        "drama": 0.352,
+        "suspense": 0.399,
+        "humor": 0.025,
+        "pace": 0.209,
+        "emotion": 0.293,
+        "surprise": 0.314
+      }
+    },
+    "repeated": {
+      "scriptPotential": 7.99,
+      "boxOfficePotential": 88,
+      "artisticValue": 92,
+      "genreFit": 0.878,
+      "overheatPenalty": 0,
+      "actPlacementScore": 1,
+      "actCurveFit": 0.908,
+      "depthScore": 0.458,
+      "structurePenalty": 0.311,
+      "metricVector": {
+        "drama": 0.368,
+        "suspense": 0.316,
+        "humor": 0.069,
+        "pace": 0.157,
+        "emotion": 0.396,
+        "surprise": 0.261
+      }
+    },
+    "allInActOne": {
+      "scriptPotential": 7.99,
+      "boxOfficePotential": 88,
+      "artisticValue": 92,
+      "genreFit": 0.878,
+      "overheatPenalty": 0,
+      "actPlacementScore": 1,
+      "actCurveFit": 0.908,
+      "depthScore": 0.458,
+      "structurePenalty": 0.311,
+      "metricVector": {
+        "drama": 0.368,
+        "suspense": 0.316,
+        "humor": 0.069,
+        "pace": 0.157,
+        "emotion": 0.396,
+        "surprise": 0.261
+      }
+    }
+  },
+  "orderSensitivity": {
+    "addThenMul": {
+      "scriptPotential": 7.84,
+      "boxOfficePotential": 87,
+      "artisticValue": 93,
+      "genreFit": 0.864,
+      "overheatPenalty": 0,
+      "actPlacementScore": 1,
+      "actCurveFit": 0.9,
+      "depthScore": 0.367,
+      "structurePenalty": 0.207,
+      "metricVector": {
+        "drama": 0.723,
+        "suspense": 0.361,
+        "humor": 0.05,
+        "pace": 0.179,
+        "emotion": 0.288,
+        "surprise": 0.284
+      }
+    },
+    "mulThenAdd": {
+      "scriptPotential": 7.84,
+      "boxOfficePotential": 87,
+      "artisticValue": 92,
+      "genreFit": 0.858,
+      "overheatPenalty": 0,
+      "actPlacementScore": 1,
+      "actCurveFit": 0.903,
+      "depthScore": 0.367,
+      "structurePenalty": 0.207,
+      "metricVector": {
+        "drama": 0.58,
+        "suspense": 0.361,
+        "humor": 0.05,
+        "pace": 0.179,
+        "emotion": 0.288,
+        "surprise": 0.284
+      }
+    }
+  },
+  "finiteInputOverflow": {
+    "score": {
+      "scriptPotential": null,
+      "boxOfficePotential": null,
+      "artisticValue": null,
+      "genreFit": null,
+      "overheatPenalty": null,
+      "actPlacementScore": 1,
+      "actCurveFit": null,
+      "depthScore": 0.275,
+      "structurePenalty": null,
+      "metricVector": {
+        "drama": null,
+        "suspense": 1.666666666666667e+306,
+        "humor": 3.333333333333334e+306,
+        "pace": 0.209,
+        "emotion": 8.055555555555556e+306,
+        "surprise": 1.666666666666667e+306
+      }
+    },
+    "nonFiniteFields": [
+      "scriptPotential",
+      "boxOfficePotential",
+      "artisticValue",
+      "genreFit",
+      "overheatPenalty",
+      "actCurveFit",
+      "structurePenalty"
+    ]
+  },
+  "creationValidation": [
+    {
+      "name": "unknown required IDs",
+      "accepted": true
+    },
+    {
+      "name": "wrong required type",
+      "accepted": true
+    },
+    {
+      "name": "30 repeated optional tags",
+      "accepted": true
+    }
+  ],
+  "writingCostBooking": {
+    "writeCost": 16000,
+    "totalSpent": 16000,
+    "balanceDelta": 0
+  },
+  "lateWriterSwap": {
+    "fixture": "99% complete, level-2 writer replaced by level-10 writer; both already hired, no traits",
+    "before": {
+      "forecast": 15,
+      "daysLeft": 1
+    },
+    "after": {
+      "forecast": 77,
+      "daysLeft": 0
+    }
+  },
+  "autoDraftBenchmark": {
+    "elapsedMs": 1161,
+    "catalogSize": 61,
+    "writerLevel": 6,
+    "draft": {
+      "requiredTags": {
+        "protagonist": "runaway_heiress",
+        "antagonist": "industrial_baron",
+        "coreConflict": "",
+        "setting": "frontier_town",
+        "finale": "open_road_future"
+      },
+      "optionalTags": [
+        "hostage_crisis",
+        "kidnapping",
+        "heist",
+        "epidemic_outbreak",
+        "duel",
+        "train_heist",
+        "double_cross"
+      ],
+      "optionalTagsByAct": {
+        "act1": [
+          "hostage_crisis",
+          "kidnapping",
+          "heist",
+          "epidemic_outbreak",
+          "duel",
+          "train_heist",
+          "double_cross"
+        ],
+        "act2": [],
+        "act3": []
+      },
+      "tagLimit": 11,
+      "score": {
+        "scriptPotential": 7.44,
+        "boxOfficePotential": 86,
+        "artisticValue": 86,
+        "genreFit": 0.68,
+        "overheatPenalty": 0,
+        "actPlacementScore": 0.714,
+        "actCurveFit": 0.85,
+        "depthScore": 0.733,
+        "structurePenalty": 0.726,
+        "metricVector": {
+          "drama": 0.329,
+          "suspense": 0.524,
+          "humor": -0.064,
+          "pace": 0.298,
+          "emotion": 0.223,
+          "surprise": 0.315
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The studio grounds · MovieStudio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio-lot.css"></head>
+<body>
+<study-navigation></study-navigation><script src="study-navigation.js"></script>
+<main>
+<div class="heading"><div><h1>A place to make pictures.</h1><p>Meridian Pictures <span> / </span> The studio grounds</p></div><div class="budget"><div><small>Planning budget</small><strong id="cash"></strong></div><div><small>Operating upkeep</small><strong id="upkeep"></strong></div></div></div>
+<div class="layout">
+ <section class="campus" aria-label="Studio map"><div class="map-toolbar"><div><span class="status-dot"></span><strong id="day">Day 1</strong><span id="activity"></span></div><button id="advance" type="button">Advance one week <span aria-hidden="true">▹</span></button></div><div class="map-wrap"><canvas id="lot-map" width="1200" height="820" aria-label="Isometric studio grounds. Select a plot using the map or the plot list below."></canvas><div class="map-key"><span><i class="built"></i>Operational</span><span><i class="vacant"></i>Available plot</span><span><i class="building"></i>Under construction</span></div><span class="map-sign">Meridian<br><em>Motion picture studios</em></span></div><div class="map-footer"><p id="map-caption">Choose a plot. Give the next idea somewhere to grow.</p><button id="reset" type="button">Reset preview</button></div></section>
+ <aside id="inspector" class="inspector" aria-live="polite"></aside>
+</div>
+<section class="lower"><div class="properties"><div class="section-heading"><h2>Around the lot</h2><span>Choose a property to inspect</span></div><div id="plot-list" class="plot-list"></div></div><div class="research"><div class="section-heading"><h2>Ideas need a workshop.</h2><span>Research & discovery</span></div><div id="research"></div></div></section>
+<footer><span>Interactive design study. Costs and benefits are illustrative; production effects are previews.</span><a href="studio-lot.md">Design notes</a><span>No campaign saves · reload resets the lot</span></footer>
+</main><p id="notice" role="status" class="notice"></p><script type="module" src="studio-lot.js"></script>
+</body></html>

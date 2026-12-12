@@ -1,0 +1,15 @@
+.building-upgrade{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:#31565a;font-size:12px;min-width:0}
+.building-upgrade>span:first-child{display:grid;gap:3px}.building-upgrade small{display:block;font-size:11px;font-weight:400}
+.building-upgrade button{display:flex;align-items:center;gap:7px;text-align:left;border:1px solid #8aa8a5;border-radius:5px;padding:6px 9px;background:#edf0e7;line-height:1.5}
+.building-upgrade button:hover:not(:disabled){background:#dde8df}.building-upgrade button:disabled{opacity:.5;cursor:not-allowed}
+.building-upgrade-pending{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.building-upgrade progress{width:90px;height:4px;accent-color:#427d80}
+.building-upgrade [role=alert]{color:#a54332}.sw-staff-strip>.building-upgrade{grid-column:1/-1}
+.sw-hire-writer-card:disabled{opacity:.5;cursor:not-allowed}
+
+/* The department table owns progression controls on its dark playing surface. */
+.sw-section-title>.building-upgrade{color:#edf1e5;flex-shrink:0;max-width:100%}
+.sw-section-title>.building-upgrade small{color:#ceded1}
+.sw-section-title>.building-upgrade button{padding:6px 9px;color:#edf1e5;background:#284e4b;border-color:#91a9a5}
+.sw-section-title>.building-upgrade button:hover:not(:disabled){background:#416d67}
+.sw-section-title>.building-upgrade progress{background:#8ca89c;accent-color:#e0c887}
+.sw-section-title>.building-upgrade [role=alert]{color:#ffd0bb}

@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createStudioServer } from '../server/server.mjs';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const directory = await mkdtemp(join(tmpdir(), 'studio-roster-'));
+const server = createStudioServer({ dataDir: directory, env: {} });
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1472, height: 1100 } });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+const saved = () => page.waitForFunction(() => window.render_game_to_text && JSON.parse(window.render_game_to_text()).save === 'saved');
+const snapshot = async () => { const { workspace } = await (await page.request.get(origin + '/api/workspace')).json(); return workspace.campaigns.find(c => c.id === workspace.activeCampaignId).snapshot; };
+const close = async () => { await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click(); await page.getByRole('dialog').waitFor({ state: 'detached' }); };
+const inspector = page.locator('.personnel-inspector');
+const checkRoster = async () => {
+  const state = await snapshot();
+  assert.deepEqual((await page.locator('[data-employee-id]').evaluateAll(nodes => nodes.map(node => node.dataset.employeeId))).sort(), state.employees.filter(p => p.studioId === 'player').map(p => p.id).sort());
+  assert.equal(await page.locator('.employee-gallery-actions').count(), 0);
+};
+await mkdir('output/studio-roster', { recursive: true });
+try {
+  // Give a current employee a film assignment using the existing writing flow.
+  await page.goto(origin + '/game/script'); await saved();
+  await page.locator('.sw-writer-deck [data-writer-id]').first().dragTo(page.locator('.sw-writer-slot').first()); await saved();
+  await page.goto(origin + '/game/preprod'); await saved();
+  assert.equal(await page.getByRole('button', {name:'Hire crew',exact:true}).count(), 0);
+  await page.locator('.sw-manager-card button').click();
+  await inspector.getByRole('button', {name:'Open personnel management',exact:true}).click();
+  await page.waitForURL('**/team'); await saved();
+  await page.getByRole('heading', {name:'Your studio team',exact:true}).waitFor();
+  assert.equal(await page.getByRole('dialog').count(), 0);
+  const initial = await snapshot();
+  await checkRoster();
+  for (const width of [1200,1472,1920]) {
+    await page.setViewportSize({width,height:1100});
+    await page.waitForFunction(() => [...document.querySelectorAll('.sr-room img')].every(i => i.complete && i.naturalWidth));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await page.screenshot({path:`output/studio-roster/roster-${width}.png`,fullPage:true});
+  }
+  await page.setViewportSize({width:1472,height:1100});
+  const writer = initial.employees.find(p => p.studioId === 'player' && p.roleKind === 'screenwriter');
+  await page.getByLabel('Profession', {exact:true}).selectOption('screenwriter');
+  assert.equal(await page.locator('[data-employee-id]').count(),initial.employees.filter(p => p.studioId === 'player' && p.roleKind === 'screenwriter').length);
+  await page.getByLabel('Department', {exact:true}).selectOption('preprod');
+  await page.getByRole('heading',{name:'No matching employees',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Show all employees',exact:true}).click();
+  await page.getByLabel('Find a studio employee').fill(writer.name);
+  assert.equal(await page.locator('[data-employee-id]').count(),1);
+  await page.locator('.employee-gallery-card').focus(); await page.keyboard.press('Enter'); await inspector.waitFor();
+  assert.equal(await inspector.getByRole('button',{name:'Dismiss writer',exact:true}).count(),1);
+  await close();
+  await page.getByLabel('Find a studio employee').fill('');
+  await page.locator('.sr-person-notes li button').first().click(); await page.getByRole('article',{name:'Film project details',exact:true}).waitFor(); assert.equal(await page.getByRole('dialog').count(),0);
+  assert.deepEqual((await snapshot()).employees,initial.employees);
+  assert.deepEqual((await snapshot()).ui.timeline,initial.ui.timeline);
+  // The old personnel URL is the same owned-only board, not the editable bank.
+  await page.goto(origin + '/employees'); await saved(); await checkRoster();
+  for (const [label,kind] of [['Producers','producer'],['Directors','director'],['Camera','operator'],['Actors','actor']]) {
+    const before = await snapshot();
+    await page.getByRole('button',{name:'Hire crew',exact:true}).click();
+    const hiring = page.locator('.sr-hire-dialog');
+    await hiring.getByRole('button',{name:label,exact:true}).click();
+    const candidates = before.employees.filter(p => p.studioId === null && p.roleKind === kind);
+    assert.ok(candidates.length);
+    assert.deepEqual((await hiring.locator('[data-hire-id]').evaluateAll(nodes => nodes.map(node => node.dataset.hireId))).sort(),candidates.map(p => p.id).sort());
+    const candidate = candidates[0];
+    await hiring.getByLabel('Find a crew candidate').fill('no-such-person');
+    await hiring.getByText('No available candidates match this profession and search.',{exact:true}).waitFor();
+    await hiring.getByLabel('Find a crew candidate').fill(candidate.name);
+    await hiring.locator('.employee-gallery-card').click(); await inspector.waitFor();
+    assert.equal(await inspector.getByRole('button',{name:/^Dismiss/}).count(),0);
+    await page.keyboard.press('Escape'); await inspector.waitFor({state:'detached'});
+    assert.equal(await hiring.count(),1);
+    assert.deepEqual((await snapshot()).employees,before.employees,'Candidate inspection does not hire');
+    await page.screenshot({path:`output/studio-roster/hire-${kind}.png`,animations:'disabled'});
+    await hiring.getByRole('button',{name:`Hire ${candidate.name}`,exact:true}).click(); await saved();
+    await page.getByRole('status').filter({hasText:`${candidate.name} joined your studio.`}).waitFor();
+    const after = await snapshot();
+    assert.equal(after.employees.find(p => p.id === candidate.id).studioId,'player');
+    assert.equal(after.employees.find(p => p.id === candidate.id).departmentId,kind === 'actor' ? 'prod' : 'preprod');
+    assert.equal(after.ui.topBar.balance,before.ui.topBar.balance,'Preserve existing crew hiring cost rules');
+    assert.deepEqual(after.ui.timeline,before.ui.timeline,'Hiring does not assign film roles');
+    await checkRoster();
+    await page.reload(); await saved(); await checkRoster();
+    await page.getByRole('button',{name:'Hire crew',exact:true}).click();
+    await hiring.getByRole('button',{name:label,exact:true}).click();
+    assert.equal(await hiring.locator(`[data-hire-id="${candidate.id}"]`).count(),0,'A hired person cannot be hired twice');
+    await close();
+  }
+  await page.getByLabel('Find a studio employee').fill(writer.name);
+  await page.locator('.employee-gallery-card').click();
+  await inspector.getByRole('button',{name:'Dismiss writer',exact:true}).click(); await saved();
+  assert.equal(await page.locator(`[data-employee-id="${writer.id}"]`).count(),0);
+  await page.getByRole('button',{name:'Show all employees',exact:true}).click(); await checkRoster();
+  await page.screenshot({path:'output/studio-roster/updated-roster.png',fullPage:true});
+  await page.getByRole('button',{name:'Open studio employees',exact:true}).click(); await saved(); await checkRoster();
+  assert.equal(new URL(page.url()).pathname,'/team');
+  assert.deepEqual(errors,[]);
+  await page.goto('about:blank');
+  if (process.env.GAME_CLIENT_SCRIPT) await promisify(execFile)(process.execPath,[process.env.GAME_CLIENT_SCRIPT,'--url',origin+'/team','--actions-json','{"steps":[{"buttons":[],"frames":1}]}','--iterations','1','--pause-ms','250','--screenshot-dir','output/studio-roster/game-client']);
+  console.log('PASS: inspector/HUD and legacy personnel routes; owned-only roster; desktop layouts; search/role/department filters; project and character inspection; four crew hiring flows, ownership/role filtering, nested inspection, no duplicate hires, reload, preserved cost/assignment rules and writer dismissal.');
+} catch(error) { await page.screenshot({path:'output/studio-roster/failure.png',fullPage:true}); throw error; }
+finally { await browser.close(); await new Promise(resolve => server.close(resolve)); await rm(directory,{recursive:true,force:true}); }
